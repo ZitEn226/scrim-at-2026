@@ -25,7 +25,7 @@ const chapters: { id: string; title: string; steps: string[] }[] = [
     "Người chơi bấm link box ID-MK → Xin vào nhóm. Bot kiểm tra đúng tài khoản Zalo đã được xếp vào bảng đó thì tự duyệt, rồi nhắn riêng link để họ đăng ký TÊN TEAM, LOGO TEAM và CODE TÊN (ID game từng thành viên).",
     "Trước giờ bắn 1 tiếng: bot tự vào từng box ID-MK, tag tất cả, nhắc làm logo, tên team, code tên và ghi rõ team nào còn ❌.",
     "Trước giờ bắn: vào Code tên tải file PlayerNameOverwrite cho phòng; vào Điều khiển LIVE chọn ngày + khung giờ; máy phát sóng mở OBS (chương 05–06). Admin tự gửi ID và mật khẩu phòng game vào box ID-MK.",
-    "Mỗi trận xong: dán MATCH ID vào ô trận 1–4 → Lấy kết quả → bấm Phát trọn bộ (hoặc Chuyển cảnh BOOYAH) để OBS tự chạy.",
+    "Mỗi trận xong: dán MATCH ID vào ô trận 1–4 → Lấy kết quả (chỉ tải dữ liệu, OBS không tự chuyển cảnh) → khi sẵn sàng bấm Phát trọn bộ (hoặc Chuyển cảnh BOOYAH) để OBS tự chạy.",
     "Xong trận 4: web tự lưu ảnh bảng điểm tổng + MVP tổng. Admin gõ /tongtran trong box (box ID-MK hoặc box chính) → bot gửi 2 ảnh vào đó.",
     "Dọn box ID-MK cho ngày hôm sau: admin gõ /kickall trong box đó rồi gõ /kickall OK trong 60 giây.",
   ] },

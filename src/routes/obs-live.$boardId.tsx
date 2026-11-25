@@ -86,7 +86,9 @@ function ObsLiveOverlay() {
             const matchSig = `${res.data.played}:${res.data.match?.matchId ?? ""}`;
             const newMatch = lastMatch.current !== null && matchSig !== lastMatch.current;
             lastMatch.current = matchSig;
-            if (first || (newMatch && !replayChanged)) setPlay((p) => ({ key: p.key + 1, intro: true }));
+            // a fetched match only refreshes the rows; the replay waits for an explicit command
+            void newMatch;
+            if (first) setPlay((p) => ({ key: p.key + 1, intro: true }));
             else if (!replayChanged) setPlay((p) => ({ ...p, key: p.key + 1, intro: false }));
           }
           if (replayChanged) setPlay((p) => ({ key: p.key + 1, intro: true, from: res.replayScene ?? undefined }));

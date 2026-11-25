@@ -1,6 +1,8 @@
 # Roadmap
 
-- [ ] /td: match regular-room registered game IDs to team names/logos for the full table and BOOYAH cards; verify against real registrations.
+- [x] /td: pasted game ID anchors its regular-room logo board; registered teams get names/logos (newest registration wins outside that board)
+- [x] "Lấy" only loads MATCH ID data; OBS changes scene only on "Phát trọn bộ" / "Chuyển cảnh"
+- [ ] Import old database records and uploaded logos (waiting on export from the user)
 
 - [x] Move the project into this app (images, sounds, database, OBS link address)
 - [x] Registration labels: "Tên dài của team trong phòng" (game name) and "Tên ngắn của team trong phòng" (board name)

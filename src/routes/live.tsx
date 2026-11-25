@@ -212,12 +212,11 @@ function LivePage() {
     stopWait(i);
     const clean = cleanMatchId(state.matchIds[i] ?? "");
     if (await fetchSlot(i)) {
-      toast.success(`Đã lấy kết quả trận ${i + 1}!`);
+      toast.success(`Đã lấy kết quả trận ${i + 1} — dữ liệu đã sẵn sàng. Bấm "Phát trọn bộ" hoặc "Chuyển cảnh" khi muốn đưa lên OBS.`);
       setPin(undefined);
-      setPlay((p) => ({ key: p.key + 1, intro: true }));
     } else if (clean.length >= 6) {
       beginWait(i, clean);
-      toast.info(`Matchstats chưa có trận ${i + 1}. Web sẽ tự thử lại mỗi ${WAIT_RETRY_MS / 1000} giây và đưa lên OBS ngay khi có.`);
+      toast.info(`Matchstats chưa có trận ${i + 1}. Web sẽ tự thử lại mỗi ${WAIT_RETRY_MS / 1000} giây và báo khi đã lấy xong (OBS không tự chuyển cảnh).`);
     }
   };
 
@@ -235,9 +234,8 @@ function LivePage() {
       }
     }
     if (ok) {
-      toast.success(`Đã cập nhật ${ok} trận — bảng điểm đã tính lại!`);
+      toast.success(`Đã lấy ${ok} trận — bảng điểm đã tính lại. Bấm "Phát trọn bộ" khi muốn đưa lên OBS.`);
       setPin(undefined);
-      setPlay((p) => ({ key: p.key + 1, intro: true }));
     }
     if (waiting) toast.info(`${waiting} trận chưa có trên matchstats — web sẽ tự chờ và cập nhật.`);
     else if (!ok) toast.error("Chưa lấy được trận nào. Kiểm tra lại MATCH ID.");
@@ -273,9 +271,8 @@ function LivePage() {
           return setAt(ws, i, ok ? null : afterMiss(cur, Date.now()));
         });
         if (ok) {
-          toast.success(`Matchstats đã có kết quả trận ${i + 1} — bảng điểm và OBS đã cập nhật!`);
+          toast.success(`Matchstats đã có kết quả trận ${i + 1} — đã lấy xong. Bấm "Phát trọn bộ" khi muốn đưa lên OBS.`);
           setPin(undefined);
-          setPlay((p) => ({ key: p.key + 1, intro: true }));
         }
       });
     });
@@ -380,7 +377,7 @@ function LivePage() {
               <span className="text-chrome">Nhập MATCH ID,</span> <span className="text-glow text-primary">bảng điểm tự điền</span>
             </h1>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-              Dán MATCH ID từng trận, web tự lấy kết quả, tính điểm và đẩy lên OBS. Bấm <b className="text-foreground">Phát trọn bộ</b> để OBS tự chạy hết các cảnh.
+              Dán MATCH ID từng trận, bấm Lấy để tải kết quả và tính điểm (OBS chưa chuyển cảnh). Bấm <b className="text-foreground">Phát trọn bộ</b> để OBS tự chạy hết các cảnh.
             </p>
             <SyncBadge status={shared} className="mt-3" />
           </section>
@@ -404,7 +401,7 @@ function LivePage() {
               <Hourglass className="mt-0.5 size-3.5 shrink-0 text-primary" />
               <span>
                 Trận vừa xong mà matchstats chưa có? Cứ dán MATCH ID rồi bấm <b className="text-foreground">Lấy</b> — web tự thử lại
-                mỗi {WAIT_RETRY_MS / 1000} giây và đưa kết quả lên OBS ngay khi có. Nhớ <b className="text-foreground">giữ trang này mở</b>.
+                mỗi {WAIT_RETRY_MS / 1000} giây cho tới khi lấy được. <b className="text-foreground">Lấy</b> chỉ tải dữ liệu, OBS không tự chuyển cảnh — bấm <b className="text-foreground">Phát trọn bộ</b> khi muốn phát. Nhớ <b className="text-foreground">giữ trang này mở</b>.
               </span>
             </p>
             <div className="space-y-3">

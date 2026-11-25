@@ -3,612 +3,612 @@
   {
    "slug": "a-patroa",
    "name": "A-Patroa",
-   "portrait": "/__l5e/assets-v1/0c395fca-deb2-40fd-8728-3fed48c745ca/1-nhan-vat-a-patroa-a-patroa-chan-dung.png",
-   "skill": "/__l5e/assets-v1/46867bd8-7068-44c9-9ea5-5ede89d6e653/1-nhan-vat-a-patroa-a-patroa-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/38ff699e-c66e-4501-bacf-1ece4fbdc01c/1-nhan-vat-a-patroa-a-patroa-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/5480aa0d-55be-4e45-aa7e-69cd4e12d70b/A-Patroa-chan-dung.png",
+   "skill": "/__l5e/assets-v1/21b13b6b-00e0-41e7-a770-c63f22c3518e/A-Patroa-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/a5564599-9cc9-4a52-8384-b20a871169ff/A-Patroa-ky-nang-icon.png"
   },
   {
    "slug": "a124",
    "name": "A124",
-   "portrait": "/__l5e/assets-v1/4f297b24-8c9b-4f21-bfa3-e739a36846cc/1-nhan-vat-a124-a124-chan-dung.png",
-   "skill": "/__l5e/assets-v1/0e449d24-3344-4221-b7a6-549a24a872c9/1-nhan-vat-a124-a124-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/7b16b3ce-2545-411a-9311-ff2ce9a1e6d4/1-nhan-vat-a124-a124-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/2d08c13d-bd04-4e2f-9536-f8b3ec3a4b73/A124-chan-dung.png",
+   "skill": "/__l5e/assets-v1/43447246-159e-442e-8278-ac268cba22f6/A124-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/ca3a0283-8759-49e0-848d-4225ee5172c4/A124-ky-nang-icon.png"
   },
   {
    "slug": "alok",
    "name": "Alok",
-   "portrait": "/__l5e/assets-v1/f16f3657-dc9d-454c-83ab-3eb6932f6329/1-nhan-vat-alok-alok-chan-dung.png",
-   "skill": "/__l5e/assets-v1/278cb212-a414-4d05-b5a2-342d001d72e4/1-nhan-vat-alok-alok-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/c777ff45-db8c-4308-bdd7-a1bf41bce42d/1-nhan-vat-alok-alok-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/3eefbe5c-f34e-4e0a-897d-14c1ce4bb3c4/Alok-chan-dung.png",
+   "skill": "/__l5e/assets-v1/c4a4abac-5c24-477b-8820-94d9a0b27227/Alok-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/6f19514c-27b7-4249-8151-875dc9d20ece/Alok-ky-nang-icon.png"
   },
   {
    "slug": "alvaro",
    "name": "Alvaro",
-   "portrait": "/__l5e/assets-v1/86cc7a26-e640-4250-8633-0f0c5f88125a/1-nhan-vat-alvaro-alvaro-chan-dung.png",
-   "skill": "/__l5e/assets-v1/87bf4e53-84fe-453e-992a-02fffaae6e2b/1-nhan-vat-alvaro-alvaro-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/0428617e-a17e-4b0f-baf7-6426c0060f23/1-nhan-vat-alvaro-alvaro-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/48991f19-0988-49cf-a154-f00d9b5a7a37/Alvaro-chan-dung.png",
+   "skill": "/__l5e/assets-v1/4edb5975-9b94-4f3d-9232-24d062f1a9c1/Alvaro-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/d86bf9e3-9f83-4837-a896-fc8a6e2c130c/Alvaro-ky-nang-icon.png"
   },
   {
    "slug": "andrew",
    "name": "Andrew",
-   "portrait": "/__l5e/assets-v1/20d1f86a-96ee-48ee-9ec7-c16b26722473/1-nhan-vat-andrew-andrew-chan-dung.png",
-   "skill": "/__l5e/assets-v1/34f05866-e0f2-4ec5-8ff5-15f5ac7f93ef/1-nhan-vat-andrew-andrew-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/10ebffcd-8963-4314-9e91-7f6f7d23399c/1-nhan-vat-andrew-andrew-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/725b76c4-5ad6-475f-bcaa-cab107e73b9e/Andrew-chan-dung.png",
+   "skill": "/__l5e/assets-v1/3f69d64d-6c94-4b99-ad63-c4d2a9c80292/Andrew-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/8c486b89-0e46-469e-9594-33b525adc15b/Andrew-ky-nang-icon.png"
   },
   {
    "slug": "antonio",
    "name": "Antonio",
-   "portrait": "/__l5e/assets-v1/32881532-a47a-4148-b557-b23862f87426/1-nhan-vat-antonio-antonio-chan-dung.png",
-   "skill": "/__l5e/assets-v1/d6ea52c3-ddca-4700-85fb-ea439d2a0fc7/1-nhan-vat-antonio-antonio-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/9e04b72a-677f-4502-8145-e2814b244e17/1-nhan-vat-antonio-antonio-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/a867788f-8aaf-4095-8ccd-b370608ebe34/Antonio-chan-dung.png",
+   "skill": "/__l5e/assets-v1/8693066e-1c74-43be-9314-d3cfcf0ff767/Antonio-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/4eb69eb9-1a29-4252-9f7f-e5368eccbfb1/Antonio-ky-nang-icon.png"
   },
   {
    "slug": "caroline",
    "name": "Caroline",
-   "portrait": "/__l5e/assets-v1/7f6a9757-30e6-4040-9c01-90f8a0d204d3/1-nhan-vat-caroline-caroline-chan-dung.png",
-   "skill": "/__l5e/assets-v1/28c3ff49-acc6-40d2-a220-6b8199708123/1-nhan-vat-caroline-caroline-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/a0fffe5a-4198-4245-bbb5-6d88df927ad2/1-nhan-vat-caroline-caroline-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/cec19520-e3f9-42b5-99b7-ded233b28c51/Caroline-chan-dung.png",
+   "skill": "/__l5e/assets-v1/d386ba05-53e4-4809-a106-c148efcb4b61/Caroline-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/e7179b21-7f1a-493e-a8e2-9dfaf22724f9/Caroline-ky-nang-icon.png"
   },
   {
    "slug": "chrono",
    "name": "Chrono",
-   "portrait": "/__l5e/assets-v1/721b9541-dfac-4e9d-8cca-9b3900b37ed3/1-nhan-vat-chrono-chrono-chan-dung.png",
-   "skill": "/__l5e/assets-v1/88adb13c-8e8c-4b27-99ed-2ba39fbaf3e6/1-nhan-vat-chrono-chrono-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/9baf3119-ba1c-4501-86ee-0637b85e012f/1-nhan-vat-chrono-chrono-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/a1c2b6cc-ff66-41f5-9e3e-3ee3764207ac/Chrono-chan-dung.png",
+   "skill": "/__l5e/assets-v1/e120736d-148a-47ee-8084-8c5de00816fb/Chrono-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/f01e4cd3-86b8-4edb-8e05-9ab74caa30ae/Chrono-ky-nang-icon.png"
   },
   {
    "slug": "clu",
    "name": "Clu",
-   "portrait": "/__l5e/assets-v1/b5e01fb7-48e2-48b6-902f-71aff2c09cdb/1-nhan-vat-clu-clu-chan-dung.png",
-   "skill": "/__l5e/assets-v1/d61eb5cc-dc4d-4347-92ab-f37dc9e538f5/1-nhan-vat-clu-clu-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/f824f724-97a2-4e28-8cf5-693096d43328/1-nhan-vat-clu-clu-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/7d8860c3-4ae3-4731-9d26-efcd87cb5cbd/Clu-chan-dung.png",
+   "skill": "/__l5e/assets-v1/98c263e4-55de-4c5c-882a-84d9379d07ca/Clu-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/2fc2a754-6b1a-493b-9da4-e751be18cf98/Clu-ky-nang-icon.png"
   },
   {
    "slug": "d-bee",
    "name": "D-bee",
-   "portrait": "/__l5e/assets-v1/7dec0627-08b2-44b6-a2e2-a42b85c13487/1-nhan-vat-d-bee-d-bee-chan-dung.png",
-   "skill": "/__l5e/assets-v1/08b13fb0-8447-4025-9974-a1755a6a195b/1-nhan-vat-d-bee-d-bee-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/f97e2d0f-63c3-4db8-9882-88d2e18d2223/1-nhan-vat-d-bee-d-bee-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/e044036b-d732-4ed8-90bb-d6b8848f4895/D-bee-chan-dung.png",
+   "skill": "/__l5e/assets-v1/43461825-8ea6-4cb7-9982-96bb8876b19f/D-bee-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/329566ff-35f8-4be1-b01d-345328ad7ad3/D-bee-ky-nang-icon.png"
   },
   {
    "slug": "dasha",
    "name": "Dasha",
-   "portrait": "/__l5e/assets-v1/ec8aafef-c13b-4f9c-bf0e-0f6f30d78818/1-nhan-vat-dasha-dasha-chan-dung.png",
-   "skill": "/__l5e/assets-v1/9b83e4e9-1b6c-4e8a-88ee-02f8e8410047/1-nhan-vat-dasha-dasha-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/5e9dc16d-e4c2-483d-8970-1f1ee154e599/1-nhan-vat-dasha-dasha-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/291fa327-7ac9-4ec5-a939-892750ef2e6f/Dasha-chan-dung.png",
+   "skill": "/__l5e/assets-v1/0e54844e-03a1-41ff-b654-69d78bc4e311/Dasha-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/e72a9be1-3ab8-47ee-85fb-44d040065c40/Dasha-ky-nang-icon.png"
   },
   {
    "slug": "dimitri",
    "name": "Dimitri",
-   "portrait": "/__l5e/assets-v1/7581558d-d9da-4289-bec0-192bb724d9a3/1-nhan-vat-dimitri-dimitri-chan-dung.png",
-   "skill": "/__l5e/assets-v1/93428f6b-f5ed-4ea0-b671-0c8a02935df3/1-nhan-vat-dimitri-dimitri-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/a0939415-c5eb-4d9c-8062-b654baab380c/1-nhan-vat-dimitri-dimitri-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/973de14b-cb76-471b-8042-9711c0882263/Dimitri-chan-dung.png",
+   "skill": "/__l5e/assets-v1/5f42f6b9-e05d-4604-8ee2-13c554d26880/Dimitri-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/a2501cad-06a5-45e3-8753-1ce9b5053c06/Dimitri-ky-nang-icon.png"
   },
   {
    "slug": "ford",
    "name": "Ford",
-   "portrait": "/__l5e/assets-v1/6306a7eb-7a93-422c-8154-bc35671f6f53/1-nhan-vat-ford-ford-chan-dung.png",
-   "skill": "/__l5e/assets-v1/832d0bf6-8fad-4814-8fe3-38281e028f6a/1-nhan-vat-ford-ford-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/d57ce3f5-5d0c-4ba5-8052-d0bba9ccef7e/1-nhan-vat-ford-ford-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/004318de-a611-4d9d-86f6-87d0299382ad/Ford-chan-dung.png",
+   "skill": "/__l5e/assets-v1/d0c8de79-16d0-4d71-97e2-6dd81ccf9a2c/Ford-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/37313e30-0fef-4329-9872-f28ceeb51aa6/Ford-ky-nang-icon.png"
   },
   {
    "slug": "hayato",
    "name": "Hayato",
-   "portrait": "/__l5e/assets-v1/026b2d45-a4a3-46d8-aac3-38c6d429ed29/1-nhan-vat-hayato-hayato-chan-dung.png",
-   "skill": "/__l5e/assets-v1/49836597-f5fc-4f85-81fd-415927f77391/1-nhan-vat-hayato-hayato-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/c6cde0c0-6b65-4abd-9806-50a4618b8bf4/1-nhan-vat-hayato-hayato-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/7e35bde3-b6a0-46f0-bd1b-d6b1084d696c/Hayato-chan-dung.png",
+   "skill": "/__l5e/assets-v1/0e7d8a24-bba3-48d8-bc9d-62e49e34edff/Hayato-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/792d3c5d-063f-40d7-9e1a-d2106d3701ef/Hayato-ky-nang-icon.png"
   },
   {
    "slug": "homer",
    "name": "Homer",
-   "portrait": "/__l5e/assets-v1/38475436-1c75-4396-905a-200e0e2b4cfa/1-nhan-vat-homer-homer-chan-dung.png",
-   "skill": "/__l5e/assets-v1/71b00e0e-ade2-45db-adb1-66eb86d7ac7d/1-nhan-vat-homer-homer-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/9d9b93b8-2edd-4831-8254-1b6cfb4fc2b3/1-nhan-vat-homer-homer-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/54e5b9b2-6d6b-40f6-baa6-5de40f67a9e7/Homer-chan-dung.png",
+   "skill": "/__l5e/assets-v1/cdafecc9-e5cd-4235-a155-c56d0f2f4d9e/Homer-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/475b7a3d-2679-489f-9aee-20a5f9d02631/Homer-ky-nang-icon.png"
   },
   {
    "slug": "ignis",
    "name": "Ignis",
-   "portrait": "/__l5e/assets-v1/a677522a-905b-4f4b-abd2-59dea8d65eba/1-nhan-vat-ignis-ignis-chan-dung.png",
-   "skill": "/__l5e/assets-v1/c5c5c1d7-2a01-440d-b77d-db74c4e0a1b0/1-nhan-vat-ignis-ignis-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/f1993ef8-aa38-4ad5-abce-7330c0c31e9d/1-nhan-vat-ignis-ignis-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/c292a3dc-3cbd-4086-992c-3fa32eb20de9/Ignis-chan-dung.png",
+   "skill": "/__l5e/assets-v1/362197f5-3400-4be4-aa19-77178cb6b494/Ignis-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/c73e4f78-ee86-4799-95a5-4fb6a81f6e48/Ignis-ky-nang-icon.png"
   },
   {
    "slug": "iris",
    "name": "Iris",
-   "portrait": "/__l5e/assets-v1/d831ad17-ea78-4ccf-809f-c8ff84e3c87b/1-nhan-vat-iris-iris-chan-dung.png",
-   "skill": "/__l5e/assets-v1/332d6028-3e11-4224-b5db-c72eaf91b0e1/1-nhan-vat-iris-iris-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/b279bfa6-e940-45c4-b1a0-9fee5e7eb8fd/1-nhan-vat-iris-iris-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/184ff5b3-fb26-4663-9fa2-d65d415e1356/Iris-chan-dung.png",
+   "skill": "/__l5e/assets-v1/4ee2e713-e155-46ed-b99c-a290069fa871/Iris-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/a8ad11ef-0148-451d-ae61-e1bd118d8580/Iris-ky-nang-icon.png"
   },
   {
    "slug": "j-biebs",
    "name": "J.Biebs",
-   "portrait": "/__l5e/assets-v1/9cf2d5c5-d328-412e-9258-d400fb6202d7/1-nhan-vat-j.biebs-j.biebs-chan-dung.png",
-   "skill": "/__l5e/assets-v1/50033214-7a82-470c-bddc-792ab707fee6/1-nhan-vat-j.biebs-j.biebs-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/788703cd-52ee-4f6c-bbb2-f96adbe740ba/1-nhan-vat-j.biebs-j.biebs-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/fa208623-d850-4554-ba23-e396932d5ef9/J.Biebs-chan-dung.png",
+   "skill": "/__l5e/assets-v1/bb3e0152-7ea6-4f74-aa50-f568b8567ef8/J.Biebs-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/78c3fdbf-978c-4473-a0ac-fbdf1c90176c/J.Biebs-ky-nang-icon.png"
   },
   {
    "slug": "jai",
    "name": "Jai",
-   "portrait": "/__l5e/assets-v1/557c4560-c0a8-4f5c-947b-509bac1400e6/1-nhan-vat-jai-jai-chan-dung.png",
-   "skill": "/__l5e/assets-v1/73d514e6-7f58-412e-861b-7738645f9150/1-nhan-vat-jai-jai-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/7dbe7d4c-6d57-48fe-af12-5e49021926e8/1-nhan-vat-jai-jai-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/46ce4ff9-49f3-48d1-a599-83b109629a74/Jai-chan-dung.png",
+   "skill": "/__l5e/assets-v1/a9072d57-efaf-4dc2-998a-f3f1a66933e2/Jai-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/510c8a34-96bc-4b16-af9a-c956cec71d76/Jai-ky-nang-icon.png"
   },
   {
    "slug": "joseph",
    "name": "Joseph",
-   "portrait": "/__l5e/assets-v1/2d0d48b7-78c7-4e49-9bf4-36b60372ca3c/1-nhan-vat-joseph-joseph-chan-dung.png",
-   "skill": "/__l5e/assets-v1/5652650a-48f0-4c16-b6c8-0ddc483df7ce/1-nhan-vat-joseph-joseph-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/3d422dfd-2e3e-4205-8d99-c6bd644bd581/1-nhan-vat-joseph-joseph-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/8abbfb4c-ac0b-4ee2-b85b-969f2ae9dd9c/Joseph-chan-dung.png",
+   "skill": "/__l5e/assets-v1/69519fae-d1e0-4cbd-9fc2-4fd3e9a2d43b/Joseph-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/86d4c8cd-02f1-4671-912b-52fff132c375/Joseph-ky-nang-icon.png"
   },
   {
    "slug": "jota",
    "name": "Jota",
-   "portrait": "/__l5e/assets-v1/c0f1823d-95d3-4026-839b-223e20513423/1-nhan-vat-jota-jota-chan-dung.png",
-   "skill": "/__l5e/assets-v1/127b4af4-e15c-4533-9747-39ecd267af31/1-nhan-vat-jota-jota-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/2d2e02df-4348-46d7-899a-1c05610e0369/1-nhan-vat-jota-jota-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/62b92dae-2ebb-4343-8bef-73f2f3cfca4a/Jota-chan-dung.png",
+   "skill": "/__l5e/assets-v1/fbe67b2c-a1d2-481c-9031-be41af937f65/Jota-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/6b4e4d5a-00de-421b-b58b-9d0808b37537/Jota-ky-nang-icon.png"
   },
   {
    "slug": "k",
    "name": "K",
-   "portrait": "/__l5e/assets-v1/f170210d-4b48-4370-99ed-f8b64a097fa5/1-nhan-vat-k-k-chan-dung.png",
-   "skill": "/__l5e/assets-v1/2f9ab39f-5483-402f-9ee3-dcb5293ee4db/1-nhan-vat-k-k-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/780eac36-e5e7-4cf1-8154-122e8b8a0aa6/1-nhan-vat-k-k-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/20b24c00-0854-4b3f-ba46-b5a2cb85cd29/K-chan-dung.png",
+   "skill": "/__l5e/assets-v1/44880c8a-c7fb-456b-89c2-7863367204a4/K-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/48e0f455-1894-4a88-8293-cd5de4911541/K-ky-nang-icon.png"
   },
   {
    "slug": "kairos",
    "name": "Kairos",
-   "portrait": "/__l5e/assets-v1/18dda8cb-0321-45b4-a911-73f99ca18296/1-nhan-vat-kairos-kairos-chan-dung.png",
-   "skill": "/__l5e/assets-v1/fb6d3086-6d11-4a22-a58e-e879a4c201f2/1-nhan-vat-kairos-kairos-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/776a6cd2-e560-4775-b135-12501935f955/1-nhan-vat-kairos-kairos-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/613ce7b0-5b56-489e-bf75-a2b71398c5ad/Kairos-chan-dung.png",
+   "skill": "/__l5e/assets-v1/7042b9d1-d83a-47a9-83cc-50d8ca88a9cb/Kairos-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/667d1ecb-67c9-491f-b11b-e3fb40348218/Kairos-ky-nang-icon.png"
   },
   {
    "slug": "kapella",
    "name": "Kapella",
-   "portrait": "/__l5e/assets-v1/9241cea2-165b-4a39-9bbe-fa1092143130/1-nhan-vat-kapella-kapella-chan-dung.png",
-   "skill": "/__l5e/assets-v1/718314de-d67c-4628-8c90-4e1897dfb1c1/1-nhan-vat-kapella-kapella-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/4df78b07-4d2d-474d-96a8-9a34dce4e9ab/1-nhan-vat-kapella-kapella-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/b0b34e8f-8a9f-475a-9be0-696c9d664e59/Kapella-chan-dung.png",
+   "skill": "/__l5e/assets-v1/ffe37a10-4a60-4a76-8c62-70016bd32bed/Kapella-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/fad46bc1-ef4a-463d-b57e-47115f8509b3/Kapella-ky-nang-icon.png"
   },
   {
    "slug": "kassie",
    "name": "Kassie",
-   "portrait": "/__l5e/assets-v1/e4d28a03-c032-42a4-8ad8-50561b9797b0/1-nhan-vat-kassie-kassie-chan-dung.png",
-   "skill": "/__l5e/assets-v1/4c65f92e-fe62-43da-9315-8dded98edd21/1-nhan-vat-kassie-kassie-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/c6dcb136-8186-4315-b97c-bb612b557eef/1-nhan-vat-kassie-kassie-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/2f577788-19cd-40ae-a0c6-3138430b484e/Kassie-chan-dung.png",
+   "skill": "/__l5e/assets-v1/d9b6b8de-e2f3-4596-a149-a040ff58cc4e/Kassie-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/014a76eb-c615-450d-8aba-f2179a02d46e/Kassie-ky-nang-icon.png"
   },
   {
    "slug": "kelly",
    "name": "Kelly",
-   "portrait": "/__l5e/assets-v1/ff4621a1-3121-4409-b7e3-983e34857ba0/1-nhan-vat-kelly-kelly-chan-dung.png",
-   "skill": "/__l5e/assets-v1/634908cc-e607-4726-bb23-52c85fe2067f/1-nhan-vat-kelly-kelly-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/fe0db8e4-4bcf-4005-b3d1-512064193f8e/1-nhan-vat-kelly-kelly-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/10758856-4183-412a-8e3a-58ac92ec21be/Kelly-chan-dung.png",
+   "skill": "/__l5e/assets-v1/49d499ab-f033-4916-a314-b377dd38b964/Kelly-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/1552baab-5812-41ef-aa01-18e4c377916c/Kelly-ky-nang-icon.png"
   },
   {
    "slug": "kenta",
    "name": "Kenta",
-   "portrait": "/__l5e/assets-v1/472a308a-44ea-4562-882a-7073c7b0a8fe/1-nhan-vat-kenta-kenta-chan-dung.png",
-   "skill": "/__l5e/assets-v1/357fb979-8a30-4dc9-9705-71ebecbe0397/1-nhan-vat-kenta-kenta-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/54f2ba7b-3a87-4634-878f-4fa78f48f181/1-nhan-vat-kenta-kenta-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/e1335b0f-1219-407a-8a7c-3eebdfcec4d6/Kenta-chan-dung.png",
+   "skill": "/__l5e/assets-v1/fc4cb6d4-3efd-4880-bba5-0f711f83effb/Kenta-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/10696c68-7c76-4e9c-8360-3a43159440ef/Kenta-ky-nang-icon.png"
   },
   {
    "slug": "kla",
    "name": "Kla",
-   "portrait": "/__l5e/assets-v1/8c9671ca-4cdf-482e-81a4-27187684cb13/1-nhan-vat-kla-kla-chan-dung.png",
-   "skill": "/__l5e/assets-v1/68fba1f9-4718-4270-936e-660e73f861ca/1-nhan-vat-kla-kla-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/719eecad-2ce5-40fc-b254-13683a13ca93/1-nhan-vat-kla-kla-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/8df146b3-9537-4a53-a8e6-6ac4b5ee5b4b/Kla-chan-dung.png",
+   "skill": "/__l5e/assets-v1/a0fa90e5-0763-4b3f-8562-8cde07785403/Kla-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/2d54aa01-2911-4129-8ce9-bcf584a5ef29/Kla-ky-nang-icon.png"
   },
   {
    "slug": "koda",
    "name": "Koda",
-   "portrait": "/__l5e/assets-v1/4de6bb8c-ae5e-4616-a2bd-7b6cf61e9cb1/1-nhan-vat-koda-koda-chan-dung.png",
-   "skill": "/__l5e/assets-v1/efdcb223-3118-4b95-9a33-2d25e586a624/1-nhan-vat-koda-koda-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/6acbeb43-ad71-4036-8e5a-7c42e7370014/1-nhan-vat-koda-koda-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/0d3dd4d2-d619-4dee-ae8b-fb533551fce0/Koda-chan-dung.png",
+   "skill": "/__l5e/assets-v1/526b114a-0c8d-47aa-87e1-45724a47eb4c/Koda-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/0b4f399c-a541-4157-85b3-e9118d078b5f/Koda-ky-nang-icon.png"
   },
   {
    "slug": "laura",
    "name": "Laura",
-   "portrait": "/__l5e/assets-v1/20ea1cdd-9328-42fa-a139-5a232120be9e/1-nhan-vat-laura-laura-chan-dung.png",
-   "skill": "/__l5e/assets-v1/d17ce033-2a9d-4d97-b697-00bcff59faf0/1-nhan-vat-laura-laura-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/98a0451b-9dda-4202-b581-f55568bd0057/1-nhan-vat-laura-laura-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/d364a047-f459-464d-8742-80c1890d83c5/Laura-chan-dung.png",
+   "skill": "/__l5e/assets-v1/689b66e6-89b1-4053-8802-5dcd94d07c89/Laura-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/f043f71e-89f4-4af7-888b-18a14e8fe908/Laura-ky-nang-icon.png"
   },
   {
    "slug": "leon",
    "name": "Leon",
-   "portrait": "/__l5e/assets-v1/34672500-19cb-4d2b-88a8-8784cfeb9017/1-nhan-vat-leon-leon-chan-dung.png",
-   "skill": "/__l5e/assets-v1/3e06b19d-c7f8-4ae4-8801-8257d1e64a8b/1-nhan-vat-leon-leon-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/89238e86-fc18-4e8b-965e-5f52d22bd6a6/1-nhan-vat-leon-leon-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/fcc3bd96-1aff-48aa-bf06-276a0e41c375/Leon-chan-dung.png",
+   "skill": "/__l5e/assets-v1/da2df44e-f8e9-4ed6-b972-f99c76791720/Leon-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/8c4df0d4-db3b-434b-90a3-20ef5c24bc32/Leon-ky-nang-icon.png"
   },
   {
    "slug": "lila",
    "name": "Lila",
-   "portrait": "/__l5e/assets-v1/3f1d79d4-02fe-44e5-9612-31dee2e23706/1-nhan-vat-lila-lila-chan-dung.png",
-   "skill": "/__l5e/assets-v1/27f455ae-83f5-4df6-9a5e-c0c0e10b0ae6/1-nhan-vat-lila-lila-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/169b23cc-e39a-4424-9d47-beecd1de034d/1-nhan-vat-lila-lila-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/f9bfc710-e451-4f8a-beec-4c001470143b/Lila-chan-dung.png",
+   "skill": "/__l5e/assets-v1/1fccffd4-14cc-4c0c-9967-432b00cd53d3/Lila-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/15c21251-c744-48fe-a99f-19d73ccf1b4d/Lila-ky-nang-icon.png"
   },
   {
    "slug": "luna",
    "name": "Luna",
-   "portrait": "/__l5e/assets-v1/bc00d566-f721-45f9-b371-52fb66fec173/1-nhan-vat-luna-luna-chan-dung.png",
-   "skill": "/__l5e/assets-v1/8bafd94c-96a6-4eae-9a7c-375ad376f3bd/1-nhan-vat-luna-luna-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/0d786b95-0420-43ae-89da-5dcf0615754a/1-nhan-vat-luna-luna-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/2af0b34e-9c6c-4225-b34d-40f60778adcc/Luna-chan-dung.png",
+   "skill": "/__l5e/assets-v1/57b7d409-c9da-43b2-8b3d-b68fb1ae97d1/Luna-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/6e56911c-6c31-4a88-8f47-e7de874663b6/Luna-ky-nang-icon.png"
   },
   {
    "slug": "luqueta",
    "name": "Luqueta",
-   "portrait": "/__l5e/assets-v1/637af564-0715-4ee1-abd6-892008aa9e98/1-nhan-vat-luqueta-luqueta-chan-dung.png",
-   "skill": "/__l5e/assets-v1/d634b5ab-e523-4f51-ac28-917806527c01/1-nhan-vat-luqueta-luqueta-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/706b15e0-9d3a-4c99-8cd5-e3b5b0ddd1ec/1-nhan-vat-luqueta-luqueta-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/be68b7e0-4b75-4902-a0c1-4ebb2f2417c6/Luqueta-chan-dung.png",
+   "skill": "/__l5e/assets-v1/24d32f57-9e0f-459b-a179-27e44b44aae5/Luqueta-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/9ec05863-276f-45cf-bcfb-f8f976e1e8a1/Luqueta-ky-nang-icon.png"
   },
   {
    "slug": "maro",
    "name": "Maro",
-   "portrait": "/__l5e/assets-v1/950d3837-7a24-476f-9a02-c6e0f2d6102d/1-nhan-vat-maro-maro-chan-dung.png",
-   "skill": "/__l5e/assets-v1/3c232ec3-dea6-43c1-8ff0-bcdbe970f21e/1-nhan-vat-maro-maro-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/133b60d0-547f-466d-863d-e423a9785524/1-nhan-vat-maro-maro-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/ffcfc688-1f16-4fac-9b27-d1a37cc6505e/Maro-chan-dung.png",
+   "skill": "/__l5e/assets-v1/0de4a1c5-6a09-45da-8fe5-b894bf2aea1c/Maro-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/c20a9c61-e6a2-4bf3-b418-31ec5ef44ab8/Maro-ky-nang-icon.png"
   },
   {
    "slug": "maxim",
    "name": "Maxim",
-   "portrait": "/__l5e/assets-v1/43f568dd-166c-475c-af9c-a3da553d2976/1-nhan-vat-maxim-maxim-chan-dung.png",
-   "skill": "/__l5e/assets-v1/4c283279-5a83-495e-9e12-574dc796a31f/1-nhan-vat-maxim-maxim-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/7894c77a-fa24-4208-9125-437543901878/1-nhan-vat-maxim-maxim-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/dece8902-ae19-48ed-a015-b3095af66eb6/Maxim-chan-dung.png",
+   "skill": "/__l5e/assets-v1/553d038c-70d6-44bb-b335-ba1e39dc9bcb/Maxim-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/12df345a-e30b-4826-b63b-e45fd13ac04e/Maxim-ky-nang-icon.png"
   },
   {
    "slug": "miguel",
    "name": "Miguel",
-   "portrait": "/__l5e/assets-v1/ebf05bb3-f460-4676-8a55-f40b09cd7fcb/1-nhan-vat-miguel-miguel-chan-dung.png",
-   "skill": "/__l5e/assets-v1/4d45da87-5ef3-4d39-8b2e-7e03a1e0c4d0/1-nhan-vat-miguel-miguel-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/81c4eb68-63d5-4f79-85c0-9561da5b91f4/1-nhan-vat-miguel-miguel-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/e85e81c0-57bc-4544-98a5-695f243b32b8/Miguel-chan-dung.png",
+   "skill": "/__l5e/assets-v1/165f95e2-55c0-4346-9b55-7edc57a17bd6/Miguel-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/58b98fa6-020c-433d-a16e-f64ecff685b6/Miguel-ky-nang-icon.png"
   },
   {
    "slug": "misha",
    "name": "Misha",
-   "portrait": "/__l5e/assets-v1/c2e60826-90d0-42d1-8711-015475bcef02/1-nhan-vat-misha-misha-chan-dung.png",
-   "skill": "/__l5e/assets-v1/a1a936a3-0a6e-4f68-b1dc-a78153ac7f4c/1-nhan-vat-misha-misha-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/10f38709-31e3-41c6-abe4-18520198625d/1-nhan-vat-misha-misha-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/47368848-ce14-4b1a-be49-bb0b2254c3d7/Misha-chan-dung.png",
+   "skill": "/__l5e/assets-v1/cde2f6fb-8260-494a-a1b8-646f0fb1ebbe/Misha-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/595cd198-a92f-4e98-be77-e83245ebbbf4/Misha-ky-nang-icon.png"
   },
   {
    "slug": "moco",
    "name": "Moco",
-   "portrait": "/__l5e/assets-v1/4e8eb543-8d16-44c6-9e76-b67581042041/1-nhan-vat-moco-moco-chan-dung.png",
-   "skill": "/__l5e/assets-v1/857390fb-3df7-41ee-92bc-048f75901e7e/1-nhan-vat-moco-moco-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/a143fd78-ba07-43ab-b57f-7a47033184b2/1-nhan-vat-moco-moco-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/8a2594c4-a451-478b-ad45-ea3c520747c0/Moco-chan-dung.png",
+   "skill": "/__l5e/assets-v1/e3d0d3dc-f2f1-4987-a428-afc5201c4336/Moco-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/250af9a3-90c2-44a3-a53e-90bd913d67e5/Moco-ky-nang-icon.png"
   },
   {
    "slug": "morse",
    "name": "Morse",
-   "portrait": "/__l5e/assets-v1/0038eff4-b670-430d-863f-e5ffd1d32444/1-nhan-vat-morse-morse-chan-dung.png",
-   "skill": "/__l5e/assets-v1/388575fd-28ec-4c60-ad3a-afb162e81ff1/1-nhan-vat-morse-morse-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/96408935-3907-43f4-88b5-00a0336b92a4/1-nhan-vat-morse-morse-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/a60e2de4-384d-4a41-a070-2af80d1f21ee/Morse-chan-dung.png",
+   "skill": "/__l5e/assets-v1/d87d4162-811c-45c9-ad56-0431c7e9aaf4/Morse-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/5a43ad43-6720-4c1c-bcb8-5f8c152d0377/Morse-ky-nang-icon.png"
   },
   {
    "slug": "nairi",
    "name": "Nairi",
-   "portrait": "/__l5e/assets-v1/eb830022-1bfa-41d2-bc92-4f111b80062a/1-nhan-vat-nairi-nairi-chan-dung.png",
-   "skill": "/__l5e/assets-v1/ee174c90-ff75-4bb3-b597-e13804f5fe88/1-nhan-vat-nairi-nairi-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/236deacc-59dd-4442-97ae-d98f01c36413/1-nhan-vat-nairi-nairi-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/b0c9e1f6-73f3-418d-97c0-d84bee37fd92/Nairi-chan-dung.png",
+   "skill": "/__l5e/assets-v1/94a3e081-58dc-4ef0-8947-bd9d50c255de/Nairi-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/1ea882fb-a5db-4a62-a181-85d2dc3b2559/Nairi-ky-nang-icon.png"
   },
   {
    "slug": "nero",
    "name": "Nero",
-   "portrait": "/__l5e/assets-v1/39a244a9-56ad-45d6-b42f-bcf87e61f681/1-nhan-vat-nero-nero-chan-dung.png",
-   "skill": "/__l5e/assets-v1/083f7562-344b-4c43-802d-64f7e17b3354/1-nhan-vat-nero-nero-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/02a4baf3-1eb1-4aaf-b8ee-077b79357257/1-nhan-vat-nero-nero-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/0e0eca17-3440-4af3-93f1-762b41376678/Nero-chan-dung.png",
+   "skill": "/__l5e/assets-v1/a6964ad6-4737-4bab-a264-aeee3d73ff18/Nero-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/f4dc82b4-f0fa-4596-8706-20cf862c4f1f/Nero-ky-nang-icon.png"
   },
   {
    "slug": "nikita",
    "name": "Nikita",
-   "portrait": "/__l5e/assets-v1/b461414b-1fe7-41a3-b9b8-b5803700c94f/1-nhan-vat-nikita-nikita-chan-dung.png",
-   "skill": "/__l5e/assets-v1/1a382d51-f8af-4de5-9b8d-31fd07eccc1f/1-nhan-vat-nikita-nikita-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/c0d0ed39-aa69-4aa0-a939-2c5855b3d1a1/1-nhan-vat-nikita-nikita-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/246064f7-7c50-4b75-8da0-73229d3c43a4/Nikita-chan-dung.png",
+   "skill": "/__l5e/assets-v1/6ec14341-3f41-4cdc-8b14-452521298e28/Nikita-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/0ec602b1-f53b-4dca-9448-0779a31cf500/Nikita-ky-nang-icon.png"
   },
   {
    "slug": "notora",
    "name": "Notora",
-   "portrait": "/__l5e/assets-v1/d396c03c-2c61-4817-8941-2e96f14dcb95/1-nhan-vat-notora-notora-chan-dung.png",
-   "skill": "/__l5e/assets-v1/a5e3ddf8-2458-408f-b43d-db5461b55cec/1-nhan-vat-notora-notora-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/9d6e4af3-2421-43de-a31d-13a528d6c737/1-nhan-vat-notora-notora-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/06705cc2-5b43-42d9-ac0d-4b457cebb80a/Notora-chan-dung.png",
+   "skill": "/__l5e/assets-v1/4a6fdfd8-98be-48d0-adc7-3734e6b182a4/Notora-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/1252dd4a-7af6-4b25-a345-25d540885cb7/Notora-ky-nang-icon.png"
   },
   {
    "slug": "olivia",
    "name": "Olivia",
-   "portrait": "/__l5e/assets-v1/2b11a757-ce18-495a-880c-7a9902ab54a2/1-nhan-vat-olivia-olivia-chan-dung.png",
-   "skill": "/__l5e/assets-v1/504338af-9912-4627-a6ec-b1b6d08bdaa7/1-nhan-vat-olivia-olivia-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/825151bd-d656-4e99-85b0-1eda4a85630b/1-nhan-vat-olivia-olivia-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/6add17c0-6c64-4000-a585-56fa734be482/Olivia-chan-dung.png",
+   "skill": "/__l5e/assets-v1/c1c70046-4068-4a87-b734-78ede1576a89/Olivia-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/712789d9-8258-439b-a519-4f6bedfc027c/Olivia-ky-nang-icon.png"
   },
   {
    "slug": "orion",
    "name": "Orion",
-   "portrait": "/__l5e/assets-v1/e2317f5e-7a44-42f3-8526-658127c74205/1-nhan-vat-orion-orion-chan-dung.png",
-   "skill": "/__l5e/assets-v1/cd78d762-098f-4cdb-8eb3-2d711f11ff03/1-nhan-vat-orion-orion-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/103ac571-99b2-4726-9f6b-186bbe860a4c/1-nhan-vat-orion-orion-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/893b23a3-0860-4ccd-9b12-f63fbb04b96b/Orion-chan-dung.png",
+   "skill": "/__l5e/assets-v1/a56f02eb-823b-47fc-a5af-972770f8d377/Orion-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/e6040321-b8d2-4bd7-8ccb-e57c611d3dbe/Orion-ky-nang-icon.png"
   },
   {
    "slug": "oscar",
    "name": "Oscar",
-   "portrait": "/__l5e/assets-v1/a19b1d36-3914-424e-b10b-77edddf80b4b/1-nhan-vat-oscar-oscar-chan-dung.png",
-   "skill": "/__l5e/assets-v1/92f81ad8-fc45-4c9f-a238-9da5e0dcafe4/1-nhan-vat-oscar-oscar-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/92aa77ab-096b-4c0e-8569-3f23088ddfc1/1-nhan-vat-oscar-oscar-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/b6967990-e330-4641-a385-8c12ac98a951/Oscar-chan-dung.png",
+   "skill": "/__l5e/assets-v1/f15f83f6-2331-4cd8-bb6f-2b3496a7c546/Oscar-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/22b37fe4-afb8-403d-a27d-4efd7cd97bac/Oscar-ky-nang-icon.png"
   },
   {
    "slug": "otho",
    "name": "Otho",
-   "portrait": "/__l5e/assets-v1/be3a4fbf-67fb-4aba-8283-f79172909b84/1-nhan-vat-otho-otho-chan-dung.png",
-   "skill": "/__l5e/assets-v1/fbfe96af-1a40-4035-8eed-fd2c9b87c2f6/1-nhan-vat-otho-otho-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/d24c72e2-cee0-4e5c-b82c-8eda01dfd14b/1-nhan-vat-otho-otho-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/127a0fc7-b8b5-4901-aada-24a1b6466e77/Otho-chan-dung.png",
+   "skill": "/__l5e/assets-v1/c3b16e00-d42f-4417-a8e3-29111b4b2c6a/Otho-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/3d9ef7f8-5ca3-4989-8c58-eaaa46d97b34/Otho-ky-nang-icon.png"
   },
   {
    "slug": "paloma",
    "name": "Paloma",
-   "portrait": "/__l5e/assets-v1/a3a635ca-7b3f-4b57-96e6-da4c6f591178/1-nhan-vat-paloma-paloma-chan-dung.png",
-   "skill": "/__l5e/assets-v1/3eaf9134-7b25-4ac5-9a15-2ad220a06150/1-nhan-vat-paloma-paloma-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/85d4ac50-6ce6-4cbe-9de5-61b9b026d920/1-nhan-vat-paloma-paloma-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/58ab8288-c3fb-4e38-8e1f-bf227a4c1161/Paloma-chan-dung.png",
+   "skill": "/__l5e/assets-v1/30ba1ebe-81c6-4fc9-9191-5bf58a153da7/Paloma-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/79134fde-1683-4337-a5a9-ceaefbf9aa40/Paloma-ky-nang-icon.png"
   },
   {
    "slug": "rafael",
    "name": "Rafael",
-   "portrait": "/__l5e/assets-v1/bfef2f29-de2b-420c-aede-38e0b148183e/1-nhan-vat-rafael-rafael-chan-dung.png",
-   "skill": "/__l5e/assets-v1/19e96bba-ccb3-4fee-b4e7-2d2de9b9a18b/1-nhan-vat-rafael-rafael-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/87b66333-df09-4e67-ad9e-f96d43f55145/1-nhan-vat-rafael-rafael-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/43a5c3bd-cf98-4e46-9f5c-35046f044c79/Rafael-chan-dung.png",
+   "skill": "/__l5e/assets-v1/258bebec-fb17-4503-8331-1546ba55d8bc/Rafael-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/b99af867-107c-413d-9c9e-263c3821bb83/Rafael-ky-nang-icon.png"
   },
   {
    "slug": "ray",
    "name": "Ray",
-   "portrait": "/__l5e/assets-v1/9bcd20d8-b872-4dc0-862c-80ce1726846d/1-nhan-vat-ray-ray-chan-dung.png",
-   "skill": "/__l5e/assets-v1/b4a0dc90-2aab-475f-824c-a43cfebae6bb/1-nhan-vat-ray-ray-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/ebd4da1d-9115-4f8c-a2a4-04a114c86a48/1-nhan-vat-ray-ray-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/5edbcbfd-518b-4f31-826d-874ddf7964ab/Ray-chan-dung.png",
+   "skill": "/__l5e/assets-v1/8e27bfe5-9801-4ae1-820a-d1a3b134e1d6/Ray-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/3fee7628-260c-4995-a27f-7e5f3f957678/Ray-ky-nang-icon.png"
   },
   {
    "slug": "rin",
    "name": "Rin",
-   "portrait": "/__l5e/assets-v1/2f2bb464-458d-46aa-b5ed-75e8825c3ada/1-nhan-vat-rin-rin-chan-dung.png",
-   "skill": "/__l5e/assets-v1/095c0d75-f1b7-4433-99a9-3897a45a9aef/1-nhan-vat-rin-rin-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/7cce9fe2-29eb-4059-a7a0-334e4e57e5ff/1-nhan-vat-rin-rin-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/7b8b2795-63ff-4e8d-8fe7-9eae170f7bad/Rin-chan-dung.png",
+   "skill": "/__l5e/assets-v1/4e72f4ca-8ae6-4fc6-a3fa-550567958dc5/Rin-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/7e3c282e-f060-4a2a-81d2-2f5e597af222/Rin-ky-nang-icon.png"
   },
   {
    "slug": "ryden",
    "name": "Ryden",
-   "portrait": "/__l5e/assets-v1/c536fe88-c069-4931-ab46-974ab19922d7/1-nhan-vat-ryden-ryden-chan-dung.png",
-   "skill": "/__l5e/assets-v1/47aef48e-8a29-45bd-a285-c01f9b3268f3/1-nhan-vat-ryden-ryden-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/b1b70ba1-23e9-4a75-bf95-3ed4105e8857/1-nhan-vat-ryden-ryden-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/e9ec74c9-a392-4a32-853b-df4f3bb85e80/Ryden-chan-dung.png",
+   "skill": "/__l5e/assets-v1/3aa47afd-6e31-494c-97a6-19727b2d397e/Ryden-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/35054cdd-f027-4848-9431-281097fc3756/Ryden-ky-nang-icon.png"
   },
   {
    "slug": "santino",
    "name": "Santino",
-   "portrait": "/__l5e/assets-v1/332ec478-4978-42f4-b8c3-53ef4f8a7667/1-nhan-vat-santino-santino-chan-dung.png",
-   "skill": "/__l5e/assets-v1/a3624bc8-5325-4cc3-8bf9-8ac9716eece4/1-nhan-vat-santino-santino-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/1866f755-6c89-42e5-9ace-ffef49edcf40/1-nhan-vat-santino-santino-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/8ffb0730-180f-42cd-a94d-d5201f830f18/Santino-chan-dung.png",
+   "skill": "/__l5e/assets-v1/113e37b8-f1f4-4716-adcd-f43b8f541bed/Santino-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/0e5324f7-a8a0-49a4-927f-ab77d3976407/Santino-ky-nang-icon.png"
   },
   {
    "slug": "shani",
    "name": "Shani",
-   "portrait": "/__l5e/assets-v1/e395dc8b-cd44-4460-9c7a-31b099294a16/1-nhan-vat-shani-shani-chan-dung.png",
-   "skill": "/__l5e/assets-v1/73ff9671-52a7-41dd-b35c-df08d555377f/1-nhan-vat-shani-shani-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/702d77f9-8ac2-430b-8f2b-c54d4dfeba27/1-nhan-vat-shani-shani-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/74aa6691-9157-4be1-9cd6-f79e863dfa1c/Shani-chan-dung.png",
+   "skill": "/__l5e/assets-v1/05a65bda-c766-4841-b135-1a6c3f227be5/Shani-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/e593c60d-cf8f-44e7-a577-70a04a4c077b/Shani-ky-nang-icon.png"
   },
   {
    "slug": "shirou",
    "name": "Shirou",
-   "portrait": "/__l5e/assets-v1/0138d5e8-3166-4ceb-8ccf-6e490b8120d8/1-nhan-vat-shirou-shirou-chan-dung.png",
-   "skill": "/__l5e/assets-v1/e50c1604-6022-4159-8bf8-1b75ac1004ed/1-nhan-vat-shirou-shirou-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/89af2d95-deb6-4806-9706-ae19a19de9a9/1-nhan-vat-shirou-shirou-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/d0f50416-e891-4c66-8e04-574f01bbc50e/Shirou-chan-dung.png",
+   "skill": "/__l5e/assets-v1/64b73848-0ce6-4657-b06d-178bc599dac2/Shirou-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/840e55b2-9220-4baf-83d1-836bcec86e33/Shirou-ky-nang-icon.png"
   },
   {
    "slug": "skyler",
    "name": "Skyler",
-   "portrait": "/__l5e/assets-v1/d116d3c0-87de-409e-8629-d1bcd90211aa/1-nhan-vat-skyler-skyler-chan-dung.png",
-   "skill": "/__l5e/assets-v1/d8c3dc7c-2e90-423d-92bb-7c408977ff06/1-nhan-vat-skyler-skyler-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/0366c383-21f3-47ed-b5bf-298d44928219/1-nhan-vat-skyler-skyler-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/f1c7ee8f-45ab-4040-8984-410f9a04d78c/Skyler-chan-dung.png",
+   "skill": "/__l5e/assets-v1/36d6c295-7d90-47a7-ac6b-e38c24c79cdb/Skyler-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/484b93d9-ef7d-4121-a405-c869db7284d3/Skyler-ky-nang-icon.png"
   },
   {
    "slug": "sonia",
    "name": "Sonia",
-   "portrait": "/__l5e/assets-v1/a399822e-004b-4046-88ae-fd5c42e36a3d/1-nhan-vat-sonia-sonia-chan-dung.png",
-   "skill": "/__l5e/assets-v1/d5f46156-0125-496d-8f72-87cdd8802a6b/1-nhan-vat-sonia-sonia-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/3d0079da-c64a-44a1-aec0-86bea4460644/1-nhan-vat-sonia-sonia-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/f90e7c69-dc4c-4fae-b1f9-ada66289a536/Sonia-chan-dung.png",
+   "skill": "/__l5e/assets-v1/b2c53d9b-09eb-4841-a43f-763f3d550668/Sonia-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/e0480f30-118e-4a3c-8ca9-8ba4e0f5015e/Sonia-ky-nang-icon.png"
   },
   {
    "slug": "steffie",
    "name": "Steffie",
-   "portrait": "/__l5e/assets-v1/97690dd6-5670-4418-a3dd-fa369ec2fcbe/1-nhan-vat-steffie-steffie-chan-dung.png",
-   "skill": "/__l5e/assets-v1/4b3aa07e-466f-4e1c-8e6f-bfc986dcc057/1-nhan-vat-steffie-steffie-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/4dfbcfaa-225c-4ae0-99ed-0192201b2645/1-nhan-vat-steffie-steffie-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/c5b524fa-aaf1-4060-bd19-f47fec78ed99/Steffie-chan-dung.png",
+   "skill": "/__l5e/assets-v1/7dbfb85d-1c30-4e93-84bf-98fdaa8080be/Steffie-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/96fed72b-0b98-4907-bc87-709bae3ce3f1/Steffie-ky-nang-icon.png"
   },
   {
    "slug": "suzy",
    "name": "Suzy",
-   "portrait": "/__l5e/assets-v1/b7919d48-6faf-485c-bd6c-bc6e8d3a8f15/1-nhan-vat-suzy-suzy-chan-dung.png",
-   "skill": "/__l5e/assets-v1/a814970f-45a2-47dd-b00f-3867ca3c5ed6/1-nhan-vat-suzy-suzy-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/eff38840-4c52-407b-b2dc-278151f8ff5a/1-nhan-vat-suzy-suzy-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/114709cc-de91-4bfe-9f2a-6277437d5194/Suzy-chan-dung.png",
+   "skill": "/__l5e/assets-v1/5911e261-1b1a-4b8a-9ee8-a29f4ba1f808/Suzy-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/a3e8ab82-25b2-41e2-aed3-5074ba46b110/Suzy-ky-nang-icon.png"
   },
   {
    "slug": "tatsuya",
    "name": "Tatsuya",
-   "portrait": "/__l5e/assets-v1/3bfa06bf-2520-43a3-a58f-e121a9d44228/1-nhan-vat-tatsuya-tatsuya-chan-dung.png",
-   "skill": "/__l5e/assets-v1/56e7e0c8-eb2e-497d-97cd-ef539d330596/1-nhan-vat-tatsuya-tatsuya-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/c56a6882-c6ae-4b81-9923-653b43e91513/1-nhan-vat-tatsuya-tatsuya-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/aa11eed5-0535-434a-8d29-2bb2e911c7eb/Tatsuya-chan-dung.png",
+   "skill": "/__l5e/assets-v1/a3481998-f85f-42a7-be8e-b67a6d8f6413/Tatsuya-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/a7366694-7964-4cfc-8239-cb5b6c9164f0/Tatsuya-ky-nang-icon.png"
   },
   {
    "slug": "thiva",
    "name": "Thiva",
-   "portrait": "/__l5e/assets-v1/6cd30176-6f56-4e0a-b0d7-eb94fc5da793/1-nhan-vat-thiva-thiva-chan-dung.png",
-   "skill": "/__l5e/assets-v1/9dd6d591-231b-4427-9218-dd73de8c89ee/1-nhan-vat-thiva-thiva-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/9e859732-1c54-473d-aefb-de23cacfd9b6/1-nhan-vat-thiva-thiva-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/c2af9413-0db6-4260-bd45-2af52d547f52/Thiva-chan-dung.png",
+   "skill": "/__l5e/assets-v1/5389ccc4-2e8b-4fbc-a314-816f383685ec/Thiva-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/69cb690c-5526-4005-ab3a-d686fb086b20/Thiva-ky-nang-icon.png"
   },
   {
    "slug": "wolfrahh",
    "name": "Wolfrahh",
-   "portrait": "/__l5e/assets-v1/a39c7c14-22d9-473f-bc27-739878b031e9/1-nhan-vat-wolfrahh-wolfrahh-chan-dung.png",
-   "skill": "/__l5e/assets-v1/89a12cc4-c383-402f-b43b-fa2209f32032/1-nhan-vat-wolfrahh-wolfrahh-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/0fbf94e2-014f-40d6-a7e1-4d5ac676296c/1-nhan-vat-wolfrahh-wolfrahh-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/824ca3b8-27c0-4236-9b96-8c49419ddaf3/Wolfrahh-chan-dung.png",
+   "skill": "/__l5e/assets-v1/6e2a6398-a054-469a-9705-a491edf0716c/Wolfrahh-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/9a2f1128-4662-46ef-852e-e6c96e8e9af6/Wolfrahh-ky-nang-icon.png"
   },
   {
    "slug": "wukong",
    "name": "Wukong",
-   "portrait": "/__l5e/assets-v1/4c117c19-80dd-4fa3-ba28-3fe3f014cda2/1-nhan-vat-wukong-wukong-chan-dung.png",
-   "skill": "/__l5e/assets-v1/2ef9066d-97bc-4030-8f7a-72dc12afc3c7/1-nhan-vat-wukong-wukong-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/3b2f422e-f2f6-4c8a-820b-04bc39e6488e/1-nhan-vat-wukong-wukong-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/07b92d59-158d-44f6-a538-34672e077ab6/Wukong-chan-dung.png",
+   "skill": "/__l5e/assets-v1/88459bab-508b-4e78-b40c-864f0d9446d8/Wukong-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/b1d03a20-8677-4d5e-a72b-0f10531adad0/Wukong-ky-nang-icon.png"
   },
   {
    "slug": "xayne",
    "name": "Xayne",
-   "portrait": "/__l5e/assets-v1/bc2c8737-2803-4def-ba08-e2344f290565/1-nhan-vat-xayne-xayne-chan-dung.png",
-   "skill": "/__l5e/assets-v1/adab3b57-71ca-4154-bf04-e8a78904cf6e/1-nhan-vat-xayne-xayne-ky-nang.png",
-   "skillIcon": "/__l5e/assets-v1/6bc1025a-0cda-44b8-b249-faf3dcea5aa0/1-nhan-vat-xayne-xayne-ky-nang-icon.png"
+   "portrait": "/__l5e/assets-v1/6374512c-50c1-43b1-b7d3-e9959ec5361c/Xayne-chan-dung.png",
+   "skill": "/__l5e/assets-v1/5218c9c9-6cc1-4457-b852-72da28211627/Xayne-ky-nang.png",
+   "skillIcon": "/__l5e/assets-v1/f581ca24-ce48-4fe3-af81-426245d3eff1/Xayne-ky-nang-icon.png"
   }
  ],
  "pets": [
   {
    "slug": "bao-bong-dem",
    "name": "Báo bóng đêm",
-   "image": "/__l5e/assets-v1/33ba5434-33e4-4fcf-b418-f07309994bd2/2-tro-thu-bao-bong-dem-bao-bong-dem.png",
-   "skillIcon": "/__l5e/assets-v1/00650a31-e583-42e2-980b-0cd02fb504fe/2-tro-thu-bao-bong-dem-bao-bong-dem-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/0c7f8150-0dc7-4937-8ad5-f7dbb3079ef2/Bao-bong-dem.png",
+   "skillIcon": "/__l5e/assets-v1/1c865659-3673-474c-a563-8d5053c9b5a3/Bao-bong-dem-ky-nang-icon.png"
   },
   {
    "slug": "ca-map-finn",
    "name": "Cá Mập Finn",
-   "image": "/__l5e/assets-v1/6ff4d9f4-4e5e-4e6d-8028-d155c2a836a9/2-tro-thu-ca-map-finn-ca-map-finn.png",
-   "skillIcon": "/__l5e/assets-v1/a6814d56-cd89-4bae-91b5-34ca29be17a4/2-tro-thu-ca-map-finn-ca-map-finn-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/ead2dcbb-a9a6-40b1-8ed0-d95dfb071b8b/Ca-Map-Finn.png",
+   "skillIcon": "/__l5e/assets-v1/dd4ff581-045b-45f3-95ef-3c840bb1e88d/Ca-Map-Finn-ky-nang-icon.png"
   },
   {
    "slug": "cu-trinh-sat",
    "name": "Cú Trinh Sát",
-   "image": "/__l5e/assets-v1/53494141-176f-4eba-ab5d-eac4e9fddfbd/2-tro-thu-cu-trinh-sat-cu-trinh-sat.png",
-   "skillIcon": "/__l5e/assets-v1/af338489-84fa-4a90-9688-57407e126c30/2-tro-thu-cu-trinh-sat-cu-trinh-sat-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/a6755352-6651-4952-a7d5-424fa8251f4a/Cu-Trinh-Sat.png",
+   "skillIcon": "/__l5e/assets-v1/c02399ee-406a-4655-9f91-e3b57eaa272d/Cu-Trinh-Sat-ky-nang-icon.png"
   },
   {
    "slug": "cun-robot",
    "name": "Cún Robot",
-   "image": "/__l5e/assets-v1/4158b38e-8df3-4db0-a79d-bee5257532b5/2-tro-thu-cun-robot-cun-robot.png"
+   "image": "/__l5e/assets-v1/04ef5148-b2a4-4a1e-8eb1-0013cccb206d/Cun-Robot.png"
   },
   {
    "slug": "dai-bang",
    "name": "Đại bàng",
-   "image": "/__l5e/assets-v1/9579c829-27e1-4fa1-b52a-11eae6532c5e/2-tro-thu-dai-bang-dai-bang.png",
-   "skillIcon": "/__l5e/assets-v1/82178925-b6b3-46e6-bf3a-8178f0c23387/2-tro-thu-dai-bang-dai-bang-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/f5620bfa-5cea-4dac-b6d4-ae18d153a555/Dai-bang.png",
+   "skillIcon": "/__l5e/assets-v1/25ae4198-7b96-47ef-998a-f7426be5bcbd/Dai-bang-ky-nang-icon.png"
   },
   {
    "slug": "dau-si-khi",
    "name": "Đấu sĩ khỉ",
-   "image": "/__l5e/assets-v1/822835a5-d12a-487e-86b4-7ef17c25e056/2-tro-thu-dau-si-khi-dau-si-khi.png",
-   "skillIcon": "/__l5e/assets-v1/a8d55ffa-d80d-40dd-9052-f9007c938be1/2-tro-thu-dau-si-khi-dau-si-khi-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/f0b882f9-dc5e-4c32-994e-edbc37706ec2/Dau-si-khi.png",
+   "skillIcon": "/__l5e/assets-v1/b8d49595-60fe-4836-a784-a6b2f0ee4517/Dau-si-khi-ky-nang-icon.png"
   },
   {
    "slug": "fang",
    "name": "Fang",
-   "image": "/__l5e/assets-v1/8b748cee-7c2f-4f39-a7de-3b3b15856b07/2-tro-thu-fang-fang.png",
-   "skillIcon": "/__l5e/assets-v1/d9325bc6-03be-416b-947d-c9f0c866c9de/2-tro-thu-fang-fang-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/651799d3-f944-441c-981a-470dcac84304/Fang.png",
+   "skillIcon": "/__l5e/assets-v1/d3bbd6f3-bf8b-4edf-9554-062a9a41ca29/Fang-ky-nang-icon.png"
   },
   {
    "slug": "gau-meo-rockie",
    "name": "Gấu mèo Rockie",
-   "image": "/__l5e/assets-v1/49dbedf3-90be-41f0-b1c1-f92b14d8a9e6/2-tro-thu-gau-meo-rockie-gau-meo-rockie.png",
-   "skillIcon": "/__l5e/assets-v1/fa62f6d5-171f-4fbd-a9ed-e99b97ef4fe8/2-tro-thu-gau-meo-rockie-gau-meo-rockie-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/f20e20dc-cc94-4459-91c9-51a13e4907b0/Gau-meo-Rockie.png",
+   "skillIcon": "/__l5e/assets-v1/5255b3b5-a2fa-4569-a771-0c1747bef18d/Gau-meo-Rockie-ky-nang-icon.png"
   },
   {
    "slug": "ho-ly",
    "name": "Hồ ly",
-   "image": "/__l5e/assets-v1/9732c211-9858-4459-90a4-954696dde501/2-tro-thu-ho-ly-ho-ly.png",
-   "skillIcon": "/__l5e/assets-v1/ff1ca7f5-d0e0-4489-ad5d-11ac4e6f0c16/2-tro-thu-ho-ly-ho-ly-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/7b560408-f096-4cec-8300-e1e857ba96e7/Ho-ly.png",
+   "skillIcon": "/__l5e/assets-v1/03c47996-52af-4d52-b22e-51975a03704c/Ho-ly-ky-nang-icon.png"
   },
   {
    "slug": "kactus",
    "name": "Kactus",
-   "image": "/__l5e/assets-v1/1e4eb69f-1b75-45fb-b9e5-861837fd6723/2-tro-thu-kactus-kactus.png",
-   "skillIcon": "/__l5e/assets-v1/c7079a0f-f0d9-4e8d-99d2-590b64b80198/2-tro-thu-kactus-kactus-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/3cfc3fde-c701-4bc5-87c1-606cac2f91ea/Kactus.png",
+   "skillIcon": "/__l5e/assets-v1/9fcb88d8-0cf1-485f-a919-b0325a8a071f/Kactus-ky-nang-icon.png"
   },
   {
    "slug": "long-than-arvon",
    "name": "Long Thần Arvon",
-   "image": "/__l5e/assets-v1/190b4c66-c719-4004-9c2a-ec398c0fbef8/2-tro-thu-long-than-arvon-long-than-arvon.png",
-   "skillIcon": "/__l5e/assets-v1/e92b2493-48e8-43d4-8a5f-d1bbd5661304/2-tro-thu-long-than-arvon-long-than-arvon-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/9854b906-cc84-47aa-812c-bb1ecb814f9a/Long-Than-Arvon.png",
+   "skillIcon": "/__l5e/assets-v1/d3f3f60d-04cb-4445-8f1b-a2e166c33ca7/Long-Than-Arvon-ky-nang-icon.png"
   },
   {
    "slug": "mat-vu-tho-bong",
    "name": "Mật vụ thỏ bông",
-   "image": "/__l5e/assets-v1/0f353cfd-2ee5-48ae-bf34-47725c022fd4/2-tro-thu-mat-vu-tho-bong-mat-vu-tho-bong.png",
-   "skillIcon": "/__l5e/assets-v1/29e027c5-1f91-4d77-bb4d-b63caa6a540b/2-tro-thu-mat-vu-tho-bong-mat-vu-tho-bong-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/ee1b04a7-dce6-48be-a049-16e5a850a2a9/Mat-vu-tho-bong.png",
+   "skillIcon": "/__l5e/assets-v1/4b447c51-c7f7-4dd6-8e04-25144b97903b/Mat-vu-tho-bong-ky-nang-icon.png"
   },
   {
    "slug": "meo-meo",
    "name": "Mèo mèo",
-   "image": "/__l5e/assets-v1/225ca8fe-b53f-46de-b3e0-ae61298dfc9f/2-tro-thu-meo-meo-meo-meo.png"
+   "image": "/__l5e/assets-v1/fd3488e3-1d88-45f4-b65a-b7c13e450c10/Meo-meo.png"
   },
   {
    "slug": "moony",
    "name": "Moony",
-   "image": "/__l5e/assets-v1/b34a6895-a8a8-4fce-99c4-9db69000f157/2-tro-thu-moony-moony.png",
-   "skillIcon": "/__l5e/assets-v1/9cdf1a35-0f20-427d-829e-4888d1ddb3ba/2-tro-thu-moony-moony-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/9709eb91-9f8e-4f0b-8c7b-ff778098d24c/Moony.png",
+   "skillIcon": "/__l5e/assets-v1/74b003d9-1211-45ba-b37d-c770ebf99089/Moony-ky-nang-icon.png"
   },
   {
    "slug": "mr-waggor",
    "name": "Mr.Waggor",
-   "image": "/__l5e/assets-v1/5741b56a-4c3f-4f4b-b25a-ffd5bb7f2cc2/2-tro-thu-mr.waggor-mr.waggor.png",
-   "skillIcon": "/__l5e/assets-v1/575f398f-58e3-473f-8537-ff44f102852b/2-tro-thu-mr.waggor-mr.waggor-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/eed0a434-4a0f-451c-855f-f5eff96fe608/Mr.Waggor.png",
+   "skillIcon": "/__l5e/assets-v1/4cc8a9bb-88a0-4073-ba33-0a4c76eebe1b/Mr.Waggor-ky-nang-icon.png"
   },
   {
    "slug": "ottero",
    "name": "Ottero",
-   "image": "/__l5e/assets-v1/137d1eb7-b2e4-44c1-934c-8cd6dc7a59f8/2-tro-thu-ottero-ottero.png",
-   "skillIcon": "/__l5e/assets-v1/ed9d53c4-49f6-452e-a837-ad194168843f/2-tro-thu-ottero-ottero-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/d52b4e21-5608-411c-a7c8-987f6045cee5/Ottero.png",
+   "skillIcon": "/__l5e/assets-v1/3f069bbc-aacc-43cd-b5b3-75ad4116a7ae/Ottero-ky-nang-icon.png"
   },
   {
    "slug": "pug",
    "name": "Pug",
-   "image": "/__l5e/assets-v1/4237cb7f-81c5-49fd-bbae-2a6c5f802aa4/2-tro-thu-pug-pug.png"
+   "image": "/__l5e/assets-v1/0b295666-d17e-415b-b261-ac0f7e9ad1f4/Pug.png"
   },
   {
    "slug": "robo",
    "name": "Robo",
-   "image": "/__l5e/assets-v1/aeb53116-1236-4aaa-b6aa-bfc09925498d/2-tro-thu-robo-robo.png",
-   "skillIcon": "/__l5e/assets-v1/66dd7cb1-57df-4c75-8549-fa922d0718d9/2-tro-thu-robo-robo-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/2f5f97f7-44b5-4bc0-863d-d8c56f5c5f5c/Robo.png",
+   "skillIcon": "/__l5e/assets-v1/277ecf4a-f5d3-41f9-9bf0-33435d6182b8/Robo-ky-nang-icon.png"
   },
   {
    "slug": "rong-dreki",
    "name": "Rồng Dreki",
-   "image": "/__l5e/assets-v1/45aff3f0-0a55-49f8-8b39-505288170a1e/2-tro-thu-rong-dreki-rong-dreki.png",
-   "skillIcon": "/__l5e/assets-v1/e1a2a021-3d79-45b0-b037-1699d69df2d4/2-tro-thu-rong-dreki-rong-dreki-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/92189162-0a91-4835-a438-f56164464800/Rong-Dreki.png",
+   "skillIcon": "/__l5e/assets-v1/51af953f-3aa3-48e9-a917-c48ab735488c/Rong-Dreki-ky-nang-icon.png"
   },
   {
    "slug": "rong-thien-tai-zasil",
    "name": "Rồng Thiên Tài Zasil",
-   "image": "/__l5e/assets-v1/fb1e24e2-6373-4f64-8def-d332259644e7/2-tro-thu-rong-thien-tai-zasil-rong-thien-tai-zasil.png",
-   "skillIcon": "/__l5e/assets-v1/22b797d1-ee87-4673-8461-6e76050345e2/2-tro-thu-rong-thien-tai-zasil-rong-thien-tai-zasil-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/5cb5b64e-45d8-4622-9c6b-211a177de455/Rong-Thien-Tai-Zasil.png",
+   "skillIcon": "/__l5e/assets-v1/588d5b0d-4623-4267-94a8-d1fb01cd5544/Rong-Thien-Tai-Zasil-ky-nang-icon.png"
   },
   {
    "slug": "rua-bao-ke",
    "name": "Rùa Bảo Kê",
-   "image": "/__l5e/assets-v1/c3d7de99-dade-4204-8d37-ca88b75c7da8/2-tro-thu-rua-bao-ke-rua-bao-ke.png",
-   "skillIcon": "/__l5e/assets-v1/772a1aca-1a0c-4864-9913-13db660be05e/2-tro-thu-rua-bao-ke-rua-bao-ke-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/5859ab0b-5cac-48c6-8605-4328bacb79c0/Rua-Bao-Ke.png",
+   "skillIcon": "/__l5e/assets-v1/a8b86ba7-5d2f-4352-a970-2ed98fd036b4/Rua-Bao-Ke-ky-nang-icon.png"
   },
   {
    "slug": "shiba",
    "name": "Shiba",
-   "image": "/__l5e/assets-v1/4e82f48d-d1d1-4fc3-b35e-abd3bd2a29de/2-tro-thu-shiba-shiba.png",
-   "skillIcon": "/__l5e/assets-v1/0c55d800-a3ee-4c9a-b745-1d90517d91db/2-tro-thu-shiba-shiba-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/7ae53fb4-3b61-4504-b9e3-43ea2cbaf8ad/Shiba.png",
+   "skillIcon": "/__l5e/assets-v1/d1729549-b8d5-441c-88a9-4d790195587e/Shiba-ky-nang-icon.png"
   },
   {
    "slug": "tham-tu-panda",
    "name": "Thám tử Panda",
-   "image": "/__l5e/assets-v1/62a8bf0c-a932-4b36-9784-b7c88be84857/2-tro-thu-tham-tu-panda-tham-tu-panda.png",
-   "skillIcon": "/__l5e/assets-v1/a0bef3a5-17df-4346-82e8-8b036b5f69c0/2-tro-thu-tham-tu-panda-tham-tu-panda-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/dc047a2a-1e03-48f8-9572-126505530500/Tham-tu-Panda.png",
+   "skillIcon": "/__l5e/assets-v1/04374a14-7890-4cae-835e-10c8ffe515ad/Tham-tu-Panda-ky-nang-icon.png"
   },
   {
    "slug": "tieu-ho",
    "name": "Tiểu Hổ",
-   "image": "/__l5e/assets-v1/fa216f81-c30a-4604-9868-ff73520fcc81/2-tro-thu-tieu-ho-tieu-ho.png",
-   "skillIcon": "/__l5e/assets-v1/77572085-f5ef-484c-93d0-6b89a8cbc927/2-tro-thu-tieu-ho-tieu-ho-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/c9232781-31ee-4c6f-99c0-93fb262aea47/Tieu-Ho.png",
+   "skillIcon": "/__l5e/assets-v1/a910b9c7-1284-4b29-a381-1cfe20056735/Tieu-Ho-ky-nang-icon.png"
   },
   {
    "slug": "vit-vang",
    "name": "Vịt Vàng",
-   "image": "/__l5e/assets-v1/69f22124-bc6a-4e60-920c-9521e703a424/2-tro-thu-vit-vang-vit-vang.png",
-   "skillIcon": "/__l5e/assets-v1/4c447489-03a8-4602-98de-984c5f4a2ca8/2-tro-thu-vit-vang-vit-vang-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/3a7d8c6d-b85a-422a-985d-055d9d417120/Vit-Vang.png",
+   "skillIcon": "/__l5e/assets-v1/8c9f107a-1623-45a3-b437-3c3318ae028c/Vit-Vang-ky-nang-icon.png"
   },
   {
    "slug": "yeti",
    "name": "Yeti",
-   "image": "/__l5e/assets-v1/423b8a17-4324-49b0-adcb-c6f009bd0c5a/2-tro-thu-yeti-yeti.png",
-   "skillIcon": "/__l5e/assets-v1/3925c0d7-8b61-4a78-9579-1b6ecbf4f5ee/2-tro-thu-yeti-yeti-ky-nang-icon.png"
+   "image": "/__l5e/assets-v1/06df6605-b833-4f1f-af1a-808b5eebd007/Yeti.png",
+   "skillIcon": "/__l5e/assets-v1/83edb9c7-d164-42df-839d-f7b9e13db618/Yeti-ky-nang-icon.png"
   }
  ],
  "weapons": [
@@ -616,853 +616,853 @@
    "slug": "vu-khi-moi-hawk",
    "name": "Hawk",
    "category": "Vu_Khi_Moi",
-   "image": "/__l5e/assets-v1/9c7d09fc-ac0d-456b-8490-1897bfd52308/3-vu-khi-vu-khi-moi-hawk.png"
+   "image": "/__l5e/assets-v1/56a9b558-40d6-419d-adf6-272e0d942730/Hawk.png"
   },
   {
    "slug": "vu-khi-moi-m7",
    "name": "M7",
    "category": "Vu_Khi_Moi",
-   "image": "/__l5e/assets-v1/9b2ae94d-87e0-4a8e-9eaa-5076f459e375/3-vu-khi-vu-khi-moi-m7.png"
+   "image": "/__l5e/assets-v1/6d1c7879-4802-42d1-a1ba-8bf719d7712c/M7.png"
   },
   {
    "slug": "vu-khi-moi-rpk",
    "name": "RPK",
    "category": "Vu_Khi_Moi",
-   "image": "/__l5e/assets-v1/1a052cbd-9b39-40c9-96a2-14b7d9157e10/3-vu-khi-vu-khi-moi-rpk.png"
+   "image": "/__l5e/assets-v1/a99c416c-f12e-4c36-bccb-5ebdc9b72698/RPK.png"
   },
   {
    "slug": "vu-khi-moi-skorp",
    "name": "Skorp",
    "category": "Vu_Khi_Moi",
-   "image": "/__l5e/assets-v1/334ec691-219d-403f-ba57-4024f4473f36/3-vu-khi-vu-khi-moi-skorp.png"
+   "image": "/__l5e/assets-v1/3b4cca29-5189-47b5-b310-738c054b73d3/Skorp.png"
   },
   {
    "slug": "ar-ak47",
    "name": "AK47",
    "category": "AR",
-   "image": "/__l5e/assets-v1/c111ab59-343e-4f69-9d16-e70916f8e93e/3-vu-khi-ar-ak47.png"
+   "image": "/__l5e/assets-v1/a0b2f3c8-ce99-4126-85d4-18589b20dc28/AK47.png"
   },
   {
    "slug": "ar-an94",
    "name": "AN94",
    "category": "AR",
-   "image": "/__l5e/assets-v1/d29f8532-1d7d-40b5-8a3c-991e76dcdfdf/3-vu-khi-ar-an94.png"
+   "image": "/__l5e/assets-v1/9064b9b0-dfd8-4d68-aa0f-72790000f6df/AN94.png"
   },
   {
    "slug": "ar-aug",
    "name": "AUG",
    "category": "AR",
-   "image": "/__l5e/assets-v1/d6d38e94-112f-4fa1-a06e-fe9d191688d0/3-vu-khi-ar-aug.png"
+   "image": "/__l5e/assets-v1/e512bdc1-cc9c-48b8-b580-5266e80caa5a/AUG.png"
   },
   {
    "slug": "ar-chim-boi-ca",
    "name": "Chim bói cá",
    "category": "AR",
-   "image": "/__l5e/assets-v1/f903d918-ffb9-4bfe-852c-e782043e6e5e/3-vu-khi-ar-chim-boi-ca.png"
+   "image": "/__l5e/assets-v1/4db69e86-5a59-409c-9db1-38a1d73d7f12/Chim-boi-ca.png"
   },
   {
    "slug": "ar-famas",
    "name": "FAMAS",
    "category": "AR",
-   "image": "/__l5e/assets-v1/6e94331a-3f68-4478-ab38-39050b87507a/3-vu-khi-ar-famas.png"
+   "image": "/__l5e/assets-v1/ca4a2fe7-3b43-4e74-b838-9d46876dc757/FAMAS.png"
   },
   {
    "slug": "ar-g36",
    "name": "G36",
    "category": "AR",
-   "image": "/__l5e/assets-v1/4ef4fd60-6b6a-4fc5-aa85-25e21d168999/3-vu-khi-ar-g36.png"
+   "image": "/__l5e/assets-v1/0a11b4de-2236-42ed-b8e9-b9e055ed9046/G36.png"
   },
   {
    "slug": "ar-groza",
    "name": "Groza",
    "category": "AR",
-   "image": "/__l5e/assets-v1/917e51a4-a373-467f-9177-eb06c4648bd5/3-vu-khi-ar-groza.png"
+   "image": "/__l5e/assets-v1/2b607581-3009-419b-92f6-116234614d07/Groza.png"
   },
   {
    "slug": "ar-laser-hoi-mau",
    "name": "Laser Hồi Máu",
    "category": "AR",
-   "image": "/__l5e/assets-v1/017a85d1-97b2-4ed4-b651-9c2029998594/3-vu-khi-ar-laser-hoi-mau.png"
+   "image": "/__l5e/assets-v1/89e76baf-0ee5-46f1-8abd-fe8b2d1d788b/Laser-Hoi-Mau.png"
   },
   {
    "slug": "ar-m4a1",
    "name": "M4A1",
    "category": "AR",
-   "image": "/__l5e/assets-v1/9e15a6a7-f527-4efd-b3b5-3fe876d23774/3-vu-khi-ar-m4a1.png"
+   "image": "/__l5e/assets-v1/1ddc46e2-7716-4ef9-aed9-ea9258ff42dd/M4A1.png"
   },
   {
    "slug": "ar-parafal",
    "name": "PARAFAL",
    "category": "AR",
-   "image": "/__l5e/assets-v1/fa8fa6ca-2a43-4331-baa8-0d2078ac32ac/3-vu-khi-ar-parafal.png"
+   "image": "/__l5e/assets-v1/eb46d654-4e11-49d0-900c-e0591d4f7308/PARAFAL.png"
   },
   {
    "slug": "ar-plasma",
    "name": "Plasma",
    "category": "AR",
-   "image": "/__l5e/assets-v1/ce6910c5-e2c9-46d5-99b0-57b1304bb93f/3-vu-khi-ar-plasma.png"
+   "image": "/__l5e/assets-v1/b1c0410a-b06f-4356-896e-b3b6fe596753/Plasma.png"
   },
   {
    "slug": "ar-scar",
    "name": "SCAR",
    "category": "AR",
-   "image": "/__l5e/assets-v1/ce935f56-3862-49dd-8eaa-511adbcb9a87/3-vu-khi-ar-scar.png"
+   "image": "/__l5e/assets-v1/3dd60da7-6130-4866-976d-6e90f938cc07/SCAR.png"
   },
   {
    "slug": "ar-sung-tu-truong",
    "name": "Súng Từ trường",
    "category": "AR",
-   "image": "/__l5e/assets-v1/9159b536-d239-40df-86b3-87193be1d032/3-vu-khi-ar-sung-tu-truong.png"
+   "image": "/__l5e/assets-v1/a4514205-040c-46da-b268-20039bf270c9/Sung-Tu-truong.png"
   },
   {
    "slug": "ar-xm8",
    "name": "XM8",
    "category": "AR",
-   "image": "/__l5e/assets-v1/b68e6759-0478-49b8-8e65-64b2af767305/3-vu-khi-ar-xm8.png"
+   "image": "/__l5e/assets-v1/a485d1f6-9e0b-4d79-8a4e-71ae1b949f78/XM8.png"
   },
   {
    "slug": "smg-cg15",
    "name": "CG15",
    "category": "SMG",
-   "image": "/__l5e/assets-v1/264bfade-14d5-4614-bef4-26bb01441d4e/3-vu-khi-smg-cg15.png"
+   "image": "/__l5e/assets-v1/bc825f8c-8c33-497b-8dd8-6dd904341bcd/CG15.png"
   },
   {
    "slug": "smg-mac10",
    "name": "MAC10",
    "category": "SMG",
-   "image": "/__l5e/assets-v1/8ec19448-3bd6-4c59-8e4b-8af3214a89df/3-vu-khi-smg-mac10.png"
+   "image": "/__l5e/assets-v1/494939d7-5182-4735-9768-71b9795754e4/MAC10.png"
   },
   {
    "slug": "smg-mp40",
    "name": "MP40",
    "category": "SMG",
-   "image": "/__l5e/assets-v1/968a4fec-fb7e-4d05-9417-edca5e224716/3-vu-khi-smg-mp40.png"
+   "image": "/__l5e/assets-v1/950e56e9-ed6c-41c8-9bff-9515ae5b045d/MP40.png"
   },
   {
    "slug": "smg-mp5",
    "name": "MP5",
    "category": "SMG",
-   "image": "/__l5e/assets-v1/f89470f6-299f-427b-a07d-3e871d5ff4f2/3-vu-khi-smg-mp5.png"
+   "image": "/__l5e/assets-v1/96bdb139-7252-45db-8801-a79a599f2bcc/MP5.png"
   },
   {
    "slug": "smg-p90",
    "name": "P90",
    "category": "SMG",
-   "image": "/__l5e/assets-v1/ffa5d742-861b-4936-8438-55ea3e63de92/3-vu-khi-smg-p90.png"
+   "image": "/__l5e/assets-v1/bba6a0a8-7767-46dd-a5c3-c63a952c7cfd/P90.png"
   },
   {
    "slug": "smg-pp19",
    "name": "PP19",
    "category": "SMG",
-   "image": "/__l5e/assets-v1/c3ff1747-afaf-4493-b6d1-fa2d866a4243/3-vu-khi-smg-pp19.png"
+   "image": "/__l5e/assets-v1/f8f92bda-54ca-4a7e-9df8-6b7e9d8ce3f4/PP19.png"
   },
   {
    "slug": "smg-thompson",
    "name": "Thompson",
    "category": "SMG",
-   "image": "/__l5e/assets-v1/3b2b5f90-7ac4-4328-add1-32077ca59787/3-vu-khi-smg-thompson.png"
+   "image": "/__l5e/assets-v1/0d6be6d8-a9e0-4927-af87-e2d9c406757c/Thompson.png"
   },
   {
    "slug": "smg-ump",
    "name": "UMP",
    "category": "SMG",
-   "image": "/__l5e/assets-v1/89d09b7d-aa6f-41dc-8b03-d8ed87cd9bf5/3-vu-khi-smg-ump.png"
+   "image": "/__l5e/assets-v1/70580ad6-5676-4661-9ea8-af2e91ed3c18/UMP.png"
   },
   {
    "slug": "smg-vector",
    "name": "Vector",
    "category": "SMG",
-   "image": "/__l5e/assets-v1/26a03d05-1e1e-4707-b713-bfd760ccb8cc/3-vu-khi-smg-vector.png"
+   "image": "/__l5e/assets-v1/4e1c656a-25c8-40e9-bb26-8c06a3e62008/Vector.png"
   },
   {
    "slug": "smg-vss",
    "name": "VSS",
    "category": "SMG",
-   "image": "/__l5e/assets-v1/bd136633-ce76-4b73-828c-e95ce3b498b8/3-vu-khi-smg-vss.png"
+   "image": "/__l5e/assets-v1/0e4e0706-1827-4d85-9bbd-51b529b0bedc/VSS.png"
   },
   {
    "slug": "sr-awm",
    "name": "AWM",
    "category": "SR",
-   "image": "/__l5e/assets-v1/5f3d5972-0080-4402-93d1-46efc76e1394/3-vu-khi-sr-awm.png"
+   "image": "/__l5e/assets-v1/ee5fd58c-27bf-440e-a566-2823505c9df0/AWM.png"
   },
   {
    "slug": "sr-kar98k",
    "name": "Kar98k",
    "category": "SR",
-   "image": "/__l5e/assets-v1/dc8a1ae3-e9ef-45b6-a1f6-aa63b3ae6778/3-vu-khi-sr-kar98k.png"
+   "image": "/__l5e/assets-v1/858c33e8-7c81-4cd9-92bc-d07dc4f209d9/Kar98k.png"
   },
   {
    "slug": "sr-m24",
    "name": "M24",
    "category": "SR",
-   "image": "/__l5e/assets-v1/d61db79d-0fcf-41ef-992d-138c895085d3/3-vu-khi-sr-m24.png"
+   "image": "/__l5e/assets-v1/bb61b133-0e0d-4c36-a98c-5f417c7bc2de/M24.png"
   },
   {
    "slug": "sr-m82b",
    "name": "M82B",
    "category": "SR",
-   "image": "/__l5e/assets-v1/c713fc05-fd16-45a2-83ef-1989c4cf3706/3-vu-khi-sr-m82b.png"
+   "image": "/__l5e/assets-v1/b2b9244c-7a03-42b8-883d-71ca7f851910/M82B.png"
   },
   {
    "slug": "sr-sung-ngam-dien",
    "name": "Súng ngắm điện",
    "category": "SR",
-   "image": "/__l5e/assets-v1/9812e3a6-2e44-432b-8f3c-7de456e486e5/3-vu-khi-sr-sung-ngam-dien.png"
+   "image": "/__l5e/assets-v1/3939c216-8034-4002-8c5f-ee1ead18b9e6/Sung-ngam-dien.png"
   },
   {
    "slug": "sr-vsk94",
    "name": "VSK94",
    "category": "SR",
-   "image": "/__l5e/assets-v1/0c7b5a69-e9f8-47f5-8525-a0be55d79746/3-vu-khi-sr-vsk94.png"
+   "image": "/__l5e/assets-v1/f5d9fe16-7112-42e7-9374-e691dc026023/VSK94.png"
   },
   {
    "slug": "marksmanrifle-ac80",
    "name": "AC80",
    "category": "MarksmanRifle",
-   "image": "/__l5e/assets-v1/348a7fb9-6220-4823-aa68-88f0fac31ea8/3-vu-khi-marksmanrifle-ac80.png"
+   "image": "/__l5e/assets-v1/697c70ee-fb41-432a-98e3-2de39c896747/AC80.png"
   },
   {
    "slug": "marksmanrifle-chim-go-kien",
    "name": "Chim gõ kiến",
    "category": "MarksmanRifle",
-   "image": "/__l5e/assets-v1/f4479e3e-f4a2-4223-997f-2b2362eea436/3-vu-khi-marksmanrifle-chim-go-kien.png"
+   "image": "/__l5e/assets-v1/55c209d9-39eb-483d-91e2-27089d54c93e/Chim-go-kien.png"
   },
   {
    "slug": "marksmanrifle-m14",
    "name": "M14",
    "category": "MarksmanRifle",
-   "image": "/__l5e/assets-v1/4705afb7-c8d5-495e-a773-b8e0465664bd/3-vu-khi-marksmanrifle-m14.png"
+   "image": "/__l5e/assets-v1/115f0804-09ea-4f84-9434-4526c8e3c77d/M14.png"
   },
   {
    "slug": "marksmanrifle-sks",
    "name": "SKS",
    "category": "MarksmanRifle",
-   "image": "/__l5e/assets-v1/3d89a7f8-1916-40be-bb80-15db55572e02/3-vu-khi-marksmanrifle-sks.png"
+   "image": "/__l5e/assets-v1/64d9a92c-b496-4ba4-8915-839a1fc2868d/SKS.png"
   },
   {
    "slug": "marksmanrifle-svd",
    "name": "SVD",
    "category": "MarksmanRifle",
-   "image": "/__l5e/assets-v1/a67d327d-47d9-422a-9652-ee3817327846/3-vu-khi-marksmanrifle-svd.png"
+   "image": "/__l5e/assets-v1/3df9834c-4f46-45a7-b569-54c1f1bf74c0/SVD.png"
   },
   {
    "slug": "marksmanrifle-winchester",
    "name": "Winchester",
    "category": "MarksmanRifle",
-   "image": "/__l5e/assets-v1/70b17f42-5066-41de-889f-060d3f9a3e83/3-vu-khi-marksmanrifle-winchester.png"
+   "image": "/__l5e/assets-v1/61194e7d-626c-4b7e-ab01-de763b5fb0ab/Winchester.png"
   },
   {
    "slug": "sg-m1014",
    "name": "M1014",
    "category": "SG",
-   "image": "/__l5e/assets-v1/2c30cec5-26d5-42e2-b9dd-9a83e5d2c689/3-vu-khi-sg-m1014.png"
+   "image": "/__l5e/assets-v1/a130712c-158a-4c45-ba96-a515f0d63adf/M1014.png"
   },
   {
    "slug": "sg-m1887",
    "name": "M1887",
    "category": "SG",
-   "image": "/__l5e/assets-v1/c6aaa5b3-2ef6-426a-8a36-bd65b4f81576/3-vu-khi-sg-m1887.png"
+   "image": "/__l5e/assets-v1/34b66765-074e-42a8-9813-1ffd968d110b/M1887.png"
   },
   {
    "slug": "sg-m590",
    "name": "M590",
    "category": "SG",
-   "image": "/__l5e/assets-v1/d623a2e9-bfeb-4c41-8457-492a7650a6f4/3-vu-khi-sg-m590.png"
+   "image": "/__l5e/assets-v1/827d89dd-f669-42dc-99a3-8a53785bf080/M590.png"
   },
   {
    "slug": "sg-mag-7",
    "name": "MAG-7",
    "category": "SG",
-   "image": "/__l5e/assets-v1/ad2946d1-fcba-4c0e-a5c3-5daba12c5883/3-vu-khi-sg-mag-7.png"
+   "image": "/__l5e/assets-v1/9ad0f131-40e4-4665-aebb-16aaed772720/MAG-7.png"
   },
   {
    "slug": "sg-spas12",
    "name": "SPAS12",
    "category": "SG",
-   "image": "/__l5e/assets-v1/a1efac20-1862-45fb-866b-77751a659d06/3-vu-khi-sg-spas12.png"
+   "image": "/__l5e/assets-v1/44323fad-ad18-4685-864e-2525aa0192a3/SPAS12.png"
   },
   {
    "slug": "sg-sung-sac",
    "name": "Súng sạc",
    "category": "SG",
-   "image": "/__l5e/assets-v1/6a6af931-1c8c-478d-bb64-718a9d7a6e78/3-vu-khi-sg-sung-sac.png"
+   "image": "/__l5e/assets-v1/a7af424f-caaa-4cbe-a784-fcd9ed227b8f/Sung-sac.png"
   },
   {
    "slug": "sg-trogon",
    "name": "Trogon",
    "category": "SG",
-   "image": "/__l5e/assets-v1/0f918108-ddbb-4891-9f98-e862a91c01bc/3-vu-khi-sg-trogon.png"
+   "image": "/__l5e/assets-v1/45d07ed9-e846-418c-9118-1b47cdcaac65/Trogon.png"
   },
   {
    "slug": "lmg-kord",
    "name": "Kord",
    "category": "LMG",
-   "image": "/__l5e/assets-v1/d13169bc-5172-4cd9-948c-0594151ee2f3/3-vu-khi-lmg-kord.png"
+   "image": "/__l5e/assets-v1/29542506-0959-4bb9-a15a-34ca15266874/Kord.png"
   },
   {
    "slug": "lmg-m249",
    "name": "M249",
    "category": "LMG",
-   "image": "/__l5e/assets-v1/fdf2a0e9-165c-4753-b7bb-fff25600e3f0/3-vu-khi-lmg-m249.png"
+   "image": "/__l5e/assets-v1/4c6d060a-f22b-421b-8eb2-197fd9ea0e2a/M249.png"
   },
   {
    "slug": "lmg-m60",
    "name": "M60",
    "category": "LMG",
-   "image": "/__l5e/assets-v1/3bb39db5-c9d9-40ac-9b0f-02636c1cf5e2/3-vu-khi-lmg-m60.png"
+   "image": "/__l5e/assets-v1/492309a4-bd4b-4efe-83f7-3ed348a42134/M60.png"
   },
   {
    "slug": "lmg-sung-may-gatling",
    "name": "Súng máy Gatling",
    "category": "LMG",
-   "image": "/__l5e/assets-v1/c1e7772b-4b13-4002-8229-912aea6060e1/3-vu-khi-lmg-sung-may-gatling.png"
+   "image": "/__l5e/assets-v1/91ae33cb-88f3-461c-bd2f-8b035b55c092/Sung-may-Gatling.png"
   },
   {
    "slug": "pistol-desert-eagle",
    "name": "DESERT EAGLE",
    "category": "Pistol",
-   "image": "/__l5e/assets-v1/57ed799f-49a0-4079-a939-d912d5258bcd/3-vu-khi-pistol-desert-eagle.png"
+   "image": "/__l5e/assets-v1/d5576b8d-b440-4736-a226-d6f48dcb3353/DESERT-EAGLE.png"
   },
   {
    "slug": "pistol-fgl-24",
    "name": "FGL-24",
    "category": "Pistol",
-   "image": "/__l5e/assets-v1/c229ecf3-d7ce-4a06-ae9b-487fe2f0a2e2/3-vu-khi-pistol-fgl-24.png"
+   "image": "/__l5e/assets-v1/e9828475-8eee-40f9-bedc-af785e5ac68a/FGL-24.png"
   },
   {
    "slug": "pistol-g18",
    "name": "G18",
    "category": "Pistol",
-   "image": "/__l5e/assets-v1/a18d64b0-6823-4663-9d14-b53f94a687a4/3-vu-khi-pistol-g18.png"
+   "image": "/__l5e/assets-v1/f5d5d283-2bbe-4b94-a6f5-0a291d3f4778/G18.png"
   },
   {
    "slug": "pistol-m1873",
    "name": "M1873",
    "category": "Pistol",
-   "image": "/__l5e/assets-v1/34bbdf15-0df1-49dc-b054-42381b405f6f/3-vu-khi-pistol-m1873.png"
+   "image": "/__l5e/assets-v1/309eb3b1-c389-4682-bca9-6107fc308cf4/M1873.png"
   },
   {
    "slug": "pistol-m1917",
    "name": "M1917",
    "category": "Pistol",
-   "image": "/__l5e/assets-v1/f72e3ce3-5024-492b-bf2c-6aa7efcfe8f5/3-vu-khi-pistol-m1917.png"
+   "image": "/__l5e/assets-v1/b18792b3-c09e-4905-9ea1-964a03676021/M1917.png"
   },
   {
    "slug": "pistol-m500",
    "name": "M500",
    "category": "Pistol",
-   "image": "/__l5e/assets-v1/105b2ff6-eb1e-4a49-be6f-cc2a656096d5/3-vu-khi-pistol-m500.png"
+   "image": "/__l5e/assets-v1/97c99ef3-409d-46d7-b94d-786e42ca5ace/M500.png"
   },
   {
    "slug": "pistol-mini-uzi",
    "name": "Mini Uzi",
    "category": "Pistol",
-   "image": "/__l5e/assets-v1/359cd898-92ca-4ee5-adf6-7f364f40ca14/3-vu-khi-pistol-mini-uzi.png"
+   "image": "/__l5e/assets-v1/f2f59561-7566-47b2-b2e6-fadcb371660c/Mini-Uzi.png"
   },
   {
    "slug": "pistol-phao-cam-tay",
    "name": "Pháo cầm tay",
    "category": "Pistol",
-   "image": "/__l5e/assets-v1/1839f655-ea6c-4226-adf9-20e1147b3fc9/3-vu-khi-pistol-phao-cam-tay.png"
+   "image": "/__l5e/assets-v1/bf1206d6-8e9c-43a7-bd0b-fc4355bbc97a/Phao-cam-tay.png"
   },
   {
    "slug": "pistol-sung-luc-dien",
    "name": "Súng lục điện",
    "category": "Pistol",
-   "image": "/__l5e/assets-v1/086b1715-fda0-4a82-9582-cfc623c205df/3-vu-khi-pistol-sung-luc-dien.png"
+   "image": "/__l5e/assets-v1/365f57a0-d2d0-4c78-b3ba-d59cd403bfc7/Sung-luc-dien.png"
   },
   {
    "slug": "pistol-sung-phun-lua",
    "name": "Súng phun lửa",
    "category": "Pistol",
-   "image": "/__l5e/assets-v1/8a5cf501-2a0a-425e-884c-ec661b513ad2/3-vu-khi-pistol-sung-phun-lua.png"
+   "image": "/__l5e/assets-v1/42ffa573-90d9-464b-be68-5fb719577a0f/Sung-phun-lua.png"
   },
   {
    "slug": "pistol-usp-2",
    "name": "USP-2",
    "category": "Pistol",
-   "image": "/__l5e/assets-v1/eedfac71-c7fe-4fcb-a772-04b06384eaf7/3-vu-khi-pistol-usp-2.png"
+   "image": "/__l5e/assets-v1/ffa9d257-d141-412f-bb1c-dfc877881bf6/USP-2.png"
   },
   {
    "slug": "launcher-m79",
    "name": "M79",
    "category": "Launcher",
-   "image": "/__l5e/assets-v1/71c64f66-c908-4732-9909-e8e11ce1008a/3-vu-khi-launcher-m79.png"
+   "image": "/__l5e/assets-v1/73f9ef2d-597d-40e9-bf4c-2b54ecb55f2d/M79.png"
   },
   {
    "slug": "launcher-mgl140",
    "name": "MGL140",
    "category": "Launcher",
-   "image": "/__l5e/assets-v1/03e3b3d6-e8e6-40b0-8def-cbbed6487b98/3-vu-khi-launcher-mgl140.png"
+   "image": "/__l5e/assets-v1/170a0adc-26a3-4238-984a-2d1f8f26187d/MGL140.png"
   },
   {
    "slug": "launcher-phong-luu",
    "name": "Phóng lựu",
    "category": "Launcher",
-   "image": "/__l5e/assets-v1/28d741d1-2313-4412-b9ba-87aeda494c12/3-vu-khi-launcher-phong-luu.png"
+   "image": "/__l5e/assets-v1/649ccd43-2e75-4bc3-ab43-aae37b80bd47/Phong-luu.png"
   },
   {
    "slug": "bow-no",
    "name": "Nỏ",
    "category": "BOW",
-   "image": "/__l5e/assets-v1/f0a184c3-dcff-44d6-b77e-4fe9cc9f6b37/3-vu-khi-bow-no.png"
+   "image": "/__l5e/assets-v1/3117b7e4-cd77-4638-a1bf-1ba1b440bfc1/No.png"
   },
   {
    "slug": "melee-chao",
    "name": "Chảo",
    "category": "Melee",
-   "image": "/__l5e/assets-v1/ff836600-b670-4f37-8c94-f7815da20984/3-vu-khi-melee-chao.png"
+   "image": "/__l5e/assets-v1/78b13087-6d1d-4ef2-8a4a-49be7a716f3c/Chao.png"
   },
   {
    "slug": "melee-gay",
    "name": "Gậy",
    "category": "Melee",
-   "image": "/__l5e/assets-v1/4c9c0eb5-c311-4b5e-8f8e-e228131b06ea/3-vu-khi-melee-gay.png"
+   "image": "/__l5e/assets-v1/64d12bb0-7244-45a9-a81f-19faa9771933/Gay.png"
   },
   {
    "slug": "melee-katana",
    "name": "Katana",
    "category": "Melee",
-   "image": "/__l5e/assets-v1/193abbe4-8e48-44a4-8e16-04d4d41903bc/3-vu-khi-melee-katana.png"
+   "image": "/__l5e/assets-v1/095327d9-89ae-4832-b550-793946f7f444/Katana.png"
   },
   {
    "slug": "melee-luoi-hai",
    "name": "Lưỡi hái",
    "category": "Melee",
-   "image": "/__l5e/assets-v1/13363d4d-9fb2-40e2-b696-724cd41dfb1a/3-vu-khi-melee-luoi-hai.png"
+   "image": "/__l5e/assets-v1/5d1e524c-1e29-45d4-890e-9a41436f68b3/Luoi-hai.png"
   },
   {
    "slug": "melee-phi-dao",
    "name": "Phi đao",
    "category": "Melee",
-   "image": "/__l5e/assets-v1/a71791f8-a053-4001-bd98-5bb77310b234/3-vu-khi-melee-phi-dao.png"
+   "image": "/__l5e/assets-v1/8f8e6fe5-89c0-483a-ba38-5f20a91e5b47/Phi-dao.png"
   },
   {
    "slug": "melee-dao",
    "name": "Đao",
    "category": "Melee",
-   "image": "/__l5e/assets-v1/7a3bad50-ac28-41d4-b9dc-7d7ce4be802e/3-vu-khi-melee-dao.png"
+   "image": "/__l5e/assets-v1/08ee3bd4-38f6-417c-8c87-bd0111403454/Dao.png"
   },
   {
    "slug": "projectiles-bom-keo",
    "name": "Bom keo",
    "category": "Projectiles",
-   "image": "/__l5e/assets-v1/c633adc2-7144-4ff1-b44a-3345021bfeff/3-vu-khi-projectiles-bom-keo.png"
+   "image": "/__l5e/assets-v1/6441620e-467d-4b72-bd9b-54a81313ba02/Bom-keo.png"
   },
   {
    "slug": "projectiles-luu-choang-bang",
    "name": "Lựu choáng băng",
    "category": "Projectiles",
-   "image": "/__l5e/assets-v1/54a15a14-2c00-4b9b-a920-9441f080fe3e/3-vu-khi-projectiles-luu-choang-bang.png"
+   "image": "/__l5e/assets-v1/6c8013e4-6a46-45fc-a225-02a735f91e6e/Luu-choang-bang.png"
   },
   {
    "slug": "projectiles-luu-khoi",
    "name": "Lựu khói",
    "category": "Projectiles",
-   "image": "/__l5e/assets-v1/d1c6a634-6ab7-4c16-9e74-41d2002a5181/3-vu-khi-projectiles-luu-khoi.png"
+   "image": "/__l5e/assets-v1/2316bbee-366b-4f3d-95cb-bacefb4528d8/Luu-khoi.png"
   },
   {
    "slug": "projectiles-luu-an-mon",
    "name": "Lựu ăn mòn",
    "category": "Projectiles",
-   "image": "/__l5e/assets-v1/9f5e3e48-84f7-4d56-afae-9468dbf1071f/3-vu-khi-projectiles-luu-an-mon.png"
+   "image": "/__l5e/assets-v1/fead5766-fdff-40dd-bd8c-593084dcc5e9/Luu-an-mon.png"
   },
   {
    "slug": "projectiles-luu-dan",
    "name": "Lựu đạn",
    "category": "Projectiles",
-   "image": "/__l5e/assets-v1/f36ea67a-bb01-4123-a1e2-51e1304d3e9a/3-vu-khi-projectiles-luu-dan.png"
+   "image": "/__l5e/assets-v1/cb69f00b-3af9-4362-978c-d04f8b197010/Luu-dan.png"
   }
  ],
  "maps": [
   {
    "slug": "dao-binh-minh",
    "name": "Đảo Bình Minh",
-   "map": "/__l5e/assets-v1/1556514f-e49a-4806-9cc6-5e43b1e96f50/4-ban-do-dao-binh-minh-dao-binh-minh-ban-do.jpg",
-   "thumbnail": "/__l5e/assets-v1/10a8db79-9c8c-4c75-96c2-f6cb20fb1963/4-ban-do-dao-binh-minh-dao-binh-minh-thumbnail.jpg",
+   "map": "/__l5e/assets-v1/54a4acb1-401d-4864-b8dd-0892c6184344/Dao-Binh-Minh-ban-do.jpg",
+   "thumbnail": "/__l5e/assets-v1/9e1a7458-0d46-4a36-8d15-d171cb242fe9/Dao-Binh-Minh-thumbnail.jpg",
    "areas": [
     {
      "number": 1,
      "name": "Trạm Công Nghệ",
-     "image": "/__l5e/assets-v1/21486386-05ad-444b-8018-b2866fb30e1a/4-ban-do-dao-binh-minh-khu-vuc-01-tram-cong-nghe.jpg",
-     "zoom": "/__l5e/assets-v1/21581e04-6726-45fd-95d0-e0302aea07e7/4-ban-do-dao-binh-minh-khu-vuc-01-tram-cong-nghe-phong-to.jpg"
+     "image": "/__l5e/assets-v1/648706c8-c666-4526-b84a-3a6cfcf89a88/01-Tram-Cong-Nghe.jpg",
+     "zoom": "/__l5e/assets-v1/3fa8ef2e-e975-4f3d-9dbe-bf2dc8a1f125/01-Tram-Cong-Nghe-phong-to.jpg"
     },
     {
      "number": 2,
      "name": "Thác Nước",
-     "image": "/__l5e/assets-v1/18ab11ff-d37b-4d03-95ae-c99c8e7f68ea/4-ban-do-dao-binh-minh-khu-vuc-02-thac-nuoc.jpg",
-     "zoom": "/__l5e/assets-v1/1db01e0d-53a7-4fd4-8d3e-b998f1dc8f4f/4-ban-do-dao-binh-minh-khu-vuc-02-thac-nuoc-phong-to.jpg"
+     "image": "/__l5e/assets-v1/3cd65839-4e4b-4492-b0b1-2f6dcf0507bb/02-Thac-Nuoc.jpg",
+     "zoom": "/__l5e/assets-v1/8a1ec513-adcc-4ed4-b71c-e9cf1317111e/02-Thac-Nuoc-phong-to.jpg"
     },
     {
      "number": 3,
      "name": "Trường Đua",
-     "image": "/__l5e/assets-v1/c93e3d1c-669f-4db0-8590-f8f92e60cf8c/4-ban-do-dao-binh-minh-khu-vuc-03-truong-dua.jpg",
-     "zoom": "/__l5e/assets-v1/d0eb2361-a12d-4cb9-8df7-e4d8266c6b48/4-ban-do-dao-binh-minh-khu-vuc-03-truong-dua-phong-to.jpg"
+     "image": "/__l5e/assets-v1/b2ab0ef1-800b-4e0d-8711-98af0c69d5e6/03-Truong-Dua.jpg",
+     "zoom": "/__l5e/assets-v1/b5c136d3-0868-4be0-a9d1-b960147e8da3/03-Truong-Dua-phong-to.jpg"
     },
     {
      "number": 4,
      "name": "Cối Xay Gió",
-     "image": "/__l5e/assets-v1/4a20bace-8994-48f8-9f8f-eb632ed6345b/4-ban-do-dao-binh-minh-khu-vuc-04-coi-xay-gio.jpg",
-     "zoom": "/__l5e/assets-v1/f0a698e9-e1ad-4a6a-aec5-92ab64071cbc/4-ban-do-dao-binh-minh-khu-vuc-04-coi-xay-gio-phong-to.jpg"
+     "image": "/__l5e/assets-v1/557c0157-872d-4950-aa81-482b8aff665c/04-Coi-Xay-Gio.jpg",
+     "zoom": "/__l5e/assets-v1/c1574120-2b60-44c8-8182-5337f79533b2/04-Coi-Xay-Gio-phong-to.jpg"
     },
     {
      "number": 5,
      "name": "Nút Giao",
-     "image": "/__l5e/assets-v1/b17d5a4a-2bc2-4584-a3d6-6543a3f7e5bd/4-ban-do-dao-binh-minh-khu-vuc-05-nut-giao.jpg",
-     "zoom": "/__l5e/assets-v1/39b0ea98-6ad6-42bf-8f90-91fcac148472/4-ban-do-dao-binh-minh-khu-vuc-05-nut-giao-phong-to.jpg"
+     "image": "/__l5e/assets-v1/fe55f28d-2da5-432d-90d1-f029a700c3fa/05-Nut-Giao.jpg",
+     "zoom": "/__l5e/assets-v1/ee099e0c-f4c5-4793-a7a0-f74cbfc26c24/05-Nut-Giao-phong-to.jpg"
     },
     {
      "number": 6,
      "name": "Công Viên",
-     "image": "/__l5e/assets-v1/a8813c61-acd5-47a2-a0e0-d89293e6f4fb/4-ban-do-dao-binh-minh-khu-vuc-06-cong-vien.jpg",
-     "zoom": "/__l5e/assets-v1/276934bb-bb8c-4c9a-8d6d-62e97ec79fd1/4-ban-do-dao-binh-minh-khu-vuc-06-cong-vien-phong-to.jpg"
+     "image": "/__l5e/assets-v1/58542811-f865-4d3d-9c24-1e5b96a9749f/06-Cong-Vien.jpg",
+     "zoom": "/__l5e/assets-v1/9b6716c2-f4e4-4162-8dc6-804c777950e3/06-Cong-Vien-phong-to.jpg"
     },
     {
      "number": 7,
      "name": "Khu Du Lịch",
-     "image": "/__l5e/assets-v1/a731d4be-b954-4602-ab52-384c7f221509/4-ban-do-dao-binh-minh-khu-vuc-07-khu-du-lich.jpg",
-     "zoom": "/__l5e/assets-v1/abf2197e-a92e-41e1-bdb1-443726944ee7/4-ban-do-dao-binh-minh-khu-vuc-07-khu-du-lich-phong-to.jpg"
+     "image": "/__l5e/assets-v1/645fe33f-3724-4d84-962f-228e6082bbb8/07-Khu-Du-Lich.jpg",
+     "zoom": "/__l5e/assets-v1/2f6c10b7-afa9-4194-acb6-1591bb45d15e/07-Khu-Du-Lich-phong-to.jpg"
     },
     {
      "number": 8,
      "name": "Làng Anh Đào",
-     "image": "/__l5e/assets-v1/38f4ca7b-623a-45f3-85d0-135c413b4aa8/4-ban-do-dao-binh-minh-khu-vuc-08-lang-anh-dao.jpg",
-     "zoom": "/__l5e/assets-v1/a53ecddd-32b5-4311-82cc-4b7501f34b62/4-ban-do-dao-binh-minh-khu-vuc-08-lang-anh-dao-phong-to.jpg"
+     "image": "/__l5e/assets-v1/e5e09c65-f2af-4ece-a70f-25c1d7d189ef/08-Lang-Anh-Dao.jpg",
+     "zoom": "/__l5e/assets-v1/ff26f770-e7e5-47f1-b06e-c909966016c6/08-Lang-Anh-Dao-phong-to.jpg"
     },
     {
      "number": 9,
      "name": "Đài Truyền Hình",
-     "image": "/__l5e/assets-v1/4f9c0f9e-409e-4ad0-a68d-477afa0b4376/4-ban-do-dao-binh-minh-khu-vuc-09-dai-truyen-hinh.jpg",
-     "zoom": "/__l5e/assets-v1/a995ce7c-9587-4096-9897-74ee9c098ebf/4-ban-do-dao-binh-minh-khu-vuc-09-dai-truyen-hinh-phong-to.jpg"
+     "image": "/__l5e/assets-v1/232a8164-ed06-4a1d-8690-c202cacfde45/09-Dai-Truyen-Hinh.jpg",
+     "zoom": "/__l5e/assets-v1/1597987a-842e-4713-bb36-39f8b18b21ff/09-Dai-Truyen-Hinh-phong-to.jpg"
     },
     {
      "number": 10,
      "name": "Phim Trường",
-     "image": "/__l5e/assets-v1/6ca6e1a5-6351-4d1c-a782-de4cab4c5b89/4-ban-do-dao-binh-minh-khu-vuc-10-phim-truong.jpg",
-     "zoom": "/__l5e/assets-v1/84a5c400-b88b-4412-b263-3619736434c3/4-ban-do-dao-binh-minh-khu-vuc-10-phim-truong-phong-to.jpg"
+     "image": "/__l5e/assets-v1/85798da6-9ba6-49f2-b92f-f3e1caeb01dc/10-Phim-Truong.jpg",
+     "zoom": "/__l5e/assets-v1/5192f978-9d47-44d0-ab70-1da9851be349/10-Phim-Truong-phong-to.jpg"
     },
     {
      "number": 11,
      "name": "Nhà Máy Nước",
-     "image": "/__l5e/assets-v1/0bc95fb7-d495-487b-a95c-c9da8e2f23a6/4-ban-do-dao-binh-minh-khu-vuc-11-nha-may-nuoc.jpg",
-     "zoom": "/__l5e/assets-v1/f069163e-fb62-4af0-a600-83b8fb65daef/4-ban-do-dao-binh-minh-khu-vuc-11-nha-may-nuoc-phong-to.jpg"
+     "image": "/__l5e/assets-v1/ee9e4218-2ed1-4e49-88f0-521ba9d7daf8/11-Nha-May-Nuoc.jpg",
+     "zoom": "/__l5e/assets-v1/1572a7ed-57a9-45b3-80ca-6e37607c9597/11-Nha-May-Nuoc-phong-to.jpg"
     },
     {
      "number": 12,
      "name": "Khu Biệt Thự",
-     "image": "/__l5e/assets-v1/5681364f-2022-4812-a04c-86510b2fdece/4-ban-do-dao-binh-minh-khu-vuc-12-khu-biet-thu.jpg",
-     "zoom": "/__l5e/assets-v1/f93d7410-2397-4a2e-9b26-3d6c20836123/4-ban-do-dao-binh-minh-khu-vuc-12-khu-biet-thu-phong-to.jpg"
+     "image": "/__l5e/assets-v1/38a0ef49-d77f-4817-9ed8-2dfbdf9ab973/12-Khu-Biet-Thu.jpg",
+     "zoom": "/__l5e/assets-v1/9ad6c460-0682-4c2d-a7ba-1319da15355a/12-Khu-Biet-Thu-phong-to.jpg"
     },
     {
      "number": 13,
      "name": "Thủy Cung",
-     "image": "/__l5e/assets-v1/02a4c1dc-9d6d-4d87-a736-2518bca4550a/4-ban-do-dao-binh-minh-khu-vuc-13-thuy-cung.jpg",
-     "zoom": "/__l5e/assets-v1/8462ac9a-cbce-48cd-9755-990a654584c6/4-ban-do-dao-binh-minh-khu-vuc-13-thuy-cung-phong-to.jpg"
+     "image": "/__l5e/assets-v1/44193c91-044b-4ee5-9d37-88606d36a0b4/13-Thuy-Cung.jpg",
+     "zoom": "/__l5e/assets-v1/a6a08cb5-0a83-4e70-8f0b-db8347527622/13-Thuy-Cung-phong-to.jpg"
     },
     {
      "number": 14,
      "name": "Cảng Tàu",
-     "image": "/__l5e/assets-v1/1e66a023-41e0-4d2d-84f3-de4bfc8afe0c/4-ban-do-dao-binh-minh-khu-vuc-14-cang-tau.jpg",
-     "zoom": "/__l5e/assets-v1/7ea5621c-db6c-4907-b989-77086c839f29/4-ban-do-dao-binh-minh-khu-vuc-14-cang-tau-phong-to.jpg"
+     "image": "/__l5e/assets-v1/76b49d34-e4b9-4edb-8496-86a8641904c6/14-Cang-Tau.jpg",
+     "zoom": "/__l5e/assets-v1/8d16838c-5aa4-4a4a-ac63-8c4d0c2b5f5b/14-Cang-Tau-phong-to.jpg"
     }
    ]
   },
   {
    "slug": "dao-mat-troi",
    "name": "Đảo Mặt Trời",
-   "map": "/__l5e/assets-v1/4fa24a39-36fd-482c-a27a-75ebde2d3922/4-ban-do-dao-mat-troi-dao-mat-troi-ban-do.jpg",
-   "thumbnail": "/__l5e/assets-v1/30c50d15-5edb-4ae9-b139-7e0414ad2c2f/4-ban-do-dao-mat-troi-dao-mat-troi-thumbnail.jpg",
+   "map": "/__l5e/assets-v1/1f5d2614-e7fd-4ae6-9771-b35dd7a1dbc0/Dao-Mat-Troi-ban-do.jpg",
+   "thumbnail": "/__l5e/assets-v1/41f8ab6b-40c6-4fc6-8614-755e9e717793/Dao-Mat-Troi-thumbnail.jpg",
    "areas": [
     {
      "number": 1,
      "name": "Khu Tổ Hợp",
-     "image": "/__l5e/assets-v1/0c2b4c70-4ed4-4101-8185-f8a84015c59d/4-ban-do-dao-mat-troi-khu-vuc-01-khu-to-hop.jpg",
-     "zoom": "/__l5e/assets-v1/57b6dac9-6bf1-4335-82f3-e59be7c1ceaf/4-ban-do-dao-mat-troi-khu-vuc-01-khu-to-hop-phong-to.jpg"
+     "image": "/__l5e/assets-v1/12764329-81c3-4016-bff3-13e636b451a2/01-Khu-To-Hop.jpg",
+     "zoom": "/__l5e/assets-v1/d24a4628-8ab6-49b4-a6c9-2b41ce25bf5a/01-Khu-To-Hop-phong-to.jpg"
     },
     {
      "number": 2,
      "name": "Cửa Sông",
-     "image": "/__l5e/assets-v1/ee0bb3a2-cf0f-4e3a-89de-481b9782c5e2/4-ban-do-dao-mat-troi-khu-vuc-02-cua-song.jpg",
-     "zoom": "/__l5e/assets-v1/37c2741b-9507-407b-b806-40bd65f6af2d/4-ban-do-dao-mat-troi-khu-vuc-02-cua-song-phong-to.jpg"
+     "image": "/__l5e/assets-v1/c0cf57f7-10b9-4ecd-9137-eda7bad1baea/02-Cua-Song.jpg",
+     "zoom": "/__l5e/assets-v1/f542d778-fa12-4157-85c2-1de51da878cd/02-Cua-Song-phong-to.jpg"
     },
     {
      "number": 3,
      "name": "Bến Cảng",
-     "image": "/__l5e/assets-v1/03d04b97-c1d2-4cba-961a-6eef73083fd3/4-ban-do-dao-mat-troi-khu-vuc-03-ben-cang.jpg",
-     "zoom": "/__l5e/assets-v1/fc48b80e-1c71-404b-a997-31e9c92dc47c/4-ban-do-dao-mat-troi-khu-vuc-03-ben-cang-phong-to.jpg"
+     "image": "/__l5e/assets-v1/1e77a2a9-3f69-410c-ba6a-87aff3c00c57/03-Ben-Cang.jpg",
+     "zoom": "/__l5e/assets-v1/c5f4610d-dcf4-4d24-b8c3-735a44b33ab8/03-Ben-Cang-phong-to.jpg"
     },
     {
      "number": 4,
      "name": "Nhà Ga",
-     "image": "/__l5e/assets-v1/c3b4750c-7df8-4adc-b991-fd15e4ac5203/4-ban-do-dao-mat-troi-khu-vuc-04-nha-ga.jpg",
-     "zoom": "/__l5e/assets-v1/ad82d1ea-089b-454e-bcb9-959a138b2998/4-ban-do-dao-mat-troi-khu-vuc-04-nha-ga-phong-to.jpg"
+     "image": "/__l5e/assets-v1/056dd22d-b3c3-4316-8c90-91346288a152/04-Nha-Ga.jpg",
+     "zoom": "/__l5e/assets-v1/7778ba0e-8f09-4043-b962-aa587a8ec799/04-Nha-Ga-phong-to.jpg"
     },
     {
      "number": 5,
      "name": "Trạm Ra-đa",
-     "image": "/__l5e/assets-v1/39ba8163-708b-4975-8dec-139d760cfae3/4-ban-do-dao-mat-troi-khu-vuc-05-tram-ra-da.jpg",
-     "zoom": "/__l5e/assets-v1/bf51c843-5082-4e6f-9345-444ad5c55ab5/4-ban-do-dao-mat-troi-khu-vuc-05-tram-ra-da-phong-to.jpg"
+     "image": "/__l5e/assets-v1/c091733f-e3b3-45a0-8c5d-bc9e1a45bada/05-Tram-Ra-da.jpg",
+     "zoom": "/__l5e/assets-v1/a6e50d59-7348-4570-8e9d-1d8095963122/05-Tram-Ra-da-phong-to.jpg"
     },
     {
      "number": 6,
      "name": "Tuyết Điện",
-     "image": "/__l5e/assets-v1/5950ec82-41b3-465c-80f7-5bb7b7f951e7/4-ban-do-dao-mat-troi-khu-vuc-06-tuyet-dien.jpg",
-     "zoom": "/__l5e/assets-v1/303a9b6c-3317-4240-b1a0-0f6309d27277/4-ban-do-dao-mat-troi-khu-vuc-06-tuyet-dien-phong-to.jpg"
+     "image": "/__l5e/assets-v1/123d099a-088a-4147-bed9-1bac38e1aa2e/06-Tuyet-Dien.jpg",
+     "zoom": "/__l5e/assets-v1/37777ca6-744f-4a73-b61a-6063afacef33/06-Tuyet-Dien-phong-to.jpg"
     }
    ]
   },
   {
    "slug": "dao-quan-su",
    "name": "Đảo Quân Sự",
-   "map": "/__l5e/assets-v1/6bd813b6-b35f-4461-b901-8a8c3193c3bc/4-ban-do-dao-quan-su-dao-quan-su-ban-do.jpeg",
-   "thumbnail": "/__l5e/assets-v1/138fb0ae-7ce7-4b9b-a709-63d605751f65/4-ban-do-dao-quan-su-dao-quan-su-thumbnail.jpg",
+   "map": "/__l5e/assets-v1/a51d2e18-1ed1-46ac-a57b-bd1e0deac73f/Dao-Quan-Su-ban-do.jpeg",
+   "thumbnail": "/__l5e/assets-v1/35f601b5-aea3-49cb-b551-d86dfde7c94b/Dao-Quan-Su-thumbnail.jpg",
    "areas": [
     {
      "number": 1,
      "name": "Cảng Lớn",
-     "image": "/__l5e/assets-v1/705d024e-01e4-4cc4-8fb6-a0a5904ba2c0/4-ban-do-dao-quan-su-khu-vuc-01-cang-lon.jpg",
-     "zoom": "/__l5e/assets-v1/e567ec80-24fc-4683-b9ae-c3babd96d5d6/4-ban-do-dao-quan-su-khu-vuc-01-cang-lon-phong-to.jpg"
+     "image": "/__l5e/assets-v1/ebdc4e10-b9c0-44dc-8e1c-ae01a849ec6c/01-Cang-Lon.jpg",
+     "zoom": "/__l5e/assets-v1/1d483feb-0d3f-4708-b353-58e57d52aeb3/01-Cang-Lon-phong-to.jpg"
     },
     {
      "number": 2,
      "name": "Nghĩa Địa",
-     "image": "/__l5e/assets-v1/c07c5c0f-81d5-4164-8986-905f65fb7451/4-ban-do-dao-quan-su-khu-vuc-02-nghia-dia.jpg",
-     "zoom": "/__l5e/assets-v1/2228da0d-6627-43c4-b5c2-c057c336b494/4-ban-do-dao-quan-su-khu-vuc-02-nghia-dia-phong-to.jpg"
+     "image": "/__l5e/assets-v1/65e4f3ae-6f27-4511-bc69-274a010cca9d/02-Nghia-Dia.jpg",
+     "zoom": "/__l5e/assets-v1/c78a04cd-0d7c-402f-a23e-d18ff39cb3ab/02-Nghia-Dia-phong-to.jpg"
     },
     {
      "number": 3,
      "name": "Thành Phố Biển",
-     "image": "/__l5e/assets-v1/b582cda4-ae4a-4475-b176-a1fd688da25f/4-ban-do-dao-quan-su-khu-vuc-03-thanh-pho-bien.jpg",
-     "zoom": "/__l5e/assets-v1/13fb4f52-674b-433c-997b-193f7f8280d6/4-ban-do-dao-quan-su-khu-vuc-03-thanh-pho-bien-phong-to.jpg"
+     "image": "/__l5e/assets-v1/58785890-a43c-43f7-a8b5-131f0602f5e3/03-Thanh-Pho-Bien.jpg",
+     "zoom": "/__l5e/assets-v1/872aac42-f455-4cfa-88f0-c95db2d93a69/03-Thanh-Pho-Bien-phong-to.jpg"
     },
     {
      "number": 4,
      "name": "Xưởng Cơ Khí",
-     "image": "/__l5e/assets-v1/df1de8f2-051d-4b0a-a2e3-5d5ebbd3c3b0/4-ban-do-dao-quan-su-khu-vuc-04-xuong-co-khi.jpg",
-     "zoom": "/__l5e/assets-v1/ce176096-d1c6-40fd-87f6-2af1985c5e03/4-ban-do-dao-quan-su-khu-vuc-04-xuong-co-khi-phong-to.jpg"
+     "image": "/__l5e/assets-v1/c96e4892-73cc-4e4b-b4b8-099d9b732939/04-Xuong-Co-Khi.jpg",
+     "zoom": "/__l5e/assets-v1/abc95a86-f2c2-4a88-90eb-5b48f697b0c2/04-Xuong-Co-Khi-phong-to.jpg"
     },
     {
      "number": 5,
      "name": "Nhà Máy Điện",
-     "image": "/__l5e/assets-v1/558aea33-8db6-4cf0-9333-15123f0d2df3/4-ban-do-dao-quan-su-khu-vuc-05-nha-may-dien.jpg",
-     "zoom": "/__l5e/assets-v1/3d882aa8-8a10-439e-a7a7-94400b222784/4-ban-do-dao-quan-su-khu-vuc-05-nha-may-dien-phong-to.jpg"
+     "image": "/__l5e/assets-v1/4f397097-cb9d-4867-941f-1ee4b03652fb/05-Nha-May-Dien.jpg",
+     "zoom": "/__l5e/assets-v1/05e1ae34-b9ef-485e-99d1-695a8d08cb80/05-Nha-May-Dien-phong-to.jpg"
     },
     {
      "number": 6,
      "name": "Tháp Đồng Hồ",
-     "image": "/__l5e/assets-v1/b4ac14fc-6f89-496e-8414-4fccfd421ce4/4-ban-do-dao-quan-su-khu-vuc-06-thap-dong-ho.jpg",
-     "zoom": "/__l5e/assets-v1/bb5ad03b-acc1-40fb-a002-70123f497d99/4-ban-do-dao-quan-su-khu-vuc-06-thap-dong-ho-phong-to.jpg"
+     "image": "/__l5e/assets-v1/7847f13b-e18c-4347-b20f-5a8d83b2bb66/06-Thap-Dong-Ho.jpg",
+     "zoom": "/__l5e/assets-v1/558907de-a174-4a87-9fcc-8f65b048f572/06-Thap-Dong-Ho-phong-to.jpg"
     },
     {
      "number": 7,
      "name": "Làng Rim Nam",
-     "image": "/__l5e/assets-v1/f907bc42-7702-4727-8936-dfc9ec2c4d6c/4-ban-do-dao-quan-su-khu-vuc-07-lang-rim-nam.png",
-     "zoom": "/__l5e/assets-v1/e9b9cb8d-bb36-4ef0-a3c4-2644faa1685b/4-ban-do-dao-quan-su-khu-vuc-07-lang-rim-nam-phong-to.jpg"
+     "image": "/__l5e/assets-v1/099da66b-ae71-43af-93a5-b2b6e5b27470/07-Lang-Rim-Nam.png",
+     "zoom": "/__l5e/assets-v1/07a8457d-23bc-417a-85ab-8e3d5b46801a/07-Lang-Rim-Nam-phong-to.jpg"
     },
     {
      "number": 8,
      "name": "Cổng Trời",
-     "image": "/__l5e/assets-v1/eea280cc-4be0-4f29-96de-fa1029a33c6f/4-ban-do-dao-quan-su-khu-vuc-08-cong-troi.jpg",
-     "zoom": "/__l5e/assets-v1/ba4bf00c-5776-4459-bcd0-648df6a1c84c/4-ban-do-dao-quan-su-khu-vuc-08-cong-troi-phong-to.jpg"
+     "image": "/__l5e/assets-v1/a893826e-4513-4bb0-964c-a00c77a6db82/08-Cong-Troi.jpg",
+     "zoom": "/__l5e/assets-v1/4fdce88f-61a4-489f-8bca-57577c67a01d/08-Cong-Troi-phong-to.jpg"
     },
     {
      "number": 9,
      "name": "Doanh Trại",
-     "image": "/__l5e/assets-v1/acab44db-c8d5-42ff-9787-620003d28269/4-ban-do-dao-quan-su-khu-vuc-09-doanh-trai.jpg",
-     "zoom": "/__l5e/assets-v1/7766a536-7a9d-45b4-a37e-a829fcd19420/4-ban-do-dao-quan-su-khu-vuc-09-doanh-trai-phong-to.jpg"
+     "image": "/__l5e/assets-v1/01da095e-c70f-46ed-b8ad-aa0e95d0018f/09-Doanh-Trai.jpg",
+     "zoom": "/__l5e/assets-v1/5b37565a-33f9-42a8-b1a1-5c7ab2abc327/09-Doanh-Trai-phong-to.jpg"
     }
    ]
   },
   {
    "slug": "dao-sa-mac",
    "name": "Đảo Sa Mạc",
-   "map": "/__l5e/assets-v1/c408fc65-71ca-4793-b467-cac24905294a/4-ban-do-dao-sa-mac-dao-sa-mac-ban-do.jpg",
-   "thumbnail": "/__l5e/assets-v1/b611dd80-5a4c-4e82-806a-3a30937f4e4e/4-ban-do-dao-sa-mac-dao-sa-mac-thumbnail.jpg",
+   "map": "/__l5e/assets-v1/6dcc9e13-1f6e-4f0d-b875-8506f3a14cbb/Dao-Sa-Mac-ban-do.jpg",
+   "thumbnail": "/__l5e/assets-v1/0b9f11ff-e7a7-42ca-8f88-f8f09fc30c2e/Dao-Sa-Mac-thumbnail.jpg",
    "areas": [
     {
      "number": 1,
      "name": "Trại Đào Tạo",
-     "image": "/__l5e/assets-v1/736322bb-7a10-4026-b84d-037bdb1f2e40/4-ban-do-dao-sa-mac-khu-vuc-01-trai-dao-tao.jpg",
-     "zoom": "/__l5e/assets-v1/f9fa53ec-cfe1-4bf1-9a7a-a3fbfdc7f825/4-ban-do-dao-sa-mac-khu-vuc-01-trai-dao-tao-phong-to.jpg"
+     "image": "/__l5e/assets-v1/36c1aef0-4989-4fa1-ba90-b9f042ea6517/01-Trai-Dao-Tao.jpg",
+     "zoom": "/__l5e/assets-v1/5cd8eeb7-f906-42c8-a8ae-33738df9f8c7/01-Trai-Dao-Tao-phong-to.jpg"
     },
     {
      "number": 2,
      "name": "Khu Hoá Thạch",
-     "image": "/__l5e/assets-v1/31b856aa-ea86-41b6-b01d-6445e7a96731/4-ban-do-dao-sa-mac-khu-vuc-02-khu-hoa-thach.jpg",
-     "zoom": "/__l5e/assets-v1/fe68809b-94df-44f0-adf6-3244bd72d48b/4-ban-do-dao-sa-mac-khu-vuc-02-khu-hoa-thach-phong-to.jpg"
+     "image": "/__l5e/assets-v1/7c266fe0-7e0c-4a1b-9cae-5afd7d576a3f/02-Khu-Hoa-Thach.jpg",
+     "zoom": "/__l5e/assets-v1/2f60ebdb-c1a2-43e6-9dbf-e9f2526a6437/02-Khu-Hoa-Thach-phong-to.jpg"
     },
     {
      "number": 3,
      "name": "Trại Chỉ Huy",
-     "image": "/__l5e/assets-v1/1673af81-4400-4d1a-bffb-c58fcb2014fd/4-ban-do-dao-sa-mac-khu-vuc-03-trai-chi-huy.jpg",
-     "zoom": "/__l5e/assets-v1/4a2d2fbe-80ba-47bd-913d-42e3b92d894f/4-ban-do-dao-sa-mac-khu-vuc-03-trai-chi-huy-phong-to.jpg"
+     "image": "/__l5e/assets-v1/4a8d71c3-3b5a-4a36-ac35-2723ad116065/03-Trai-Chi-Huy.jpg",
+     "zoom": "/__l5e/assets-v1/36330f57-3010-4775-952b-a960dd6c388b/03-Trai-Chi-Huy-phong-to.jpg"
     },
     {
      "number": 4,
      "name": "Vùng Vịnh",
-     "image": "/__l5e/assets-v1/de222ebc-b0a0-4036-b777-bcab2b306347/4-ban-do-dao-sa-mac-khu-vuc-04-vung-vinh.jpg",
-     "zoom": "/__l5e/assets-v1/6b668e7f-9459-44c8-9e50-45d7a350309f/4-ban-do-dao-sa-mac-khu-vuc-04-vung-vinh-phong-to.jpg"
+     "image": "/__l5e/assets-v1/88120033-dcc1-464f-b60e-8c32845a1cf6/04-Vung-Vinh.jpg",
+     "zoom": "/__l5e/assets-v1/a4ab1262-bec0-418f-a3ff-ce9593ddac0e/04-Vung-Vinh-phong-to.jpg"
     },
     {
      "number": 5,
      "name": "Khu Lọc Dầu",
-     "image": "/__l5e/assets-v1/4352bf7a-5a6f-4d58-a152-cefe740ad2ea/4-ban-do-dao-sa-mac-khu-vuc-05-khu-loc-dau.jpg",
-     "zoom": "/__l5e/assets-v1/5ff375f6-fb83-4f7a-93e1-fcfc4280cdf6/4-ban-do-dao-sa-mac-khu-vuc-05-khu-loc-dau-phong-to.jpg"
+     "image": "/__l5e/assets-v1/7156606a-76e1-4b3e-95ee-640590223ea5/05-Khu-Loc-Dau.jpg",
+     "zoom": "/__l5e/assets-v1/f80c8d78-74ac-451b-b243-8337062487f6/05-Khu-Loc-Dau-phong-to.jpg"
     },
     {
      "number": 6,
      "name": "Khu Dân Cư",
-     "image": "/__l5e/assets-v1/be12c1b5-6181-41e6-b242-f5a670c0ec03/4-ban-do-dao-sa-mac-khu-vuc-06-khu-dan-cu.jpg",
-     "zoom": "/__l5e/assets-v1/72754429-9c60-4b7a-9093-bfbff4339536/4-ban-do-dao-sa-mac-khu-vuc-06-khu-dan-cu-phong-to.jpg"
+     "image": "/__l5e/assets-v1/a2e0c7c7-a98a-4eb4-8bec-5e6c8a2da5d7/06-Khu-Dan-Cu.jpg",
+     "zoom": "/__l5e/assets-v1/5ed70fad-8d3d-4509-b9ad-80b916a3ce21/06-Khu-Dan-Cu-phong-to.jpg"
     },
     {
      "number": 7,
      "name": "Đấu Trường",
-     "image": "/__l5e/assets-v1/176d62bc-849a-4ec4-8941-92a3fbf3236f/4-ban-do-dao-sa-mac-khu-vuc-07-dau-truong.jpg",
-     "zoom": "/__l5e/assets-v1/ca713f3a-7e2c-4f93-845f-1d8417c1f9f0/4-ban-do-dao-sa-mac-khu-vuc-07-dau-truong-phong-to.jpg"
+     "image": "/__l5e/assets-v1/2cc3ea35-92b7-4a95-a07e-066797f51126/07-Dau-Truong.jpg",
+     "zoom": "/__l5e/assets-v1/fe71c7e2-4075-49c4-8f33-eb6e3ecd3aa3/07-Dau-Truong-phong-to.jpg"
     },
     {
      "number": 8,
      "name": "Đền Thờ",
-     "image": "/__l5e/assets-v1/9d23e229-af43-40bc-8652-a87868ea99ce/4-ban-do-dao-sa-mac-khu-vuc-08-den-tho.jpg",
-     "zoom": "/__l5e/assets-v1/91118498-7089-42a1-a63a-82028146a46a/4-ban-do-dao-sa-mac-khu-vuc-08-den-tho-phong-to.jpg"
+     "image": "/__l5e/assets-v1/e795e55e-7403-4471-a506-d771ca734ff2/08-Den-Tho.jpg",
+     "zoom": "/__l5e/assets-v1/e1ea6196-fe79-4885-80b1-60617a954046/08-Den-Tho-phong-to.jpg"
     }
    ]
   },
   {
    "slug": "dao-the-ky",
    "name": "Đảo Thế Kỷ",
-   "map": "/__l5e/assets-v1/a34b63b1-361d-4404-806a-304175a5fa3f/4-ban-do-dao-the-ky-dao-the-ky-ban-do.jpg",
-   "thumbnail": "/__l5e/assets-v1/3eb4511f-c9f2-4c78-8130-4b892b0bbd44/4-ban-do-dao-the-ky-dao-the-ky-thumbnail.jpg",
+   "map": "/__l5e/assets-v1/e72ceb07-250a-46f5-9b7b-bdd2cde5aa4e/Dao-The-Ky-ban-do.jpg",
+   "thumbnail": "/__l5e/assets-v1/03cb578d-fc19-4cc1-a4b9-0c4c7f5d44c0/Dao-The-Ky-thumbnail.jpg",
    "areas": [
     {
      "number": 1,
      "name": "Thị Trấn Xưa",
-     "image": "/__l5e/assets-v1/a9c5d525-2239-4def-bc12-5b6e1f00b30d/4-ban-do-dao-the-ky-khu-vuc-01-thi-tran-xua.jpg",
-     "zoom": "/__l5e/assets-v1/21aa1e64-42df-4bb1-92df-f6de9f3ed17d/4-ban-do-dao-the-ky-khu-vuc-01-thi-tran-xua-phong-to.jpg"
+     "image": "/__l5e/assets-v1/d56b8125-a090-49d8-9298-9e336ecb8478/01-Thi-Tran-Xua.jpg",
+     "zoom": "/__l5e/assets-v1/3bcb702e-4947-479c-8620-c6c958b14738/01-Thi-Tran-Xua-phong-to.jpg"
     },
     {
      "number": 2,
      "name": "Bảo Tàng",
-     "image": "/__l5e/assets-v1/50c9ffc7-5e93-457f-9529-c8096eadc749/4-ban-do-dao-the-ky-khu-vuc-02-bao-tang.jpg",
-     "zoom": "/__l5e/assets-v1/311ea625-400a-4722-bd7c-2c54cdadd6d3/4-ban-do-dao-the-ky-khu-vuc-02-bao-tang-phong-to.jpg"
+     "image": "/__l5e/assets-v1/23292b92-92a4-455a-9a10-e90b2c057a7f/02-Bao-Tang.jpg",
+     "zoom": "/__l5e/assets-v1/04ef9b2c-b74e-4cc1-b282-fc5bde48e72c/02-Bao-Tang-phong-to.jpg"
     },
     {
      "number": 3,
      "name": "Cầu Đôi",
-     "image": "/__l5e/assets-v1/7613b50d-bf32-4e66-8520-b531900dffcc/4-ban-do-dao-the-ky-khu-vuc-03-cau-doi.jpg",
-     "zoom": "/__l5e/assets-v1/12a53e6b-beef-4c34-9ea2-9b55874b8cb8/4-ban-do-dao-the-ky-khu-vuc-03-cau-doi-phong-to.jpg"
+     "image": "/__l5e/assets-v1/cd9e52cd-41bd-473c-a1f6-8c09c27f4de9/03-Cau-Doi.jpg",
+     "zoom": "/__l5e/assets-v1/4694da06-6299-4917-b03f-0bf071d7a466/03-Cau-Doi-phong-to.jpg"
     },
     {
      "number": 4,
      "name": "Trạm Thông Tin",
-     "image": "/__l5e/assets-v1/86026066-4b77-46ee-a599-dfc9946605a8/4-ban-do-dao-the-ky-khu-vuc-04-tram-thong-tin.jpg",
-     "zoom": "/__l5e/assets-v1/965d3fbe-d664-469b-93eb-2813557dc296/4-ban-do-dao-the-ky-khu-vuc-04-tram-thong-tin-phong-to.jpg"
+     "image": "/__l5e/assets-v1/4097db6c-8dba-4daa-9d6b-b4c8b2180fa4/04-Tram-Thong-Tin.jpg",
+     "zoom": "/__l5e/assets-v1/30f25b76-c239-4d65-b2bd-24e38b790609/04-Tram-Thong-Tin-phong-to.jpg"
     },
     {
      "number": 5,
      "name": "Điền Trang",
-     "image": "/__l5e/assets-v1/4c2656cc-dbb0-455c-97fc-6d06ba32745f/4-ban-do-dao-the-ky-khu-vuc-05-dien-trang.jpg",
-     "zoom": "/__l5e/assets-v1/625e64d6-cfb2-4e03-9778-0a2bf6a6c78e/4-ban-do-dao-the-ky-khu-vuc-05-dien-trang-phong-to.jpg"
+     "image": "/__l5e/assets-v1/d8732397-3f94-4a22-aa2e-c9104dc12413/05-Dien-Trang.jpg",
+     "zoom": "/__l5e/assets-v1/405fcb47-7919-47a4-b78c-ae8b53cacf67/05-Dien-Trang-phong-to.jpg"
     },
     {
      "number": 6,
      "name": "Quảng Trường",
-     "image": "/__l5e/assets-v1/480ee944-7a14-4b11-b434-22e976bec1ca/4-ban-do-dao-the-ky-khu-vuc-06-quang-truong.jpg",
-     "zoom": "/__l5e/assets-v1/bdfdf481-c3b4-42a7-be5c-aaab9808686c/4-ban-do-dao-the-ky-khu-vuc-06-quang-truong-phong-to.jpg"
+     "image": "/__l5e/assets-v1/9bf38b55-b232-4871-bb73-6fc142b70d54/06-Quang-Truong.jpg",
+     "zoom": "/__l5e/assets-v1/59216527-fb6c-46b3-9fd0-e723bfa47b66/06-Quang-Truong-phong-to.jpg"
     },
     {
      "number": 7,
      "name": "Thị Trấn Thép",
-     "image": "/__l5e/assets-v1/098d62fd-ae89-456d-9abc-8968e95ad4ac/4-ban-do-dao-the-ky-khu-vuc-07-thi-tran-thep.jpg",
-     "zoom": "/__l5e/assets-v1/6157437f-e792-47bc-a75b-d476908b35d4/4-ban-do-dao-the-ky-khu-vuc-07-thi-tran-thep-phong-to.jpg"
+     "image": "/__l5e/assets-v1/5ab40240-3168-427a-b8f6-e2186412f71e/07-Thi-Tran-Thep.jpg",
+     "zoom": "/__l5e/assets-v1/a967f4df-aaaa-4c29-8a74-bea26335c7ed/07-Thi-Tran-Thep-phong-to.jpg"
     },
     {
      "number": 8,
      "name": "Phòng Thí Nghiệm",
-     "image": "/__l5e/assets-v1/2decef1c-0423-4225-8573-31519edb6462/4-ban-do-dao-the-ky-khu-vuc-08-phong-thi-nghiem.jpg",
-     "zoom": "/__l5e/assets-v1/e9d8fa24-23a2-4515-a4d8-2a2687dfeb80/4-ban-do-dao-the-ky-khu-vuc-08-phong-thi-nghiem-phong-to.jpg"
+     "image": "/__l5e/assets-v1/7b70c026-0d43-4229-972e-68deecaf0c9a/08-Phong-Thi-Nghiem.jpg",
+     "zoom": "/__l5e/assets-v1/4c699200-a845-475d-bb32-6ac8b8719bf7/08-Phong-Thi-Nghiem-phong-to.jpg"
     },
     {
      "number": 9,
      "name": "Võ Đài",
-     "image": "/__l5e/assets-v1/c0d26f08-c0dc-4f7b-b6b4-6ac74b776b89/4-ban-do-dao-the-ky-khu-vuc-09-vo-dai.jpg",
-     "zoom": "/__l5e/assets-v1/a1ef400b-c2e0-4850-9599-2aa207b78141/4-ban-do-dao-the-ky-khu-vuc-09-vo-dai-phong-to.jpg"
+     "image": "/__l5e/assets-v1/77de0a3e-ff69-4fec-b0fc-f0b7d054cdcf/09-Vo-Dai.jpg",
+     "zoom": "/__l5e/assets-v1/9454f2d3-5537-4c06-aa12-0af89b7ef0fe/09-Vo-Dai-phong-to.jpg"
     },
     {
      "number": 10,
      "name": "Công Trình",
-     "image": "/__l5e/assets-v1/1ea6d4e6-3eee-4013-b4d9-e7d49b6463c4/4-ban-do-dao-the-ky-khu-vuc-10-cong-trinh.jpg",
-     "zoom": "/__l5e/assets-v1/0f1674c5-9b27-42e9-bf2d-25d3ee4ced36/4-ban-do-dao-the-ky-khu-vuc-10-cong-trinh-phong-to.jpg"
+     "image": "/__l5e/assets-v1/68dc3b48-8c94-49db-b1e4-4659c3273e6d/10-Cong-Trinh.jpg",
+     "zoom": "/__l5e/assets-v1/ab520d5c-5880-4d7b-aa0b-1074b9a8423c/10-Cong-Trinh-phong-to.jpg"
     },
     {
      "number": 11,
      "name": "Cửa Biển",
-     "image": "/__l5e/assets-v1/55689015-8e67-4f1b-a04e-ddf6d1cfb10b/4-ban-do-dao-the-ky-khu-vuc-11-cua-bien.jpg",
-     "zoom": "/__l5e/assets-v1/490e3140-0ef4-4631-939c-53be83235f28/4-ban-do-dao-the-ky-khu-vuc-11-cua-bien-phong-to.jpg"
+     "image": "/__l5e/assets-v1/a0a6892d-d184-4d98-acc6-0d76feb5c760/11-Cua-Bien.jpg",
+     "zoom": "/__l5e/assets-v1/aac7dcf8-f44f-4085-8886-43f75256d888/11-Cua-Bien-phong-to.jpg"
     },
     {
      "number": 12,
      "name": "Khu Vui Chơi",
-     "image": "/__l5e/assets-v1/1ea4f2ee-082a-4b1d-a9a5-cf3b4ee71871/4-ban-do-dao-the-ky-khu-vuc-12-khu-vui-choi.jpg",
-     "zoom": "/__l5e/assets-v1/d9ad8d6f-0fe2-4faf-8bf9-3c77da33ac7f/4-ban-do-dao-the-ky-khu-vuc-12-khu-vui-choi-phong-to.jpg"
+     "image": "/__l5e/assets-v1/c5985b55-bbe3-42b1-b218-582183d90052/12-Khu-Vui-Choi.jpg",
+     "zoom": "/__l5e/assets-v1/d855ea2d-928d-40a3-9373-d6c05cae15ae/12-Khu-Vui-Choi-phong-to.jpg"
     },
     {
      "number": 13,
      "name": "Tàn Tích",
-     "image": "/__l5e/assets-v1/e2d0453f-ca48-4025-9576-4a573ca7321f/4-ban-do-dao-the-ky-khu-vuc-13-tan-tich.jpg",
-     "zoom": "/__l5e/assets-v1/082d456d-0ddb-4ac3-9aa1-4cc180cf4bfb/4-ban-do-dao-the-ky-khu-vuc-13-tan-tich-phong-to.jpg"
+     "image": "/__l5e/assets-v1/50e1809e-1245-4a2d-a89b-902acabdfb8a/13-Tan-Tich.jpg",
+     "zoom": "/__l5e/assets-v1/23ac3d20-5a3b-487b-a2fe-64464f4dbc84/13-Tan-Tich-phong-to.jpg"
     }
    ]
   },
   {
    "slug": "dao-thien-duong",
    "name": "Đảo Thiên Đường",
-   "map": "/__l5e/assets-v1/1b23c1d1-25ed-4b50-a72c-d9cad45ef5d7/4-ban-do-dao-thien-duong-dao-thien-duong-ban-do.jpg",
-   "thumbnail": "/__l5e/assets-v1/0b531727-5486-42c2-82be-2aeea4e07b03/4-ban-do-dao-thien-duong-dao-thien-duong-thumbnail.jpg",
+   "map": "/__l5e/assets-v1/e32dcc8c-063e-4f56-9a37-13036e935ef7/Dao-Thien-Duong-ban-do.jpg",
+   "thumbnail": "/__l5e/assets-v1/b354e814-18df-40aa-982d-62a21e1eb9b1/Dao-Thien-Duong-thumbnail.jpg",
    "areas": [
     {
      "number": 1,
      "name": "Biệt Thự",
-     "image": "/__l5e/assets-v1/e4a292d4-2633-4745-a9b0-e4e9353baa01/4-ban-do-dao-thien-duong-khu-vuc-01-biet-thu.jpg",
-     "zoom": "/__l5e/assets-v1/66ff99c7-5cec-40de-be10-8fe60b0b3856/4-ban-do-dao-thien-duong-khu-vuc-01-biet-thu-phong-to.jpg"
+     "image": "/__l5e/assets-v1/5fa276b3-fc4b-4dda-9327-a6e33ca49c83/01-Biet-Thu.jpg",
+     "zoom": "/__l5e/assets-v1/04c3bbd3-0bd0-43f7-9776-e30865d23d26/01-Biet-Thu-phong-to.jpg"
     },
     {
      "number": 2,
      "name": "Núi Villa",
-     "image": "/__l5e/assets-v1/2b71ce16-4e3b-412f-a72d-f7d8fdd2da4f/4-ban-do-dao-thien-duong-khu-vuc-02-nui-villa.jpg",
-     "zoom": "/__l5e/assets-v1/3ea10683-cac5-49cc-8471-37623f964e77/4-ban-do-dao-thien-duong-khu-vuc-02-nui-villa-phong-to.jpg"
+     "image": "/__l5e/assets-v1/e3561b0f-61a5-4f23-bab8-7228547307a6/02-Nui-Villa.jpg",
+     "zoom": "/__l5e/assets-v1/6e74d31f-7176-4cb6-bc4b-fbc638b6a49f/02-Nui-Villa-phong-to.jpg"
     },
     {
      "number": 3,
      "name": "Sân Golf",
-     "image": "/__l5e/assets-v1/a541bb84-1f1c-4604-89a4-2628b55b59fa/4-ban-do-dao-thien-duong-khu-vuc-03-san-golf.jpg",
-     "zoom": "/__l5e/assets-v1/bb911547-839d-41b2-9252-680281310da3/4-ban-do-dao-thien-duong-khu-vuc-03-san-golf-phong-to.jpg"
+     "image": "/__l5e/assets-v1/b2cdc5bc-9344-473c-9d35-c133cb601902/03-San-Golf.jpg",
+     "zoom": "/__l5e/assets-v1/0afe3108-1179-4f1e-a2b2-9608e3ae99b8/03-San-Golf-phong-to.jpg"
     },
     {
      "number": 4,
      "name": "Trung Tâm",
-     "image": "/__l5e/assets-v1/0442adaf-ece7-40c4-a6ff-7113296160ff/4-ban-do-dao-thien-duong-khu-vuc-04-trung-tam.jpg",
-     "zoom": "/__l5e/assets-v1/d293877f-9959-40ec-9812-6edd95de0e22/4-ban-do-dao-thien-duong-khu-vuc-04-trung-tam-phong-to.jpg"
+     "image": "/__l5e/assets-v1/a1797cb7-0a28-4143-9071-7be6f1e5497f/04-Trung-Tam.jpg",
+     "zoom": "/__l5e/assets-v1/b7151ca3-55d5-4dbf-892b-2c2fe5c9555f/04-Trung-Tam-phong-to.jpg"
     },
     {
      "number": 5,
      "name": "Xưởng Gỗ",
-     "image": "/__l5e/assets-v1/fd2d5d86-0901-41b8-92a4-fff4bddb8dfd/4-ban-do-dao-thien-duong-khu-vuc-05-xuong-go.jpg",
-     "zoom": "/__l5e/assets-v1/f5ce4a12-47bb-4fe2-8175-e63230a00339/4-ban-do-dao-thien-duong-khu-vuc-05-xuong-go-phong-to.jpg"
+     "image": "/__l5e/assets-v1/16b9e954-5f64-4c91-b435-848dc5e1f11a/05-Xuong-Go.jpg",
+     "zoom": "/__l5e/assets-v1/e0704076-8dd8-4ca9-8d3b-a2c5df52a7d7/05-Xuong-Go-phong-to.jpg"
     },
     {
      "number": 6,
      "name": "Khu Trượt Tuyết",
-     "image": "/__l5e/assets-v1/566ea76d-78cc-4e19-ab4d-ef5302a17b6b/4-ban-do-dao-thien-duong-khu-vuc-06-khu-truot-tuyet.jpg",
-     "zoom": "/__l5e/assets-v1/a1b26e30-47fd-4ae1-96d7-a150802ae722/4-ban-do-dao-thien-duong-khu-vuc-06-khu-truot-tuyet-phong-to.jpg"
+     "image": "/__l5e/assets-v1/4f6d04dd-52db-4f9d-811d-085176f20dd6/06-Khu-Truot-Tuyet.jpg",
+     "zoom": "/__l5e/assets-v1/d9fb5743-0df5-4fed-94b4-8575b93edcb1/06-Khu-Truot-Tuyet-phong-to.jpg"
     },
     {
      "number": 7,
      "name": "Lò Rèn",
-     "image": "/__l5e/assets-v1/092d1d09-5b6c-4954-a3a1-e0759e3fcbb6/4-ban-do-dao-thien-duong-khu-vuc-07-lo-ren.jpg",
-     "zoom": "/__l5e/assets-v1/08a15a18-df0b-4939-bade-9aa51594cba1/4-ban-do-dao-thien-duong-khu-vuc-07-lo-ren-phong-to.jpg"
+     "image": "/__l5e/assets-v1/22eb7278-5291-4728-9048-f040824ebd3f/07-Lo-Ren.jpg",
+     "zoom": "/__l5e/assets-v1/adef1929-491c-43a9-8681-b9e90c53b62a/07-Lo-Ren-phong-to.jpg"
     }
    ]
   }

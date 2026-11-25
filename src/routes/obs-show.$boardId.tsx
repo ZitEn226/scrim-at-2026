@@ -149,11 +149,9 @@ function ObsShow() {
       else go({ ...base(view, meta), scene }, scene !== "live" && (cur?.scene !== "off" || scene === "wait"));
       return;
     }
-    if (sig !== prev.sig) {
-      // a new match result: replay the whole board show
-      go({ ...base(view, meta), scene: "board", chain: false }, false);
-      return;
-    }
+    // a newly fetched match never switches scenes by itself: "Lấy" only loads the data, the
+    // organiser starts the show with "Phát trọn bộ" / "Chuyển cảnh" (so a live game is never cut)
+    void sig;
     // data edits refresh the board, but never restart a running "phát trọn bộ" (that would delay it)
     if (view !== prev.view && cur?.scene === "board" && !cur.chain) setStage((s) => (s ? { ...s, key: s.key + 1, boardIntro: false } : s));
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -1,0 +1,22 @@
+{
+  "name": "custom-at-zalo-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bot Zalo Custom AT: xếp bảng, duyệt box ID-MK, nhắc giờ, gửi QR, tính điểm /td và gửi ảnh bảng điểm.",
+  "main": "bot.mjs",
+  "scripts": {
+    "start": "node bot.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "zca-js": "^2.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "jpeg-js": "^0.4.4"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.5"
+  }
+}

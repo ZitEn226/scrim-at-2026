@@ -1,0 +1,5 @@
+node_modules
+.env
+session.json
+state.json
+qr.png

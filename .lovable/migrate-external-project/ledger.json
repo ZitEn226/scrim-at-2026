@@ -1,18 +1,114 @@
 [
- {"capability":"code","source":"FILE WEB HOÀN THIỆN.zip (TanStack Start app)","outcome":"migrate","status":"in_progress","next_action":"copy source"},
- {"capability":"schema","source":"drizzle/migrations + generated types (27 tables, 6 functions)","outcome":"migrate","status":"pending","next_action":"apply to Lovable Cloud"},
- {"capability":"records","source":"previous Cloud database","outcome":"migrate","status":"pending","next_action":"user exports tables as CSV/JSON"},
- {"capability":"auth_identities","source":"no user accounts; admin login via secrets, team passwords in team_submissions","outcome":"migrate","status":"pending","next_action":"returns with imported team records"},
- {"capability":"storage_buckets","source":"team-logos, promo-posters, wait-videos, zalo-outbox","outcome":"migrate","status":"pending","next_action":"create private buckets"},
- {"capability":"uploaded_file_bytes","source":"old bucket files","outcome":"migrate","status":"pending","next_action":"user exports old logos/posters"},
- {"capability":"image_pack","source":"FILE CÓ ẢNH NHÂN VẬT, PET, VŨ KHÍ VÀ MAP.zip","outcome":"migrate","status":"pending","next_action":"check catalog images"},
- {"capability":"ai","source":"Lovable AI gateway","outcome":"preserve","status":"pending","next_action":"auto-provided"},
- {"capability":"garena_scoring","source":"congdong.ff.garena.vn with GARENA_COOKIE / bot_settings.garena_cookie","outcome":"preserve","status":"pending","next_action":"organiser cookie"},
- {"capability":"public_endpoints","source":"/api/public/zalo-bot/$action, /cai-bot/$file, /member-photo/$, /wait-video/$, OBS routes","outcome":"preserve","status":"pending","next_action":"copy routes"},
- {"capability":"zalo_bot","source":"zalo-bot/bot.mjs on organiser PC","outcome":"preserve","status":"pending","next_action":"cutover: reinstall bot from new URL"},
- {"capability":"secrets","source":"ADMIN_USERNAME, ADMIN_PASSWORD, SESSION_SECRET, GARENA_COOKIE","outcome":"migrate","status":"pending","next_action":"set secrets"},
- {"capability":"feature_td_identity","source":"user request: scoreboard shows regular-room logos/team names via one pasted ID","outcome":"build","status":"pending","next_action":"implement"},
- {"capability":"feature_split_fetch","source":"user request: Lấy only fetches, playing is separate","outcome":"build","status":"pending","next_action":"implement"},
- {"capability":"cutover","source":"OBS links, Zalo bot","outcome":"pending","status":"pending","next_action":"publish, then update"},
- {"capability":"verification","source":"build, tests, routes","outcome":"pending","status":"pending","next_action":"run"}
+ {
+  "capability": "code",
+  "source": "FILE WEB HOÀN THIỆN.zip (TanStack Start app)",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema",
+  "source": "drizzle/migrations + generated types (27 tables, 6 functions)",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "records",
+  "source": "previous Cloud database",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user exports tables as CSV/JSON"
+ },
+ {
+  "capability": "auth_identities",
+  "source": "no user accounts; admin login via secrets, team passwords in team_submissions",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "returns with imported team records"
+ },
+ {
+  "capability": "storage_buckets",
+  "source": "team-logos, promo-posters, wait-videos, zalo-outbox",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "uploaded_file_bytes",
+  "source": "old bucket files",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user exports old logos/posters"
+ },
+ {
+  "capability": "image_pack",
+  "source": "FILE CÓ ẢNH NHÂN VẬT, PET, VŨ KHÍ VÀ MAP.zip",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "448 pack images + 65 head pictures + 40 recovered sounds/fonts/art re-uploaded"
+ },
+ {
+  "capability": "ai",
+  "source": "Lovable AI gateway",
+  "outcome": "preserve",
+  "status": "preserve",
+  "next_action": "auto-provided"
+ },
+ {
+  "capability": "garena_scoring",
+  "source": "congdong.ff.garena.vn with GARENA_COOKIE / bot_settings.garena_cookie",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "paste Garena cookie on /tinh-diem"
+ },
+ {
+  "capability": "public_endpoints",
+  "source": "/api/public/zalo-bot/$action, /cai-bot/$file, /member-photo/$, /wait-video/$, OBS routes",
+  "outcome": "preserve",
+  "status": "verified",
+  "next_action": "bot download files return 200"
+ },
+ {
+  "capability": "zalo_bot",
+  "source": "zalo-bot/bot.mjs on organiser PC",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "cutover: reinstall bot from new URL"
+ },
+ {
+  "capability": "secrets",
+  "source": "ADMIN_USERNAME, ADMIN_PASSWORD, SESSION_SECRET, GARENA_COOKIE",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "ADMIN_USERNAME, ADMIN_PASSWORD, SESSION_SECRET set; Garena cookie pasted on /tinh-diem"
+ },
+ {
+  "capability": "feature_td_identity",
+  "source": "user request: scoreboard shows regular-room logos/team names via one pasted ID",
+  "outcome": "build",
+  "status": "verified",
+  "next_action": "tests pass; real registrations not yet imported"
+ },
+ {
+  "capability": "feature_split_fetch",
+  "source": "user request: Lấy only fetches, playing is separate",
+  "outcome": "build",
+  "status": "verified",
+  "next_action": "OBS no longer auto-plays on fetch"
+ },
+ {
+  "capability": "cutover",
+  "source": "OBS links, Zalo bot",
+  "outcome": "pending",
+  "status": "pending",
+  "next_action": "publish, then update"
+ },
+ {
+  "capability": "verification",
+  "source": "build, tests, routes",
+  "outcome": "pending",
+  "status": "verified",
+  "next_action": "286 tests, admin login, pages render"
+ }
 ]

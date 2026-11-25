@@ -5,9 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /* static faces of the /td scoring picture (same files the Zalo bot draws with) */
-@font-face { font-family: "AT Black"; src: url("/__l5e/assets-v1/f2561e0e-2b51-4540-8e2a-c3a2a0c1c5b3/at-black.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "AT Wide"; src: url("/__l5e/assets-v1/bbc2257f-5471-4e41-9cd5-7be94a0da047/at-wide.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "AT Mono Bold"; src: url("/__l5e/assets-v1/1a8984a7-105f-408f-91b2-a2378e0e695e/at-mono-bold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "AT Black"; src: url("/__l5e/assets-v1/51828887-c598-4c86-8e88-f071ad762099/at-black.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "AT Wide"; src: url("/__l5e/assets-v1/6f885228-f633-40a8-95e7-c6676f34927e/at-wide.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "AT Mono Bold"; src: url("/__l5e/assets-v1/d55227a7-0a0d-48a9-b1b5-a31ea99561c2/at-mono-bold.ttf") format("truetype"); font-display: swap; }
 
 /*
  * Custom AT broadcast design system — "Ignite" look (MSI 2025 key art):

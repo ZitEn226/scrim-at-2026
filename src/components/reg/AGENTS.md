@@ -1,0 +1,7 @@
+# Public team pages
+- `RegShell` wraps every public team page: static lite background (`src/assets/reg/`), CSS-only top/bottom marquees (skewX, not italic, so no italic font downloads), `.rg-*` tokens in `src/styles.css`; heavy extras go through `Deferred.tsx` (`WhenVisible` + lazy imports).
+- Room sheets are admin-only (`SlotRoomsAdmin`) and derived: `buildRoomRows` orders a slot's joins by admin `seat_order`, then join time, and maps seat N to `ROOM_AVATARS[N]`; the sheet is a fixed 980px DOM exported with html-to-image, shrunk on screen only via CSS `zoom` on its wrapper.
+- RegShell title words are separate flex items with a gap (inline spaces collapse between thorn blocks); `.lb-wipe` sets its own margin, so spacing goes on a wrapper.
+- Room logo ZIP: each seat's file is `ROOM_AVATARS[seat].code + ".png"` (Free Fire HEADPICS id, read from BackPackPics); logos are drawn whole inside the ring frame's ellipse (`room-logos.ts`, `FRAME_WINDOW`), using the team's sharp `logo_hd_path` copy when it exists, because the small board logo is too blurry at 1000×1000.
+- Team logos go through `LogoCropDialog` (drag/zoom inside a round guide) before saving; `renderLogo` bakes that placement into both the 128px board logo and the 1000px HD copy, so every place that shows the logo matches what the team saw.
+- Saved team logos can be re-cropped through `LogoCropDialog` (it takes a File or a saved data URL); re-cropping always starts from the HD copy, never from an earlier crop, so the logo does not get blurrier each time.

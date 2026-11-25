@@ -10,33 +10,375 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BangVangRouteImport } from './routes/bang-vang'
+import { Route as BangZaloRouteImport } from './routes/bang-zalo'
+import { Route as CodeTenRouteImport } from './routes/code-ten'
+import { Route as DangKyRouteImport } from './routes/dang-ky'
+import { Route as DangKyLogoRouteImport } from './routes/dang-ky-logo'
+import { Route as DangKyTeamRouteImport } from './routes/dang-ky-team'
+import { Route as HuongDanRouteImport } from './routes/huong-dan'
+import { Route as LiveRouteImport } from './routes/live'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as LogoBangRouteImport } from './routes/logo-bang'
+import { Route as ShortsRouteImport } from './routes/shorts'
+import { Route as SuKienRouteImport } from './routes/su-kien'
+import { Route as SuaTeamRouteImport } from './routes/sua-team'
+import { Route as TeamLoginRouteImport } from './routes/team-login'
+import { Route as TinhDiemRouteImport } from './routes/tinh-diem'
+import { Route as CaiBotFileRouteImport } from './routes/cai-bot.$file'
+import { Route as MemberPhotoSplatRouteImport } from './routes/member-photo.$'
+import { Route as ObsIntroBoardIdRouteImport } from './routes/obs-intro.$boardId'
+import { Route as ObsLiveBoardIdRouteImport } from './routes/obs-live.$boardId'
+import { Route as ObsShowBoardIdRouteImport } from './routes/obs-show.$boardId'
+import { Route as ObsWaitBoardIdRouteImport } from './routes/obs-wait.$boardId'
+import { Route as ObsBoardIdRouteImport } from './routes/obs.$boardId'
+import { Route as TeamTeamIdRouteImport } from './routes/team.$teamId'
+import { Route as TeamsCollectionIdRouteImport } from './routes/teams.$collectionId'
+import { Route as WaitVideoSplatRouteImport } from './routes/wait-video.$'
+import { Route as ApiPublicZaloBotActionRouteImport } from './routes/api/public/zalo-bot.$action'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BangVangRoute = BangVangRouteImport.update({
+  id: '/bang-vang',
+  path: '/bang-vang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BangZaloRoute = BangZaloRouteImport.update({
+  id: '/bang-zalo',
+  path: '/bang-zalo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CodeTenRoute = CodeTenRouteImport.update({
+  id: '/code-ten',
+  path: '/code-ten',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DangKyRoute = DangKyRouteImport.update({
+  id: '/dang-ky',
+  path: '/dang-ky',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DangKyLogoRoute = DangKyLogoRouteImport.update({
+  id: '/dang-ky-logo',
+  path: '/dang-ky-logo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DangKyTeamRoute = DangKyTeamRouteImport.update({
+  id: '/dang-ky-team',
+  path: '/dang-ky-team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HuongDanRoute = HuongDanRouteImport.update({
+  id: '/huong-dan',
+  path: '/huong-dan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiveRoute = LiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogoBangRoute = LogoBangRouteImport.update({
+  id: '/logo-bang',
+  path: '/logo-bang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShortsRoute = ShortsRouteImport.update({
+  id: '/shorts',
+  path: '/shorts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuKienRoute = SuKienRouteImport.update({
+  id: '/su-kien',
+  path: '/su-kien',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuaTeamRoute = SuaTeamRouteImport.update({
+  id: '/sua-team',
+  path: '/sua-team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamLoginRoute = TeamLoginRouteImport.update({
+  id: '/team-login',
+  path: '/team-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TinhDiemRoute = TinhDiemRouteImport.update({
+  id: '/tinh-diem',
+  path: '/tinh-diem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaiBotFileRoute = CaiBotFileRouteImport.update({
+  id: '/cai-bot/$file',
+  path: '/cai-bot/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MemberPhotoSplatRoute = MemberPhotoSplatRouteImport.update({
+  id: '/member-photo/$',
+  path: '/member-photo/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObsIntroBoardIdRoute = ObsIntroBoardIdRouteImport.update({
+  id: '/obs-intro/$boardId',
+  path: '/obs-intro/$boardId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObsLiveBoardIdRoute = ObsLiveBoardIdRouteImport.update({
+  id: '/obs-live/$boardId',
+  path: '/obs-live/$boardId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObsShowBoardIdRoute = ObsShowBoardIdRouteImport.update({
+  id: '/obs-show/$boardId',
+  path: '/obs-show/$boardId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObsWaitBoardIdRoute = ObsWaitBoardIdRouteImport.update({
+  id: '/obs-wait/$boardId',
+  path: '/obs-wait/$boardId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObsBoardIdRoute = ObsBoardIdRouteImport.update({
+  id: '/obs/$boardId',
+  path: '/obs/$boardId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamTeamIdRoute = TeamTeamIdRouteImport.update({
+  id: '/team/$teamId',
+  path: '/team/$teamId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamsCollectionIdRoute = TeamsCollectionIdRouteImport.update({
+  id: '/teams/$collectionId',
+  path: '/teams/$collectionId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WaitVideoSplatRoute = WaitVideoSplatRouteImport.update({
+  id: '/wait-video/$',
+  path: '/wait-video/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicZaloBotActionRoute = ApiPublicZaloBotActionRouteImport.update({
+  id: '/api/public/zalo-bot/$action',
+  path: '/api/public/zalo-bot/$action',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bang-vang': typeof BangVangRoute
+  '/bang-zalo': typeof BangZaloRoute
+  '/code-ten': typeof CodeTenRoute
+  '/dang-ky': typeof DangKyRoute
+  '/dang-ky-logo': typeof DangKyLogoRoute
+  '/dang-ky-team': typeof DangKyTeamRoute
+  '/huong-dan': typeof HuongDanRoute
+  '/live': typeof LiveRoute
+  '/login': typeof LoginRoute
+  '/logo-bang': typeof LogoBangRoute
+  '/shorts': typeof ShortsRoute
+  '/su-kien': typeof SuKienRoute
+  '/sua-team': typeof SuaTeamRoute
+  '/team-login': typeof TeamLoginRoute
+  '/tinh-diem': typeof TinhDiemRoute
+  '/cai-bot/$file': typeof CaiBotFileRoute
+  '/member-photo/$': typeof MemberPhotoSplatRoute
+  '/obs-intro/$boardId': typeof ObsIntroBoardIdRoute
+  '/obs-live/$boardId': typeof ObsLiveBoardIdRoute
+  '/obs-show/$boardId': typeof ObsShowBoardIdRoute
+  '/obs-wait/$boardId': typeof ObsWaitBoardIdRoute
+  '/obs/$boardId': typeof ObsBoardIdRoute
+  '/team/$teamId': typeof TeamTeamIdRoute
+  '/teams/$collectionId': typeof TeamsCollectionIdRoute
+  '/wait-video/$': typeof WaitVideoSplatRoute
+  '/api/public/zalo-bot/$action': typeof ApiPublicZaloBotActionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bang-vang': typeof BangVangRoute
+  '/bang-zalo': typeof BangZaloRoute
+  '/code-ten': typeof CodeTenRoute
+  '/dang-ky': typeof DangKyRoute
+  '/dang-ky-logo': typeof DangKyLogoRoute
+  '/dang-ky-team': typeof DangKyTeamRoute
+  '/huong-dan': typeof HuongDanRoute
+  '/live': typeof LiveRoute
+  '/login': typeof LoginRoute
+  '/logo-bang': typeof LogoBangRoute
+  '/shorts': typeof ShortsRoute
+  '/su-kien': typeof SuKienRoute
+  '/sua-team': typeof SuaTeamRoute
+  '/team-login': typeof TeamLoginRoute
+  '/tinh-diem': typeof TinhDiemRoute
+  '/cai-bot/$file': typeof CaiBotFileRoute
+  '/member-photo/$': typeof MemberPhotoSplatRoute
+  '/obs-intro/$boardId': typeof ObsIntroBoardIdRoute
+  '/obs-live/$boardId': typeof ObsLiveBoardIdRoute
+  '/obs-show/$boardId': typeof ObsShowBoardIdRoute
+  '/obs-wait/$boardId': typeof ObsWaitBoardIdRoute
+  '/obs/$boardId': typeof ObsBoardIdRoute
+  '/team/$teamId': typeof TeamTeamIdRoute
+  '/teams/$collectionId': typeof TeamsCollectionIdRoute
+  '/wait-video/$': typeof WaitVideoSplatRoute
+  '/api/public/zalo-bot/$action': typeof ApiPublicZaloBotActionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bang-vang': typeof BangVangRoute
+  '/bang-zalo': typeof BangZaloRoute
+  '/code-ten': typeof CodeTenRoute
+  '/dang-ky': typeof DangKyRoute
+  '/dang-ky-logo': typeof DangKyLogoRoute
+  '/dang-ky-team': typeof DangKyTeamRoute
+  '/huong-dan': typeof HuongDanRoute
+  '/live': typeof LiveRoute
+  '/login': typeof LoginRoute
+  '/logo-bang': typeof LogoBangRoute
+  '/shorts': typeof ShortsRoute
+  '/su-kien': typeof SuKienRoute
+  '/sua-team': typeof SuaTeamRoute
+  '/team-login': typeof TeamLoginRoute
+  '/tinh-diem': typeof TinhDiemRoute
+  '/cai-bot/$file': typeof CaiBotFileRoute
+  '/member-photo/$': typeof MemberPhotoSplatRoute
+  '/obs-intro/$boardId': typeof ObsIntroBoardIdRoute
+  '/obs-live/$boardId': typeof ObsLiveBoardIdRoute
+  '/obs-show/$boardId': typeof ObsShowBoardIdRoute
+  '/obs-wait/$boardId': typeof ObsWaitBoardIdRoute
+  '/obs/$boardId': typeof ObsBoardIdRoute
+  '/team/$teamId': typeof TeamTeamIdRoute
+  '/teams/$collectionId': typeof TeamsCollectionIdRoute
+  '/wait-video/$': typeof WaitVideoSplatRoute
+  '/api/public/zalo-bot/$action': typeof ApiPublicZaloBotActionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/bang-vang'
+    | '/bang-zalo'
+    | '/code-ten'
+    | '/dang-ky'
+    | '/dang-ky-logo'
+    | '/dang-ky-team'
+    | '/huong-dan'
+    | '/live'
+    | '/login'
+    | '/logo-bang'
+    | '/shorts'
+    | '/su-kien'
+    | '/sua-team'
+    | '/team-login'
+    | '/tinh-diem'
+    | '/cai-bot/$file'
+    | '/member-photo/$'
+    | '/obs-intro/$boardId'
+    | '/obs-live/$boardId'
+    | '/obs-show/$boardId'
+    | '/obs-wait/$boardId'
+    | '/obs/$boardId'
+    | '/team/$teamId'
+    | '/teams/$collectionId'
+    | '/wait-video/$'
+    | '/api/public/zalo-bot/$action'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/bang-vang'
+    | '/bang-zalo'
+    | '/code-ten'
+    | '/dang-ky'
+    | '/dang-ky-logo'
+    | '/dang-ky-team'
+    | '/huong-dan'
+    | '/live'
+    | '/login'
+    | '/logo-bang'
+    | '/shorts'
+    | '/su-kien'
+    | '/sua-team'
+    | '/team-login'
+    | '/tinh-diem'
+    | '/cai-bot/$file'
+    | '/member-photo/$'
+    | '/obs-intro/$boardId'
+    | '/obs-live/$boardId'
+    | '/obs-show/$boardId'
+    | '/obs-wait/$boardId'
+    | '/obs/$boardId'
+    | '/team/$teamId'
+    | '/teams/$collectionId'
+    | '/wait-video/$'
+    | '/api/public/zalo-bot/$action'
+  id:
+    | '__root__'
+    | '/'
+    | '/bang-vang'
+    | '/bang-zalo'
+    | '/code-ten'
+    | '/dang-ky'
+    | '/dang-ky-logo'
+    | '/dang-ky-team'
+    | '/huong-dan'
+    | '/live'
+    | '/login'
+    | '/logo-bang'
+    | '/shorts'
+    | '/su-kien'
+    | '/sua-team'
+    | '/team-login'
+    | '/tinh-diem'
+    | '/cai-bot/$file'
+    | '/member-photo/$'
+    | '/obs-intro/$boardId'
+    | '/obs-live/$boardId'
+    | '/obs-show/$boardId'
+    | '/obs-wait/$boardId'
+    | '/obs/$boardId'
+    | '/team/$teamId'
+    | '/teams/$collectionId'
+    | '/wait-video/$'
+    | '/api/public/zalo-bot/$action'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BangVangRoute: typeof BangVangRoute
+  BangZaloRoute: typeof BangZaloRoute
+  CodeTenRoute: typeof CodeTenRoute
+  DangKyRoute: typeof DangKyRoute
+  DangKyLogoRoute: typeof DangKyLogoRoute
+  DangKyTeamRoute: typeof DangKyTeamRoute
+  HuongDanRoute: typeof HuongDanRoute
+  LiveRoute: typeof LiveRoute
+  LoginRoute: typeof LoginRoute
+  LogoBangRoute: typeof LogoBangRoute
+  ShortsRoute: typeof ShortsRoute
+  SuKienRoute: typeof SuKienRoute
+  SuaTeamRoute: typeof SuaTeamRoute
+  TeamLoginRoute: typeof TeamLoginRoute
+  TinhDiemRoute: typeof TinhDiemRoute
+  CaiBotFileRoute: typeof CaiBotFileRoute
+  MemberPhotoSplatRoute: typeof MemberPhotoSplatRoute
+  ObsIntroBoardIdRoute: typeof ObsIntroBoardIdRoute
+  ObsLiveBoardIdRoute: typeof ObsLiveBoardIdRoute
+  ObsShowBoardIdRoute: typeof ObsShowBoardIdRoute
+  ObsWaitBoardIdRoute: typeof ObsWaitBoardIdRoute
+  ObsBoardIdRoute: typeof ObsBoardIdRoute
+  TeamTeamIdRoute: typeof TeamTeamIdRoute
+  TeamsCollectionIdRoute: typeof TeamsCollectionIdRoute
+  WaitVideoSplatRoute: typeof WaitVideoSplatRoute
+  ApiPublicZaloBotActionRoute: typeof ApiPublicZaloBotActionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +390,219 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bang-vang': {
+      id: '/bang-vang'
+      path: '/bang-vang'
+      fullPath: '/bang-vang'
+      preLoaderRoute: typeof BangVangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bang-zalo': {
+      id: '/bang-zalo'
+      path: '/bang-zalo'
+      fullPath: '/bang-zalo'
+      preLoaderRoute: typeof BangZaloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/code-ten': {
+      id: '/code-ten'
+      path: '/code-ten'
+      fullPath: '/code-ten'
+      preLoaderRoute: typeof CodeTenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dang-ky': {
+      id: '/dang-ky'
+      path: '/dang-ky'
+      fullPath: '/dang-ky'
+      preLoaderRoute: typeof DangKyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dang-ky-logo': {
+      id: '/dang-ky-logo'
+      path: '/dang-ky-logo'
+      fullPath: '/dang-ky-logo'
+      preLoaderRoute: typeof DangKyLogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dang-ky-team': {
+      id: '/dang-ky-team'
+      path: '/dang-ky-team'
+      fullPath: '/dang-ky-team'
+      preLoaderRoute: typeof DangKyTeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/huong-dan': {
+      id: '/huong-dan'
+      path: '/huong-dan'
+      fullPath: '/huong-dan'
+      preLoaderRoute: typeof HuongDanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/live': {
+      id: '/live'
+      path: '/live'
+      fullPath: '/live'
+      preLoaderRoute: typeof LiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logo-bang': {
+      id: '/logo-bang'
+      path: '/logo-bang'
+      fullPath: '/logo-bang'
+      preLoaderRoute: typeof LogoBangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shorts': {
+      id: '/shorts'
+      path: '/shorts'
+      fullPath: '/shorts'
+      preLoaderRoute: typeof ShortsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/su-kien': {
+      id: '/su-kien'
+      path: '/su-kien'
+      fullPath: '/su-kien'
+      preLoaderRoute: typeof SuKienRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sua-team': {
+      id: '/sua-team'
+      path: '/sua-team'
+      fullPath: '/sua-team'
+      preLoaderRoute: typeof SuaTeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team-login': {
+      id: '/team-login'
+      path: '/team-login'
+      fullPath: '/team-login'
+      preLoaderRoute: typeof TeamLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tinh-diem': {
+      id: '/tinh-diem'
+      path: '/tinh-diem'
+      fullPath: '/tinh-diem'
+      preLoaderRoute: typeof TinhDiemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cai-bot/$file': {
+      id: '/cai-bot/$file'
+      path: '/cai-bot/$file'
+      fullPath: '/cai-bot/$file'
+      preLoaderRoute: typeof CaiBotFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/member-photo/$': {
+      id: '/member-photo/$'
+      path: '/member-photo/$'
+      fullPath: '/member-photo/$'
+      preLoaderRoute: typeof MemberPhotoSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obs-intro/$boardId': {
+      id: '/obs-intro/$boardId'
+      path: '/obs-intro/$boardId'
+      fullPath: '/obs-intro/$boardId'
+      preLoaderRoute: typeof ObsIntroBoardIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obs-live/$boardId': {
+      id: '/obs-live/$boardId'
+      path: '/obs-live/$boardId'
+      fullPath: '/obs-live/$boardId'
+      preLoaderRoute: typeof ObsLiveBoardIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obs-show/$boardId': {
+      id: '/obs-show/$boardId'
+      path: '/obs-show/$boardId'
+      fullPath: '/obs-show/$boardId'
+      preLoaderRoute: typeof ObsShowBoardIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obs-wait/$boardId': {
+      id: '/obs-wait/$boardId'
+      path: '/obs-wait/$boardId'
+      fullPath: '/obs-wait/$boardId'
+      preLoaderRoute: typeof ObsWaitBoardIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obs/$boardId': {
+      id: '/obs/$boardId'
+      path: '/obs/$boardId'
+      fullPath: '/obs/$boardId'
+      preLoaderRoute: typeof ObsBoardIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team/$teamId': {
+      id: '/team/$teamId'
+      path: '/team/$teamId'
+      fullPath: '/team/$teamId'
+      preLoaderRoute: typeof TeamTeamIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teams/$collectionId': {
+      id: '/teams/$collectionId'
+      path: '/teams/$collectionId'
+      fullPath: '/teams/$collectionId'
+      preLoaderRoute: typeof TeamsCollectionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wait-video/$': {
+      id: '/wait-video/$'
+      path: '/wait-video/$'
+      fullPath: '/wait-video/$'
+      preLoaderRoute: typeof WaitVideoSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/zalo-bot/$action': {
+      id: '/api/public/zalo-bot/$action'
+      path: '/api/public/zalo-bot/$action'
+      fullPath: '/api/public/zalo-bot/$action'
+      preLoaderRoute: typeof ApiPublicZaloBotActionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BangVangRoute: BangVangRoute,
+  BangZaloRoute: BangZaloRoute,
+  CodeTenRoute: CodeTenRoute,
+  DangKyRoute: DangKyRoute,
+  DangKyLogoRoute: DangKyLogoRoute,
+  DangKyTeamRoute: DangKyTeamRoute,
+  HuongDanRoute: HuongDanRoute,
+  LiveRoute: LiveRoute,
+  LoginRoute: LoginRoute,
+  LogoBangRoute: LogoBangRoute,
+  ShortsRoute: ShortsRoute,
+  SuKienRoute: SuKienRoute,
+  SuaTeamRoute: SuaTeamRoute,
+  TeamLoginRoute: TeamLoginRoute,
+  TinhDiemRoute: TinhDiemRoute,
+  CaiBotFileRoute: CaiBotFileRoute,
+  MemberPhotoSplatRoute: MemberPhotoSplatRoute,
+  ObsIntroBoardIdRoute: ObsIntroBoardIdRoute,
+  ObsLiveBoardIdRoute: ObsLiveBoardIdRoute,
+  ObsShowBoardIdRoute: ObsShowBoardIdRoute,
+  ObsWaitBoardIdRoute: ObsWaitBoardIdRoute,
+  ObsBoardIdRoute: ObsBoardIdRoute,
+  TeamTeamIdRoute: TeamTeamIdRoute,
+  TeamsCollectionIdRoute: TeamsCollectionIdRoute,
+  WaitVideoSplatRoute: WaitVideoSplatRoute,
+  ApiPublicZaloBotActionRoute: ApiPublicZaloBotActionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

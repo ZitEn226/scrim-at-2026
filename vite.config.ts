@@ -9,10 +9,19 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+/** Lightning CSS browser version: major << 16. */
+const v = (major: number) => major << 16;
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+  },
+  vite: {
+    // OBS Browser Source on Windows/macOS embeds an older Chromium (OBS 28–30 ship Chromium 103),
+    // so CSS gets plain-RGB fallbacks for the oklch colours used across the live board.
+    css: { lightningcss: { targets: { chrome: v(95), edge: v(95), safari: v(15), firefox: v(100) } } },
+    build: { cssTarget: ["chrome95", "edge95", "safari15", "firefox100"] },
   },
 });

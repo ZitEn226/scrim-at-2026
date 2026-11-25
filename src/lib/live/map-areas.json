@@ -1,0 +1,211 @@
+{
+ "BERMUDA": {
+  "name": "Đảo Quân Sự",
+  "map": "/__l5e/assets-v1/6bd813b6-b35f-4461-b901-8a8c3193c3bc/4-ban-do-dao-quan-su-dao-quan-su-ban-do.jpeg",
+  "areas": [
+   {
+    "name": "Cảng Lớn",
+    "image": "/__l5e/assets-v1/705d024e-01e4-4cc4-8fb6-a0a5904ba2c0/4-ban-do-dao-quan-su-khu-vuc-01-cang-lon.jpg",
+    "zoom": "/__l5e/assets-v1/e567ec80-24fc-4683-b9ae-c3babd96d5d6/4-ban-do-dao-quan-su-khu-vuc-01-cang-lon-phong-to.jpg"
+   },
+   {
+    "name": "Nghĩa Địa",
+    "image": "/__l5e/assets-v1/c07c5c0f-81d5-4164-8986-905f65fb7451/4-ban-do-dao-quan-su-khu-vuc-02-nghia-dia.jpg",
+    "zoom": "/__l5e/assets-v1/2228da0d-6627-43c4-b5c2-c057c336b494/4-ban-do-dao-quan-su-khu-vuc-02-nghia-dia-phong-to.jpg"
+   },
+   {
+    "name": "Thành Phố Biển",
+    "image": "/__l5e/assets-v1/b582cda4-ae4a-4475-b176-a1fd688da25f/4-ban-do-dao-quan-su-khu-vuc-03-thanh-pho-bien.jpg",
+    "zoom": "/__l5e/assets-v1/13fb4f52-674b-433c-997b-193f7f8280d6/4-ban-do-dao-quan-su-khu-vuc-03-thanh-pho-bien-phong-to.jpg"
+   },
+   {
+    "name": "Xưởng Cơ Khí",
+    "image": "/__l5e/assets-v1/df1de8f2-051d-4b0a-a2e3-5d5ebbd3c3b0/4-ban-do-dao-quan-su-khu-vuc-04-xuong-co-khi.jpg",
+    "zoom": "/__l5e/assets-v1/ce176096-d1c6-40fd-87f6-2af1985c5e03/4-ban-do-dao-quan-su-khu-vuc-04-xuong-co-khi-phong-to.jpg"
+   },
+   {
+    "name": "Nhà Máy Điện",
+    "image": "/__l5e/assets-v1/558aea33-8db6-4cf0-9333-15123f0d2df3/4-ban-do-dao-quan-su-khu-vuc-05-nha-may-dien.jpg",
+    "zoom": "/__l5e/assets-v1/3d882aa8-8a10-439e-a7a7-94400b222784/4-ban-do-dao-quan-su-khu-vuc-05-nha-may-dien-phong-to.jpg"
+   },
+   {
+    "name": "Tháp Đồng Hồ",
+    "image": "/__l5e/assets-v1/b4ac14fc-6f89-496e-8414-4fccfd421ce4/4-ban-do-dao-quan-su-khu-vuc-06-thap-dong-ho.jpg",
+    "zoom": "/__l5e/assets-v1/bb5ad03b-acc1-40fb-a002-70123f497d99/4-ban-do-dao-quan-su-khu-vuc-06-thap-dong-ho-phong-to.jpg"
+   },
+   {
+    "name": "Làng Rim Nam",
+    "image": "/__l5e/assets-v1/f907bc42-7702-4727-8936-dfc9ec2c4d6c/4-ban-do-dao-quan-su-khu-vuc-07-lang-rim-nam.png",
+    "zoom": "/__l5e/assets-v1/e9b9cb8d-bb36-4ef0-a3c4-2644faa1685b/4-ban-do-dao-quan-su-khu-vuc-07-lang-rim-nam-phong-to.jpg"
+   },
+   {
+    "name": "Cổng Trời",
+    "image": "/__l5e/assets-v1/eea280cc-4be0-4f29-96de-fa1029a33c6f/4-ban-do-dao-quan-su-khu-vuc-08-cong-troi.jpg",
+    "zoom": "/__l5e/assets-v1/ba4bf00c-5776-4459-bcd0-648df6a1c84c/4-ban-do-dao-quan-su-khu-vuc-08-cong-troi-phong-to.jpg"
+   },
+   {
+    "name": "Doanh Trại",
+    "image": "/__l5e/assets-v1/acab44db-c8d5-42ff-9787-620003d28269/4-ban-do-dao-quan-su-khu-vuc-09-doanh-trai.jpg",
+    "zoom": "/__l5e/assets-v1/7766a536-7a9d-45b4-a37e-a829fcd19420/4-ban-do-dao-quan-su-khu-vuc-09-doanh-trai-phong-to.jpg"
+   }
+  ]
+ },
+ "KALAHARI": {
+  "name": "Đảo Sa Mạc",
+  "map": "/__l5e/assets-v1/c408fc65-71ca-4793-b467-cac24905294a/4-ban-do-dao-sa-mac-dao-sa-mac-ban-do.jpg",
+  "areas": [
+   {
+    "name": "Trại Đào Tạo",
+    "image": "/__l5e/assets-v1/736322bb-7a10-4026-b84d-037bdb1f2e40/4-ban-do-dao-sa-mac-khu-vuc-01-trai-dao-tao.jpg",
+    "zoom": "/__l5e/assets-v1/f9fa53ec-cfe1-4bf1-9a7a-a3fbfdc7f825/4-ban-do-dao-sa-mac-khu-vuc-01-trai-dao-tao-phong-to.jpg"
+   },
+   {
+    "name": "Khu Hoá Thạch",
+    "image": "/__l5e/assets-v1/31b856aa-ea86-41b6-b01d-6445e7a96731/4-ban-do-dao-sa-mac-khu-vuc-02-khu-hoa-thach.jpg",
+    "zoom": "/__l5e/assets-v1/fe68809b-94df-44f0-adf6-3244bd72d48b/4-ban-do-dao-sa-mac-khu-vuc-02-khu-hoa-thach-phong-to.jpg"
+   },
+   {
+    "name": "Trại Chỉ Huy",
+    "image": "/__l5e/assets-v1/1673af81-4400-4d1a-bffb-c58fcb2014fd/4-ban-do-dao-sa-mac-khu-vuc-03-trai-chi-huy.jpg",
+    "zoom": "/__l5e/assets-v1/4a2d2fbe-80ba-47bd-913d-42e3b92d894f/4-ban-do-dao-sa-mac-khu-vuc-03-trai-chi-huy-phong-to.jpg"
+   },
+   {
+    "name": "Vùng Vịnh",
+    "image": "/__l5e/assets-v1/de222ebc-b0a0-4036-b777-bcab2b306347/4-ban-do-dao-sa-mac-khu-vuc-04-vung-vinh.jpg",
+    "zoom": "/__l5e/assets-v1/6b668e7f-9459-44c8-9e50-45d7a350309f/4-ban-do-dao-sa-mac-khu-vuc-04-vung-vinh-phong-to.jpg"
+   },
+   {
+    "name": "Khu Lọc Dầu",
+    "image": "/__l5e/assets-v1/4352bf7a-5a6f-4d58-a152-cefe740ad2ea/4-ban-do-dao-sa-mac-khu-vuc-05-khu-loc-dau.jpg",
+    "zoom": "/__l5e/assets-v1/5ff375f6-fb83-4f7a-93e1-fcfc4280cdf6/4-ban-do-dao-sa-mac-khu-vuc-05-khu-loc-dau-phong-to.jpg"
+   },
+   {
+    "name": "Khu Dân Cư",
+    "image": "/__l5e/assets-v1/be12c1b5-6181-41e6-b242-f5a670c0ec03/4-ban-do-dao-sa-mac-khu-vuc-06-khu-dan-cu.jpg",
+    "zoom": "/__l5e/assets-v1/72754429-9c60-4b7a-9093-bfbff4339536/4-ban-do-dao-sa-mac-khu-vuc-06-khu-dan-cu-phong-to.jpg"
+   },
+   {
+    "name": "Đấu Trường",
+    "image": "/__l5e/assets-v1/176d62bc-849a-4ec4-8941-92a3fbf3236f/4-ban-do-dao-sa-mac-khu-vuc-07-dau-truong.jpg",
+    "zoom": "/__l5e/assets-v1/ca713f3a-7e2c-4f93-845f-1d8417c1f9f0/4-ban-do-dao-sa-mac-khu-vuc-07-dau-truong-phong-to.jpg"
+   },
+   {
+    "name": "Đền Thờ",
+    "image": "/__l5e/assets-v1/9d23e229-af43-40bc-8652-a87868ea99ce/4-ban-do-dao-sa-mac-khu-vuc-08-den-tho.jpg",
+    "zoom": "/__l5e/assets-v1/91118498-7089-42a1-a63a-82028146a46a/4-ban-do-dao-sa-mac-khu-vuc-08-den-tho-phong-to.jpg"
+   }
+  ]
+ },
+ "NEXTERRA": {
+  "name": "Đảo Thế Kỷ",
+  "map": "/__l5e/assets-v1/a34b63b1-361d-4404-806a-304175a5fa3f/4-ban-do-dao-the-ky-dao-the-ky-ban-do.jpg",
+  "areas": [
+   {
+    "name": "Thị Trấn Xưa",
+    "image": "/__l5e/assets-v1/a9c5d525-2239-4def-bc12-5b6e1f00b30d/4-ban-do-dao-the-ky-khu-vuc-01-thi-tran-xua.jpg",
+    "zoom": "/__l5e/assets-v1/21aa1e64-42df-4bb1-92df-f6de9f3ed17d/4-ban-do-dao-the-ky-khu-vuc-01-thi-tran-xua-phong-to.jpg"
+   },
+   {
+    "name": "Bảo Tàng",
+    "image": "/__l5e/assets-v1/50c9ffc7-5e93-457f-9529-c8096eadc749/4-ban-do-dao-the-ky-khu-vuc-02-bao-tang.jpg",
+    "zoom": "/__l5e/assets-v1/311ea625-400a-4722-bd7c-2c54cdadd6d3/4-ban-do-dao-the-ky-khu-vuc-02-bao-tang-phong-to.jpg"
+   },
+   {
+    "name": "Cầu Đôi",
+    "image": "/__l5e/assets-v1/7613b50d-bf32-4e66-8520-b531900dffcc/4-ban-do-dao-the-ky-khu-vuc-03-cau-doi.jpg",
+    "zoom": "/__l5e/assets-v1/12a53e6b-beef-4c34-9ea2-9b55874b8cb8/4-ban-do-dao-the-ky-khu-vuc-03-cau-doi-phong-to.jpg"
+   },
+   {
+    "name": "Trạm Thông Tin",
+    "image": "/__l5e/assets-v1/86026066-4b77-46ee-a599-dfc9946605a8/4-ban-do-dao-the-ky-khu-vuc-04-tram-thong-tin.jpg",
+    "zoom": "/__l5e/assets-v1/965d3fbe-d664-469b-93eb-2813557dc296/4-ban-do-dao-the-ky-khu-vuc-04-tram-thong-tin-phong-to.jpg"
+   },
+   {
+    "name": "Điền Trang",
+    "image": "/__l5e/assets-v1/4c2656cc-dbb0-455c-97fc-6d06ba32745f/4-ban-do-dao-the-ky-khu-vuc-05-dien-trang.jpg",
+    "zoom": "/__l5e/assets-v1/625e64d6-cfb2-4e03-9778-0a2bf6a6c78e/4-ban-do-dao-the-ky-khu-vuc-05-dien-trang-phong-to.jpg"
+   },
+   {
+    "name": "Quảng Trường",
+    "image": "/__l5e/assets-v1/480ee944-7a14-4b11-b434-22e976bec1ca/4-ban-do-dao-the-ky-khu-vuc-06-quang-truong.jpg",
+    "zoom": "/__l5e/assets-v1/bdfdf481-c3b4-42a7-be5c-aaab9808686c/4-ban-do-dao-the-ky-khu-vuc-06-quang-truong-phong-to.jpg"
+   },
+   {
+    "name": "Thị Trấn Thép",
+    "image": "/__l5e/assets-v1/098d62fd-ae89-456d-9abc-8968e95ad4ac/4-ban-do-dao-the-ky-khu-vuc-07-thi-tran-thep.jpg",
+    "zoom": "/__l5e/assets-v1/6157437f-e792-47bc-a75b-d476908b35d4/4-ban-do-dao-the-ky-khu-vuc-07-thi-tran-thep-phong-to.jpg"
+   },
+   {
+    "name": "Phòng Thí Nghiệm",
+    "image": "/__l5e/assets-v1/2decef1c-0423-4225-8573-31519edb6462/4-ban-do-dao-the-ky-khu-vuc-08-phong-thi-nghiem.jpg",
+    "zoom": "/__l5e/assets-v1/e9d8fa24-23a2-4515-a4d8-2a2687dfeb80/4-ban-do-dao-the-ky-khu-vuc-08-phong-thi-nghiem-phong-to.jpg"
+   },
+   {
+    "name": "Võ Đài",
+    "image": "/__l5e/assets-v1/c0d26f08-c0dc-4f7b-b6b4-6ac74b776b89/4-ban-do-dao-the-ky-khu-vuc-09-vo-dai.jpg",
+    "zoom": "/__l5e/assets-v1/a1ef400b-c2e0-4850-9599-2aa207b78141/4-ban-do-dao-the-ky-khu-vuc-09-vo-dai-phong-to.jpg"
+   },
+   {
+    "name": "Công Trình",
+    "image": "/__l5e/assets-v1/1ea6d4e6-3eee-4013-b4d9-e7d49b6463c4/4-ban-do-dao-the-ky-khu-vuc-10-cong-trinh.jpg",
+    "zoom": "/__l5e/assets-v1/0f1674c5-9b27-42e9-bf2d-25d3ee4ced36/4-ban-do-dao-the-ky-khu-vuc-10-cong-trinh-phong-to.jpg"
+   },
+   {
+    "name": "Cửa Biển",
+    "image": "/__l5e/assets-v1/55689015-8e67-4f1b-a04e-ddf6d1cfb10b/4-ban-do-dao-the-ky-khu-vuc-11-cua-bien.jpg",
+    "zoom": "/__l5e/assets-v1/490e3140-0ef4-4631-939c-53be83235f28/4-ban-do-dao-the-ky-khu-vuc-11-cua-bien-phong-to.jpg"
+   },
+   {
+    "name": "Khu Vui Chơi",
+    "image": "/__l5e/assets-v1/1ea4f2ee-082a-4b1d-a9a5-cf3b4ee71871/4-ban-do-dao-the-ky-khu-vuc-12-khu-vui-choi.jpg",
+    "zoom": "/__l5e/assets-v1/d9ad8d6f-0fe2-4faf-8bf9-3c77da33ac7f/4-ban-do-dao-the-ky-khu-vuc-12-khu-vui-choi-phong-to.jpg"
+   },
+   {
+    "name": "Tàn Tích",
+    "image": "/__l5e/assets-v1/e2d0453f-ca48-4025-9576-4a573ca7321f/4-ban-do-dao-the-ky-khu-vuc-13-tan-tich.jpg",
+    "zoom": "/__l5e/assets-v1/082d456d-0ddb-4ac3-9aa1-4cc180cf4bfb/4-ban-do-dao-the-ky-khu-vuc-13-tan-tich-phong-to.jpg"
+   }
+  ]
+ },
+ "PURGATORY": {
+  "name": "Đảo Thiên Đường",
+  "map": "/__l5e/assets-v1/1b23c1d1-25ed-4b50-a72c-d9cad45ef5d7/4-ban-do-dao-thien-duong-dao-thien-duong-ban-do.jpg",
+  "areas": [
+   {
+    "name": "Biệt Thự",
+    "image": "/__l5e/assets-v1/e4a292d4-2633-4745-a9b0-e4e9353baa01/4-ban-do-dao-thien-duong-khu-vuc-01-biet-thu.jpg",
+    "zoom": "/__l5e/assets-v1/66ff99c7-5cec-40de-be10-8fe60b0b3856/4-ban-do-dao-thien-duong-khu-vuc-01-biet-thu-phong-to.jpg"
+   },
+   {
+    "name": "Núi Villa",
+    "image": "/__l5e/assets-v1/2b71ce16-4e3b-412f-a72d-f7d8fdd2da4f/4-ban-do-dao-thien-duong-khu-vuc-02-nui-villa.jpg",
+    "zoom": "/__l5e/assets-v1/3ea10683-cac5-49cc-8471-37623f964e77/4-ban-do-dao-thien-duong-khu-vuc-02-nui-villa-phong-to.jpg"
+   },
+   {
+    "name": "Sân Golf",
+    "image": "/__l5e/assets-v1/a541bb84-1f1c-4604-89a4-2628b55b59fa/4-ban-do-dao-thien-duong-khu-vuc-03-san-golf.jpg",
+    "zoom": "/__l5e/assets-v1/bb911547-839d-41b2-9252-680281310da3/4-ban-do-dao-thien-duong-khu-vuc-03-san-golf-phong-to.jpg"
+   },
+   {
+    "name": "Trung Tâm",
+    "image": "/__l5e/assets-v1/0442adaf-ece7-40c4-a6ff-7113296160ff/4-ban-do-dao-thien-duong-khu-vuc-04-trung-tam.jpg",
+    "zoom": "/__l5e/assets-v1/d293877f-9959-40ec-9812-6edd95de0e22/4-ban-do-dao-thien-duong-khu-vuc-04-trung-tam-phong-to.jpg"
+   },
+   {
+    "name": "Xưởng Gỗ",
+    "image": "/__l5e/assets-v1/fd2d5d86-0901-41b8-92a4-fff4bddb8dfd/4-ban-do-dao-thien-duong-khu-vuc-05-xuong-go.jpg",
+    "zoom": "/__l5e/assets-v1/f5ce4a12-47bb-4fe2-8175-e63230a00339/4-ban-do-dao-thien-duong-khu-vuc-05-xuong-go-phong-to.jpg"
+   },
+   {
+    "name": "Khu Trượt Tuyết",
+    "image": "/__l5e/assets-v1/566ea76d-78cc-4e19-ab4d-ef5302a17b6b/4-ban-do-dao-thien-duong-khu-vuc-06-khu-truot-tuyet.jpg",
+    "zoom": "/__l5e/assets-v1/a1b26e30-47fd-4ae1-96d7-a150802ae722/4-ban-do-dao-thien-duong-khu-vuc-06-khu-truot-tuyet-phong-to.jpg"
+   },
+   {
+    "name": "Lò Rèn",
+    "image": "/__l5e/assets-v1/092d1d09-5b6c-4954-a3a1-e0759e3fcbb6/4-ban-do-dao-thien-duong-khu-vuc-07-lo-ren.jpg",
+    "zoom": "/__l5e/assets-v1/08a15a18-df0b-4939-bade-9aa51594cba1/4-ban-do-dao-thien-duong-khu-vuc-07-lo-ren-phong-to.jpg"
+   }
+  ]
+ }
+}

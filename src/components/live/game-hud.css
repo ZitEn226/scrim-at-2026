@@ -1,0 +1,105 @@
+/* In-game overlay on the all-in-one OBS link (1920×1080 stage, transparent page).
+   Only transforms/opacity animate (written by GameHud's single rAF loop), no filters — OBS pages
+   drawn by the CPU stay smooth. */
+.game-hud { position: absolute; inset: 0; pointer-events: none; color: var(--foreground); font-family: var(--font-display); contain: strict; }
+
+.hud-panel { position: absolute; display: flex; align-items: center; background: linear-gradient(180deg, oklch(0.2 0 0), var(--background)); border: 2px solid var(--border); border-bottom: 5px solid var(--primary); box-shadow: 7px 7px 0 var(--primary); }
+.hud-panel::after { content: ""; position: absolute; right: 12px; top: 9px; height: 3px; width: 56px; background: var(--primary); animation: hud-line 2.5s ease-in-out infinite; }
+.hud-eyebrow { display: block; color: var(--primary); font: 700 11px/1.1 var(--font-mono); letter-spacing: 0.08em; }
+.hud-subline { display: block; margin-top: 2px; padding-top: 2px; font: 600 12px/1.4 var(--font-mono); color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud-subline i { color: var(--primary); font-style: normal; padding: 0 7px; }
+
+.hud-room-panel { gap: 14px; padding: 6px 18px 6px 8px; }
+.hud-room-logo { width: 74px; height: 74px; transition: opacity 0.2s; }
+.hud-room-title { display: block; margin-top: 3px; font-size: 27px; line-height: 1.05; font-weight: 900; font-stretch: 90%; letter-spacing: -0.01em; white-space: nowrap; }
+.hud-room-title em, .hud-game-title em { color: var(--primary); font-style: normal; }
+
+.hud-game-panel { justify-content: space-between; gap: 12px; padding: 10px 14px 10px 22px; }
+.hud-game-title { display: block; font-size: 50px; line-height: 0.95; font-weight: 950; font-stretch: 95%; letter-spacing: -0.02em; }
+.hud-game-logo { width: 86px; height: 86px; }
+
+/* Custom AT logo: a full 360° turn every cycle, timed with the light that sweeps the whole panel
+   (left panel: as the light passes its logo; GAME panel: as it reaches the logo on the right) */
+.hud-logo { position: relative; flex-shrink: 0; perspective: 420px; }
+.hud-logo-spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: 3.6s linear infinite; will-change: transform; }
+.hud-logo-spin-a { animation-name: hud-spin-a; }
+.hud-logo-spin-b { animation-name: hud-spin-b; }
+.hud-logo-face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.hud-logo-back { transform: rotateY(180deg); }
+@keyframes hud-spin-a { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@keyframes hud-spin-b { from { transform: rotateY(0deg); } to { transform: rotateY(-360deg); } }
+.hud-shine { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hud-shine::before { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 26%; background: linear-gradient(100deg, transparent 0%, oklch(1 0 0 / 0.16) 30%, oklch(1 0 0 / 0.7) 50%, oklch(1 0 0 / 0.16) 70%, transparent 100%); transform: translateX(-130%) skewX(-20deg); animation: hud-sweep 5s cubic-bezier(0.45, 0, 0.25, 1) 2.2s infinite; will-change: transform; }
+@keyframes hud-sweep { 0% { transform: translateX(-130%) skewX(-20deg); } 40%, 100% { transform: translateX(520%) skewX(-20deg); } }
+
+.hud-actor { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.hud-body { position: absolute; left: 0; bottom: 0; width: calc(var(--h) * 0.9); height: var(--h); transform-origin: 50% 100%; perspective: 640px; will-change: transform; }
+.hud-turn { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.hud-turn img { position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; user-select: none; }
+.hud-turn img[data-on="1"] { opacity: 1; }
+.hud-shadow { position: absolute; left: 0; top: 0; width: calc(var(--h) * 0.62); height: calc(var(--h) * 0.1); border-radius: 50%; background: radial-gradient(closest-side, oklch(0 0 0 / 0.75), transparent); will-change: transform, opacity; }
+
+.hud-say { position: absolute; left: 0; bottom: calc(var(--h) + 8px); white-space: nowrap; will-change: transform; }
+.hud-say span { display: block; padding: 5px 12px 6px; background: var(--foreground); color: var(--background); border: 2px solid var(--background); box-shadow: 4px 4px 0 var(--primary); font: 900 19px/1 var(--font-display); font-stretch: 95%; text-transform: uppercase; transform-origin: 50% 100%; transform: scale(0); transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.hud-say span::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 14px; height: 10px; margin-left: -7px; background: var(--foreground); clip-path: polygon(0 0, 100% 0, 30% 100%); }
+.hud-say[data-on="1"] span { transform: scale(1); }
+
+.hud-crate { position: absolute; left: 0; top: 0; width: 110px; transform-origin: 50% 100%; will-change: transform, opacity; }
+.hud-crate img { width: 100%; height: auto; display: block; }
+.hud-burst { position: absolute; left: 0; top: 0; width: 260px; height: 260px; border-radius: 50%; border: 12px solid var(--primary); box-shadow: inset 0 0 0 6px var(--booyah); will-change: transform, opacity; }
+.hud-fly { position: absolute; left: 0; top: 0; width: 120px; height: 120px; perspective: 500px; will-change: transform, opacity; }
+.hud-fly img { width: 100%; height: 100%; object-fit: contain; will-change: transform; }
+
+@keyframes hud-line { 50% { width: 88px; opacity: 0.4; } }
+
+/* time slots: big readable chips, current slot lit; slogan ticker scrolls under the title */
+.hud-slots { display: flex; gap: 5px; margin-top: 4px; }
+.hud-slots b { padding: 2px 6px 1px; font: 800 15px/1.15 var(--font-mono); color: var(--foreground); background: oklch(1 0 0 / 0.08); border: 1px solid oklch(1 0 0 / 0.18); }
+.hud-slots b[data-on="1"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.hud-ticker { display: block; max-width: 340px; overflow: hidden; white-space: nowrap; margin-top: 2px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.hud-ticker > span { display: inline-block; padding-left: 100%; font: 800 12px/1.3 var(--font-mono); letter-spacing: 0.06em; color: var(--foreground); animation: hud-ticker 11s linear infinite; }
+.hud-ticker i { color: var(--primary); font-style: normal; padding: 0 6px; }
+.hud-game-panel .hud-ticker { max-width: 300px; }
+@keyframes hud-ticker { to { transform: translateX(-100%); } }
+
+/* event poster cart (bottom-left), pushed in by the mascot; moved by GameHud's rAF loop */
+.hud-poster { position: absolute; padding: 8px 8px 18px; background: var(--card); border: 2px solid var(--primary); box-shadow: 5px 5px 0 var(--primary); will-change: transform; z-index: 2; }
+.hud-poster-head { font: 800 12px/1.2 var(--font-mono); letter-spacing: 0.08em; color: var(--primary); text-align: center; padding-bottom: 5px; }
+.hud-poster-grid { display: grid; gap: 4px; height: calc(100% - 22px); }
+.hud-poster-cell { overflow: hidden; background: var(--muted); display: grid; place-items: center; min-height: 0; }
+.hud-poster-cell img { width: 100%; height: 100%; object-fit: cover; }
+.hud-poster-cell span { padding: 4px; font: 700 11px/1.15 var(--font-mono); text-transform: uppercase; text-align: center; }
+.hud-poster-wheels { position: absolute; left: 18px; right: 18px; bottom: -11px; display: flex; justify-content: space-between; }
+.hud-poster-wheels i { width: 18px; height: 18px; border-radius: 50%; background: var(--foreground); border: 4px solid var(--primary); }
+
+/* live standings (right): slides in from the right edge, transform only */
+.hud-live { position: absolute; display: flex; flex-direction: column; background: linear-gradient(180deg, oklch(0.18 0 0 / 0.96), oklch(0.12 0 0 / 0.96)); border: 2px solid var(--border); border-right: 0; border-left: 5px solid var(--primary); box-shadow: -6px 6px 0 var(--primary); transform: translate3d(calc(100% + 40px), 0, 0); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform; }
+.hud-live[data-out="1"] { transform: translate3d(0, 0, 0); }
+.hud-live-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 12px 4px; }
+.hud-live-head span { display: flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 900; letter-spacing: 0.02em; }
+.hud-live-head b { font: 600 10px/1 var(--font-mono); color: var(--muted-foreground); text-transform: uppercase; }
+.hud-live-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--primary); animation: hud-blink 1s steps(2) infinite; }
+@keyframes hud-blink { 50% { transform: scale(0.4); } }
+.hud-live-cols, .hud-live li { display: grid; grid-template-columns: 30px minmax(0, 1fr) 62px 52px; align-items: center; padding: 0 10px; }
+.hud-live-cols { font: 700 10px/1 var(--font-mono); color: var(--primary); letter-spacing: 0.08em; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+.hud-live-cols span:nth-child(n + 3) { text-align: right; }
+.hud-live ol { position: relative; margin: 0; padding: 0; list-style: none; }
+.hud-live li { position: absolute; left: 0; right: 0; top: 0; border-bottom: 1px solid oklch(1 0 0 / 0.06); font-size: 17px; font-weight: 800; background: oklch(0.14 0 0 / 0.98);
+  transition: transform 0.9s cubic-bezier(0.25, 0.9, 0.25, 1), background-color 0.4s; will-change: transform; }
+/* a team that just climbed glows briefly; one that dropped dims its rank */
+.hud-live li[data-move="up"] { background: color-mix(in oklab, var(--primary) 28%, oklch(0.14 0 0)); z-index: 2; }
+.hud-live li[data-move="down"] { z-index: 1; }
+.hud-live-rank small { margin-left: 2px; font-size: 9px; }
+.hud-live li[data-move="up"] .hud-live-rank small { color: var(--booyah); }
+.hud-live li[data-move="down"] .hud-live-rank small { color: var(--muted-foreground); }
+.hud-live li[data-top="1"] { background: var(--primary); color: var(--primary-foreground); }
+.hud-live-rank { font: 700 13px/1 var(--font-mono); opacity: 0.8; }
+.hud-live-team { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.hud-live-team img, .hud-live-team i { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; object-fit: cover; background: var(--muted); }
+.hud-live-team em { font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud-live-kill, .hud-live-pts { text-align: right; font-variant-numeric: tabular-nums; }
+.hud-live-kill small { margin-left: 3px; font-size: 11px; color: var(--primary); }
+.hud-live li[data-top="1"] .hud-live-kill small { color: inherit; }
+.hud-live-pts { font-size: 19px; }
+.hud-live li[data-top="1"][data-move] { background: var(--primary); }
+.hud-live-solo { position: absolute; inset: 0; pointer-events: none; }

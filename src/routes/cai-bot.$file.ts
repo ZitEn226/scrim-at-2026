@@ -32,6 +32,7 @@ mkdir -p "$DIR"; cd "$DIR"
 echo "-> Tải bot mới nhất..."
 curl -fsSL "$SITE/cai-bot/bot.mjs" -o bot.mjs
 curl -fsSL "$SITE/cai-bot/guard.mjs" -o guard.mjs
+curl -fsSL "$SITE/cai-bot/welcome.mjs" -o welcome.mjs
 curl -fsSL "$SITE/cai-bot/package.json" -o package.json
 if [ ! -f .env ] || ! grep -q '^BOT_KEY=..' .env; then
   echo ""
@@ -113,6 +114,7 @@ Set-Location $Dir
 Write-Host '-> Tai bot moi nhat...'
 Invoke-WebRequest -UseBasicParsing ($Site + '/cai-bot/bot.mjs') -OutFile (Join-Path $Dir 'bot.mjs')
 Invoke-WebRequest -UseBasicParsing ($Site + '/cai-bot/guard.mjs') -OutFile (Join-Path $Dir 'guard.mjs')
+Invoke-WebRequest -UseBasicParsing ($Site + '/cai-bot/welcome.mjs') -OutFile (Join-Path $Dir 'welcome.mjs')
 Invoke-WebRequest -UseBasicParsing ($Site + '/cai-bot/package.json') -OutFile (Join-Path $Dir 'package.json')
 
 $envFile = Join-Path $Dir '.env'
@@ -252,6 +254,7 @@ echo "-> Node.js $(node -v)"
 echo "-> Tai bot moi nhat..."
 curl -fsSL "$SITE/cai-bot/bot.mjs" -o bot.mjs
 curl -fsSL "$SITE/cai-bot/guard.mjs" -o guard.mjs
+curl -fsSL "$SITE/cai-bot/welcome.mjs" -o welcome.mjs
 curl -fsSL "$SITE/cai-bot/package.json" -o package.json
 if [ ! -f .env ] || ! grep -q '^BOT_KEY=..' .env; then
   echo ""
@@ -368,6 +371,7 @@ export const Route = createFileRoute("/cai-bot/$file")({
           });
         if (params.file === "bot.mjs") return new Response((await import("../../zalo-bot/bot.mjs?raw")).default, { headers });
         if (params.file === "guard.mjs") return new Response((await import("../../zalo-bot/guard.mjs?raw")).default, { headers });
+        if (params.file === "welcome.mjs") return new Response((await import("../../zalo-bot/welcome.mjs?raw")).default, { headers });
         if (params.file === "package.json") return new Response((await import("../../zalo-bot/package.json?raw")).default, { headers: { ...headers, "content-type": "application/json" } });
         return new Response("Không có file này", { status: 404 });
       },

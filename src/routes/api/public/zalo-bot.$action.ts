@@ -129,6 +129,8 @@ export const Route = createFileRoute("/api/public/zalo-bot/$action")({
             }
             case "join":
               return json(await boards.joinRequests(client, origin, joinSchema.parse(body)));
+            case "joined":
+              return json(await boards.joinedMembers(client, origin, joinSchema.parse(body)));
             case "bang":
               return json({ text: await boards.boardByCommand(client, settings, z.string().max(80).parse(body["text"])) });
             case "link": {

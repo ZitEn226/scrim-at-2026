@@ -1,0 +1,6 @@
+export interface WelcomeVideo { videoUrl: string; thumbnailUrl: string; duration: number; width: number; height: number; msg: string }
+export interface WelcomeMessage { uid: string; name: string; groupId: string; deliveryKey: string; text: string; video: WelcomeVideo; entryId?: string }
+export declare function approvedUids(requested: string[], result: Record<string, number>): string[];
+export declare function welcomeText(kind: string, link: string): string;
+export declare function mentionWelcome(text: string, members: { uid: string; name?: string }[]): { text: string; mentions: { pos: number; uid: string; len: number }[] };
+export declare function deliverWelcomes(messages: WelcomeMessage[], progress: Record<string, { text: boolean; video: boolean }>, io: { sendText: (groupId: string, text: string, mentions: { pos: number; uid: string; len: number }[]) => Promise<unknown>; sendVideo: (groupId: string, video: WelcomeVideo) => Promise<unknown>; save: () => void; ack: (entryId: string) => Promise<unknown> }): Promise<void>;

@@ -1,5 +1,10 @@
 # Roadmap
 
+## Request 2026-11-25 — hướng dẫn sau khi duyệt box ID-MK
+- [ ] Tag đúng người vừa được duyệt (một/nhiều người), gửi link đúng loại phòng và video Zian bản 4 trong box.
+- [ ] Kiểm tra duyệt thất bại, duyệt bởi admin, chống gửi lặp và bộ cài bot.
+- [ ] Thử trên box Zalo thật — cần người dùng cập nhật bot và tài khoản Zalo.
+
 - [x] /td: pasted game ID anchors its regular-room logo board; registered teams get names/logos (newest registration wins outside that board)
 - [x] "Lấy" only loads MATCH ID data; OBS changes scene only on "Phát trọn bộ" / "Chuyển cảnh"
 - [ ] Import old database records and uploaded logos (waiting on export from the user)

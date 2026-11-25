@@ -40,3 +40,4 @@ use the editor.
 - Web and bot scoring share the identity resolver for both registration sources; exact member IDs win over names, uniquely matched masked Garena IDs are supported, and the requester's regular-room board/slot wins conflicts so names/logos cannot drift between outputs.
 - Fetching a MATCH ID ("Lấy") only loads data; OBS pages never replay or switch scenes on a new match, only on explicit replay/show commands, so a live game is never interrupted.
 - /td identity anchors on the newest logo board holding the pasted game ID (slot-preferred); outside that board the newest registration wins instead of leaving teams blank.
+- Room onboarding is recorded only after confirmed Zalo joins; shared registration URLs and videos are sent with exact member mentions through the persisted, step-resumable welcome helper, never exposing private team edit tokens in groups.

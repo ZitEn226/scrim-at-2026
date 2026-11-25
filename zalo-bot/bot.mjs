@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Zalo, ThreadType, GroupEventType, LoginQRCallbackEventType } from "zca-js";
 import { guardSettings, payInfoSettings, payKindOf, payTdSettings, wantsPayInfo } from "./guard.mjs";
+import { approvedUids, deliverWelcomes } from "./welcome.mjs";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const file = (n) => path.join(DIR, n);
@@ -397,18 +398,66 @@ async function kickAll(gid) {
 }
 
 // ---------- duyệt người xin vào box ID-MK ----------
+const joinQueues = new Map();
+function inJoin(gid, job) {
+  const next = (joinQueues.get(gid) || Promise.resolve()).catch(() => {}).then(job);
+  const tail = next.catch(() => {}).finally(() => { if (joinQueues.get(gid) === tail) joinQueues.delete(gid); });
+  joinQueues.set(gid, tail);
+  return next;
+}
+async function sendWelcomes(messages) {
+  for (const gid of [...new Set(messages.map((m) => m.groupId))]) {
+    if (disabled(gid) || boxOf(gid)?.role !== "room") continue;
+    await inJoin(gid, async () => {
+      state.welcomes ||= {};
+      const cutoff = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+      for (const key of Object.keys(state.welcomes)) {
+        const day = key.split("|")[1];
+        if (day && day < cutoff) delete state.welcomes[key];
+      }
+      await deliverWelcomes(messages.filter((m) => m.groupId === gid), state.welcomes, {
+        sendText: (id, text, mentions) => send(text, id, ThreadType.Group, undefined, mentions),
+        sendVideo: (id, video) => inThread(String(id), async () => {
+          await globalGap();
+          await api.sendVideo(video, String(id), ThreadType.Group);
+          await sleep(700);
+        }),
+        save,
+        ack: (id) => site("ack", { kind: "entry_link", id }),
+      });
+    });
+  }
+}
+async function handleJoined(gid, uids, members = []) {
+  if (!uids.length || disabled(gid) || boxOf(gid)?.role !== "room") return;
+  uids = [...new Set(uids)].filter((u) => u !== ownId);
+  if (!uids.length) return;
+  state.pendingJoins ||= {};
+  const pendingKey = `${gid}|${[...uids].sort().join(",")}`;
+  state.pendingJoins[pendingKey] = { gid, uids, members };
+  save();
+  for (const m of members) noteMember(String(m.id), m.dName || "", gid);
+  const r = await site("joined", { groupId: gid, uids });
+  const names = new Map(members.map((m) => [String(m.id), m.dName]));
+  await sendWelcomes((r.messages || []).map((m) => ({ ...m, name: names.get(m.uid) || m.name })));
+  delete state.pendingJoins[pendingKey];
+  save();
+}
 async function handleJoin(gid, uids) {
   if (!uids.length || disabled(gid)) return;
   const box = boxOf(gid);
   if (!box || box.role !== "room") return;
   const r = await site("join", { groupId: gid, uids });
   if (r.approve?.length) {
-    try { await api.reviewPendingMemberRequest({ members: r.approve, isApprove: true }, gid); log(`Duyệt ${r.approve.length} người vào box ${groupNames.get(gid) || gid}`); }
+    try {
+      const result = await api.reviewPendingMemberRequest({ members: r.approve, isApprove: true }, gid);
+      const accepted = approvedUids(r.approve, result);
+      if (accepted.length) {
+        log(`Duyệt ${accepted.length} người vào box ${groupNames.get(gid) || gid}`);
+        await handleJoined(gid, accepted);
+      }
+    }
     catch (e) { log("Không duyệt được (bot cần là trưởng/phó nhóm):", e.message); }
-  }
-  for (const m of r.messages || []) {
-    try { await sendPrivateOrMention(m.uid, m.text, gid); await site("ack", { kind: "entry_link", id: m.entryId }); log("Đã gửi link đăng ký tên team/logo/code tên"); }
-    catch (e) { log("Lỗi gửi link team:", e.message); }
   }
 }
 async function pendingTick() {
@@ -442,9 +491,11 @@ async function workTick() {
     try { await sendGroup(p.text, p.groupId); await site("ack", { kind: "board_post", id: p.id }); log("Đã gửi lại bảng theo lệnh trên web"); }
     catch (e) { log("Lỗi gửi bảng:", e.message); await site("ack", { kind: "board_post", id: p.id, error: String(e.message).slice(0, 200) }).catch(() => {}); }
   }
-  for (const l of w.entryLinks || []) {
-    try { await sendPrivateOrMention(l.uid, l.text, l.groupId); await site("ack", { kind: "entry_link", id: l.entryId }); }
-    catch (e) { log("Lỗi gửi link team:", e.message); }
+  try { await sendWelcomes(w.entryLinks || []); }
+  catch (e) { log("Lỗi gửi hướng dẫn đăng ký:", e.message); }
+  for (const pending of Object.values(state.pendingJoins || {})) {
+    try { await handleJoined(pending.gid, pending.uids, pending.members); }
+    catch (e) { log("Sẽ thử lại hướng dẫn thành viên mới:", e.message); }
   }
   for (const n of w.tdNotices || []) {
     try {
@@ -731,6 +782,10 @@ async function main() {
     (async () => {
       const gid = String(ev.data.groupId || ev.threadId);
       if (ev.type === GroupEventType.JOIN_REQUEST) return handleJoin(gid, (ev.data.uids || []).map(String));
+      if (ev.type === GroupEventType.JOIN) {
+        const members = (ev.data.updateMembers || []).filter((m) => String(m.id) !== ownId);
+        return handleJoined(gid, members.map((m) => String(m.id)), members);
+      }
       // trưởng/phó nhóm thay đổi → đọc lại danh sách quản trị
       if (ev.type === GroupEventType.ADD_ADMIN || ev.type === GroupEventType.REMOVE_ADMIN) groupAdmins.delete(gid);
     })().catch((e) => log("Lỗi sự kiện box:", e.message));

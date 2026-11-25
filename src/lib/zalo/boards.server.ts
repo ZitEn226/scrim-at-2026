@@ -9,6 +9,8 @@ import { vnDate } from "@/lib/honors/honors";
 import { teamKey } from "@/lib/live-match/standings";
 import { loadTimeSlots } from "@/lib/time-slots/time-slots.functions";
 import { hashTeamKey, randomTeamKey } from "@/lib/live-match/team-sharing";
+import { registrationGuidance } from "./registration-guidance";
+import type { WelcomeMessage } from "../../../zalo-bot/welcome.mjs";
 
 import { acceptsRegistration, approvedMessage, boardMessage, cancelMatches, parseCancelCommand, freeSeat, KIND_LABEL, memberCode, parseRegisterCommand, parseTemplates, slotClock, slotMinutes, type BoardKind, type BoardTemplates, type BoxRole } from "./boards";
 
@@ -252,9 +254,9 @@ async function teamForEntry(client: Client, e: { id: string; team_name: string; 
 
 /**
  * Someone asked to join a box: approve only the Zalo accounts registered on a board of that box
- * today. Returns who to approve and the private link message for each newly approved team.
+ * today. Eligibility is read-only; only a confirmed Zalo join records approval.
  */
-export async function joinRequests(client: Client, origin: string, r: { groupId: string; uids: string[] }) {
+export async function joinRequests(client: Client, origin: string, r: { groupId: string; uids: string[] }, confirmed = false) {
   const none = { approve: [] as string[], messages: [] as { entryId: string; uid: string; text: string }[] };
   const { data: box } = await client.from("zalo_boxes").select("*").eq("group_id", r.groupId).eq("role", "room").eq("enabled", true).maybeSingle();
   if (!box || !r.uids.length) return none;
@@ -269,6 +271,7 @@ export async function joinRequests(client: Client, origin: string, r: { groupId:
     const b = byId.get(e.board_id);
     if (!b || !e.zalo_uid) continue;
     approve.add(e.zalo_uid);
+    if (!confirmed) continue;
     if (e.approved_at) continue;
     const now = new Date().toISOString();
     // claim first so two bot loops never make two teams
@@ -286,18 +289,39 @@ export async function joinRequests(client: Client, origin: string, r: { groupId:
   return { approve: [...approve], messages };
 }
 
+/** Actual JOIN events also cover members approved manually by an owner/deputy. */
+export async function joinedMembers(client: Client, origin: string, r: { groupId: string; uids: string[] }) {
+  const { data: box } = await client.from("zalo_boxes").select("*").eq("group_id", r.groupId).eq("role", "room").eq("enabled", true).maybeSingle();
+  if (!box || (box.kind !== "giai" && box.kind !== "thuong")) return { messages: [] };
+  const { data: group } = await client.from("zalo_groups").select("enabled").eq("group_id", r.groupId).maybeSingle();
+  if (group?.enabled === false) return { messages: [] };
+  const result = await joinRequests(client, origin, r, true);
+  const { data: names } = await client.from("zalo_members").select("uid, display_name").in("uid", r.uids);
+  const guidance = registrationGuidance(origin, box.kind);
+  const messages: WelcomeMessage[] = [...new Set(r.uids)].map((uid) => {
+    const entry = result.messages.find((m) => m.uid === uid);
+    return { uid, name: names?.find((m) => m.uid === uid)?.display_name || "bạn", groupId: r.groupId,
+      deliveryKey: `${vnDate()}|${box.kind}|${box.time_slot}|${box.board_no}`,
+      ...guidance, ...(entry ? { entryId: entry.entryId } : {}) };
+  });
+  return { messages };
+}
+
 /** Links that were approved but not delivered yet (bot restarted, message failed). */
 export async function pendingLinks(client: Client, origin: string) {
   const { data } = await client.from("match_board_entries").select("id, zalo_uid, team_name, team_id, team_link_key, board_id, source_group_id").not("approved_at", "is", null).is("link_sent_at", null).not("team_link_key", "is", null).limit(30);
   if (!data?.length) return [];
-  const { data: boards } = await client.from("match_boards").select("id, kind, time_slot, board_no").in("id", [...new Set(data.map((d) => d.board_id))]);
+  const { data: boards } = await client.from("match_boards").select("id, kind, time_slot, board_no").eq("play_date", vnDate()).in("id", [...new Set(data.map((d) => d.board_id))]);
   const byId = new Map((boards ?? []).map((b) => [b.id, b]));
-  const { data: rooms } = await client.from("zalo_boxes").select("kind, time_slot, board_no, group_id").eq("role", "room");
+  const { data: rooms } = await client.from("zalo_boxes").select("kind, time_slot, board_no, group_id").eq("role", "room").eq("enabled", true);
   const roomGroup = (b: { kind: string; time_slot: string; board_no: number }) => rooms?.find((r) => r.kind === b.kind && r.time_slot === b.time_slot && r.board_no === b.board_no)?.group_id ?? "";
   return data.flatMap((e) => {
     const b = byId.get(e.board_id);
     if (!b || !e.zalo_uid || !e.team_id || !e.team_link_key) return [];
-    return [{ entryId: e.id, uid: e.zalo_uid, groupId: roomGroup(b) || e.source_group_id, text: approvedMessage({ team: e.team_name, slot: b.time_slot, boardNo: b.board_no, kind: b.kind as BoardKind, link: `${origin}/team/${e.team_id}#${e.team_link_key}` }) }];
+    const groupId = roomGroup(b);
+    if (!groupId) return [];
+    return [{ entryId: e.id, uid: e.zalo_uid, name: e.team_name, groupId,
+      deliveryKey: `${vnDate()}|${b.kind}|${b.time_slot}|${b.board_no}`, ...registrationGuidance(origin, b.kind) }];
   });
 }
 

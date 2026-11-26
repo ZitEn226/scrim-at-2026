@@ -807,7 +807,7 @@ async function main() {
       if (Date.now() - lastWarm > 10 * 60_000) { lastWarm = Date.now(); void warmBoard(); }
       await flushSeen();
       await workTick();
-      if (Date.now() - lastPending > 90_000) { lastPending = Date.now(); await pendingTick(); }
+      if (Date.now() - lastPending > 15_000) { lastPending = Date.now(); await pendingTick(); }
     } catch (e) { log("Lỗi:", e.message); }
     setTimeout(loop, 8_000);
   };

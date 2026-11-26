@@ -568,8 +568,9 @@ const ADMIN_HELP = [
   "• Reply tin nhắn người chơi: /huy → huỷ slot của người đó hôm nay (có nhiều slot thì gõ /huy 13H B1)",
   "• /bang 13H B1 25K → gửi lại bảng",
   "• /tongtran → gửi ảnh bảng điểm tổng + MVP tổng (sau 4 trận)",
-  "• /td + ID game → box ID-MK (chỉ admin/trưởng/phó nhóm): tính luôn khung giờ của box · box tính điểm: chọn khung giờ",
-  "  thêm hqua / 20/11 để tính ngày trước, xoa2 (bỏ trận 2) / xoa1,2 (bỏ trận 1 và 2) — VD: /td 123456789 hqua xoa1",
+  "• Box ID-MK: admin chỉ gửi ID game (trên 8 số), không cần /td → bot tính đúng khung giờ của box",
+  "• Box tính điểm: /td + ID game → chọn khung giờ",
+  "  thêm hqua / 20/11 để tính ngày trước, xoa2 (bỏ trận 2) / xoa1,2 (bỏ trận 1 và 2) — VD: 123456789 hqua xoa1",
   "• /boxchinh → đặt box đang chat làm box chính",
   "• /boxtinhdiem → đặt box đang chat làm box tính điểm (mọi người dùng /td)",
   "• Reply bill mua lượt: /congluot → +100 lượt (gói 10K) · /congluot 10 → +10 lượt · /truluot 3 → trừ 3 lượt",
@@ -638,9 +639,12 @@ async function onGroupMessage(m, text, gid, from, admin) {
       if (r.ok) { buyAsk.delete(`${gid}:${from}`); log(`Nhận bill mua lượt của ${m.data.dName || from}`); return sendGroup(r.text, gid); }
     }
   }
-  if (/^\/td\b/i.test(t)) {
+  const roomBox = boxOf(gid)?.role === "room";
+  // box ID-MK: admin chỉ dán ID game (9+ số, có thể thêm hqua/xoa2); không dùng /td
+  const roomId = roomBox && admin && /^\d{9,}(\s|$)/.test(t);
+  if (roomId || (!roomBox && /^\/td\b/i.test(t))) {
     api.sendTypingEvent?.(gid, ThreadType.Group).catch(() => {}); // "đang soạn tin…" trong lúc web tính
-    const r = await site("td-start", { groupId: gid, uid: from, name: m.data.dName || "", admin, text: t });
+    const r = await site("td-start", { groupId: gid, uid: from, name: m.data.dName || "", admin, text: roomId ? `/td ${t}` : t });
     // box ID-MK có khung giờ (VD box 13H) → web tính luôn khung đó, gửi thẳng bảng điểm
     if (r.ok && "done" in r) return tdDeliver(r, gid);
     if (r.ok) {

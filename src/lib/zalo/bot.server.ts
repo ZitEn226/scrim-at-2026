@@ -79,6 +79,10 @@ export async function botConfig(client: Client, settings: Awaited<ReturnType<typ
 export async function botWork(client: Client, origin: string, settings: Awaited<ReturnType<typeof getSettings>>) {
   await client.from("bot_settings").update({ last_seen_at: new Date().toISOString() }).eq("id", 1);
   return {
+    archives: await (await import("@/lib/registration/archives.server")).archiveWork(client).catch((error: unknown) => {
+      console.error("registration-archives", error);
+      return [];
+    }),
     reminders: await reminderWork(client, guardSettings(settings.guard).remindBeforeMin),
     boardPosts: await boardPosts(client),
     entryLinks: await pendingLinks(client, origin),

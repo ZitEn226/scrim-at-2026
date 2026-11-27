@@ -245,7 +245,8 @@ export const getMyParticipationFn = createServerFn({ method: "POST" }).inputVali
   if (error || !collection) throw new Error("Không tải được khung giờ.");
   const { data: entries, error: entryError } = await client.from("team_participations").select("time_slot").eq("team_id", row.id).eq("generation", collection.generation);
   if (entryError) throw new Error("Không tải được đăng ký.");
-  return { collectionId: row.collection_id, generation: collection.generation, open: collection.registration_open, slots: (entries ?? []).map((e) => e.time_slot), gameName: row.game_name, displayName: row.display_name, logo: await logoData(row.logo_url) };
+  const { data: boardJoins } = await client.from("registration_teams").select("board_id").eq("team_id", row.id);
+  return { collectionId: row.collection_id, generation: collection.generation, open: collection.registration_open, boardIds: (boardJoins ?? []).map((b)=>b.board_id), slots: (entries ?? []).map((e) => e.time_slot), gameName: row.game_name, displayName: row.display_name, logo: await logoData(row.logo_url) };
 });
 
 export const joinTeamSlotFn = createServerFn({ method: "POST" }).inputValidator(teamAccessSchema.extend({ generation: z.number().int().min(0), slot: slotCodeSchema, join: z.boolean() })).handler(async ({ data }) => {
@@ -320,6 +321,8 @@ export const teamLoginFn = createServerFn({ method: "POST" })
 type TeamRow = Awaited<ReturnType<typeof invited>>["row"];
 /** Saves name/logo/members of one team; the team's own link must still be valid unless an admin saves. */
 async function saveTeamDetails(client: Awaited<ReturnType<typeof db>>, row: TeamRow, data: z.infer<typeof teamDetailsSchema>, mode: "admin" | "link" | "login") {
+  const { assertTeamRegistrationEditable } = await import("@/lib/registration/registration.server");
+  await assertTeamRegistrationEditable(client, row.id);
   const asAdmin = mode === "admin";
   const patch: { display_name: string; logo_url: string | null; logo_hd_path?: string | null; updated_at: string; game_name?: string; team_key?: string; members?: StoredMember[] } = { display_name: data.displayName, logo_url: null, updated_at: new Date().toISOString() };
   // several teams may share a long name; the login name (AT, AT1…) keeps them apart
@@ -358,6 +361,8 @@ async function saveTeamDetails(client: Awaited<ReturnType<typeof db>>, row: Team
     throw e;
   }
   // Recheck token in the UPDATE predicate: revocation/rotation during upload must win.
+  try { await assertTeamRegistrationEditable(client, row.id); }
+  catch (e) { if (uploaded.length) await client.storage.from("team-logos").remove(uploaded); throw e; }
   let query = client.from("team_submissions").update(patch).eq("id", row.id);
   if (mode === "link") query = query.eq("token_hash", row.token_hash).eq("revoked", false);
   if (mode === "login") query = query.eq("password_hash", row.password_hash!).eq("revoked", false);
@@ -377,6 +382,27 @@ export const saveInvitedTeamFn = createServerFn({ method: "POST" }).inputValidat
   const { client, row, via } = await invited(data);
   return saveTeamDetails(client, row, data, via);
 });
+
+export const joinTournamentBoardFn = createServerFn({ method: "POST" })
+  .inputValidator(teamAccessSchema.extend({ boardId: z.string().uuid(), join: z.boolean().default(true) }))
+  .handler(async ({ data }) => {
+    const { client, row } = await invited(data);
+    const { data: board } = await client.from("logo_boards").select("*").eq("id", data.boardId).eq("kind", "giai").maybeSingle();
+    if (!board) throw new Error("Không tìm thấy bảng giải.");
+    const { registrationClosed } = await import("@/lib/registration/deadline");
+    const { loadTimeSlots } = await import("@/lib/time-slots/time-slots.functions");
+    if (!board.is_open || registrationClosed(board.play_date, board.time_slot, await loadTimeSlots())) throw new Error("Bảng đã đóng trước giờ bắn 20 phút.");
+    const result = data.join
+      ? await client.from("registration_teams").upsert({ board_id: board.id, team_id: row.id }, { onConflict: "board_id,team_id", ignoreDuplicates: true })
+      : await client.from("registration_teams").delete().eq("board_id", board.id).eq("team_id", row.id);
+    if (result.error) throw new Error(result.error.message);
+    // Keep the existing slot aggregate for Live identity, without collapsing the registration board roster.
+    if (data.join && board.time_slot) {
+      const {data: collection} = await client.from("team_collections").select("generation").eq("id", row.collection_id).single();
+      if (collection) await client.from("team_participations").upsert({team_id:row.id,collection_id:row.collection_id,generation:collection.generation,time_slot:board.time_slot},{onConflict:"team_id,generation,time_slot",ignoreDuplicates:true});
+    }
+    return {ok:true};
+  });
 
 async function adminTeam(teamId: string) {
   const { requireAdmin } = await import("@/lib/admin/admin-session.server");

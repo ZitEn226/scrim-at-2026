@@ -21,7 +21,7 @@ describe("/td scoring command", () => {
     expect(menu).toContain("1234567890");
   });
   it("default slots include the 8 windows of the menu", () => {
-    expect(DEFAULT_TIME_SLOTS.map((s) => `${s.start}-${s.end}`)).toEqual(expect.arrayContaining(["13:00-15:00", "15:00-17:00", "17:00-19:40", "20:00-21:30", "21:40-23:30", "23:30-01:00", "01:00-03:00", "10:00-12:00"]));
+    expect(DEFAULT_TIME_SLOTS.map((s) => `${s.start}-${s.end}`)).toEqual(["10:00-12:00", "13:00-15:00", "15:00-17:00", "17:00-19:40", "20:00-21:30", "21:40-23:30", "23:40-01:30", "01:40-03:30"]);
   });
   it("accepts a number from the menu or a custom window", () => {
     const slots = [{ code: "13H", start: "13:00", end: "15:00" }];
@@ -38,7 +38,7 @@ describe("/td scoring command", () => {
   });
   it("ID-MK box scores its own slot: 13H box → 13:00-15:00", () => {
     expect(tdBoxWindow("13H", DEFAULT_TIME_SLOTS)).toEqual({ start: "13:00", end: "15:00", label: "13:00-15:00" });
-    expect(tdBoxWindow("23h40", DEFAULT_TIME_SLOTS)).toEqual({ start: "23:30", end: "01:00", label: "23:30-01:00" });
+    expect(tdBoxWindow("23h40", DEFAULT_TIME_SLOTS)).toEqual({ start: "23:40", end: "01:30", label: "23:40-01:30" });
     expect(tdBoxWindow("13H", [{ code: "13H", start: "13:10", end: "15:20" }])?.label).toBe("13:10-15:20");
     expect(tdBoxWindow(null, DEFAULT_TIME_SLOTS)).toBeNull();
     expect(tdBoxWindow("9H", DEFAULT_TIME_SLOTS)).toBeNull();

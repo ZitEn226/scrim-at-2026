@@ -21,15 +21,15 @@ export const DEFAULT_TIME_SLOTS: TimeSlotDef[] = [
   { code: "18H", start: "17:00", end: "19:40" },
   { code: "20H", start: "20:00", end: "21:30" },
   { code: "22H", start: "21:40", end: "23:30" },
-  { code: "23H40", start: "23:30", end: "01:00" },
-  { code: "1H", start: "01:00", end: "03:00" },
+  { code: "23H40", start: "23:40", end: "01:30" },
+  { code: "1H", start: "01:40", end: "03:30" },
 ];
 
 /** "23H40" → "23:40", "1H" → "01:00": the start time a slot code names. */
 export function codeStart(code: string): string {
   const m = SLOT_CODE_RE.exec(code) ? /^([0-9]{1,2})H([0-9]{2})?$/.exec(code) : null;
-  if (!m) return "00:00";
-  return `${m[1]!.padStart(2, "0")}:${m[2] ?? "00"}`;
+  if (!m?.[1]) return "00:00";
+  return `${m[1].padStart(2, "0")}:${m[2] ?? "00"}`;
 }
 
 /** Day order for a Custom AT schedule: the day starts at 06:00, so 01H comes after 23H40. */

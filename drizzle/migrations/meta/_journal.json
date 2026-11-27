@@ -8,6 +8,34 @@
       "when": 1795588645160,
       "tag": "0000_custom_at_core_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795756634154,
+      "tag": "0001_registration_boards_and_archive_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795756677956,
+      "tag": "0002_registration_cutoff_atomic_validation",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795756877139,
+      "tag": "0003_registration_room_identity_and_freeze",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795757036720,
+      "tag": "0004_freeze_registration_entries_after_deadline",
+      "breakpoints": true
     }
   ]
 }

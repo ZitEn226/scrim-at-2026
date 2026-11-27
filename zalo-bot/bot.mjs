@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { Zalo, ThreadType, GroupEventType, LoginQRCallbackEventType } from "zca-js";
 import { guardSettings, payInfoSettings, payKindOf, payTdSettings, wantsPayInfo } from "./guard.mjs";
 import { approvedUids, deliverWelcomes } from "./welcome.mjs";
+import { deliverArchives } from "./archives.mjs";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const file = (n) => path.join(DIR, n);
@@ -487,6 +488,29 @@ async function switchAccount() {
 async function workTick() {
   const w = await site("work");
   if (w.relogin) return switchAccount();
+  state.archives ||= {};
+  try {
+    await deliverArchives(w.archives || [], state.archives, {
+      persist: save,
+      ack: (id, kind) => site("ack", {id, kind}),
+      send: async (job, kind) => {
+        const {zipSync} = await import("fflate");
+        const p = job.payload;
+        const files = {};
+        if (kind === "logo_zip") {
+          const {Resvg} = await resvgModule();
+          for (const logo of p.logos) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000"><image href="data:${logo.mime};base64,${logo.data}" width="1000" height="1000" preserveAspectRatio="xMidYMid meet"/></svg>`;
+            files[logo.name] = new Resvg(svg).render().asPng();
+          }
+          files["danh-sach.txt"] = Buffer.from(p.roster);
+        } else files["PlayerNameOverwrite.json"] = Buffer.from(p.codeJson);
+        const data = Buffer.from(zipSync(files));
+        await send(`${kind === "logo_zip" ? "LOGO" : "CODE TÊN"} — ${p.label}`,job.groupId,ThreadType.Group,[{data,filename:`${kind}-${p.label}.zip`,metadata:{totalSize:data.length}}]);
+        log("Đã gửi ZIP",kind,p.label);
+      }
+    });
+  } catch (e) { log("ZIP chưa gửi xong, sẽ thử lại:", e.message); }
   for (const p of w.boardPosts || []) {
     try { await sendGroup(p.text, p.groupId); await site("ack", { kind: "board_post", id: p.id }); log("Đã gửi lại bảng theo lệnh trên web"); }
     catch (e) { log("Lỗi gửi bảng:", e.message); await site("ack", { kind: "board_post", id: p.id, error: String(e.message).slice(0, 200) }).catch(() => {}); }

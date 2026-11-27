@@ -28,6 +28,7 @@ function LogoSignupPage() {
   const [boardId, setBoardId] = useState<string | null>(null);
   const [teamName, setTeamName] = useState("");
   const [zaloName, setZaloName] = useState("");
+  const [codeNames,setCodeNames] = useState<string[]>(["", ""]);
   const [ids, setIds] = useState<string[]>([""]);
   const [logo, setLogo] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -53,7 +54,7 @@ function LogoSignupPage() {
 
   const submit = async () => {
     setMsg("");
-    const parsed = logoEntryInputSchema.safeParse({ boardId, teamName, zaloName, gameIds: ids.map((x) => x.trim()).filter(Boolean), logo });
+    const parsed = logoEntryInputSchema.safeParse({ boardId, teamName, zaloName, gameIds: ids.map((x) => x.trim()).filter(Boolean), codeNames:codeNames.slice(0,ids.length), logo });
     if (!boardId) return setMsg("Hãy chọn bảng trước.");
     if (!logo) return setMsg("Hãy tải logo team.");
     if (!parsed.success) return setMsg(parsed.error.issues[0]?.message ?? "Thông tin chưa đúng.");
@@ -113,7 +114,7 @@ function LogoSignupPage() {
                       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
                         <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, (b.count / b.seats) * 100)}%` }} />
                       </div>
-                      <div className="mt-1 text-xs text-muted-foreground">{full ? "Đã đủ team" : `${b.count}/${b.seats} team`}</div>
+                      <div className="mt-1 text-xs text-muted-foreground">{full ? "Đã đủ team" : `${b.playDate} · ${b.count}/${b.seats} team`}</div>
                     </button>
                   );
                 })}
@@ -156,6 +157,7 @@ function LogoSignupPage() {
             {ids.map((v, i) => (
               <div key={i} className="flex gap-2">
                 <Input value={v} inputMode="numeric" aria-label={`ID game ${i + 1}`} placeholder="VD: 1234567890" onChange={(e) => setIds((x) => x.map((y, j) => (j === i ? e.target.value.replace(/\D/g, "") : y)))} maxLength={15} disabled={busy} className="rg-input" />
+                <Input value={codeNames[i] ?? ""} aria-label={`Code tên ${i+1}`} placeholder="Code tên (tùy chọn)" maxLength={30} onChange={(e)=>setCodeNames((x)=>x.map((v,j)=>j===i?e.target.value:v))} className="rg-input min-w-0" />
                 {i > 0 && <Button type="button" variant="ghost" size="icon" aria-label="Bỏ ID thứ 2" onClick={() => setIds((x) => x.slice(0, 1))}><Trash2 /></Button>}
               </div>
             ))}

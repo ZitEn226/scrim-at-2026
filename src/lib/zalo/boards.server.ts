@@ -224,7 +224,7 @@ async function mainCollection(client: Client) {
 }
 
 /** The team record behind a board entry, with a fresh private edit link (key shown only once). */
-async function teamForEntry(client: Client, e: { id: string; team_name: string; zalo_uid: string | null; team_id: string | null }, kind: BoardKind, slot: string) {
+async function teamForEntry(client: Client, e: { id: string; team_name: string; zalo_uid: string | null; team_id: string | null }, kind: BoardKind, slot: string, boardNo: number) {
   const main = await mainCollection(client);
   const key = randomTeamKey();
   const hash = await hashTeamKey(key);
@@ -248,6 +248,12 @@ async function teamForEntry(client: Client, e: { id: string; team_name: string; 
   // phòng giải at a standard slot also shows up in that slot's room on the web (logos, live board)
   if (kind === "giai" && (await loadTimeSlots()).some((s) => s.code === slot)) {
     await client.from("team_participations").upsert({ team_id: teamId, collection_id: main.id, generation: main.generation, time_slot: slot }, { onConflict: "team_id,generation,time_slot", ignoreDuplicates: true });
+    const {data: board} = await client.from("logo_boards").select("id,play_date,time_slot,is_open").eq("kind",kind).eq("time_slot",slot).eq("board_no",boardNo).eq("play_date",vnDate()).maybeSingle();
+    const {registrationClosed} = await import("@/lib/registration/deadline");
+    if (board?.is_open && !registrationClosed(board.play_date,board.time_slot,await loadTimeSlots())) {
+      const {error} = await client.from("registration_teams").upsert({board_id:board.id,team_id:teamId},{onConflict:"board_id,team_id",ignoreDuplicates:true});
+      if(error) throw new Error(error.message);
+    }
   }
   return { teamId, key };
 }
@@ -278,7 +284,7 @@ export async function joinRequests(client: Client, origin: string, r: { groupId:
     const { data: claimed } = await client.from("match_board_entries").update({ approved_at: now, updated_at: now }).eq("id", e.id).is("approved_at", null).select("id").maybeSingle();
     if (!claimed) continue;
     try {
-      const { teamId, key } = await teamForEntry(client, e, b.kind as BoardKind, b.time_slot);
+      const { teamId, key } = await teamForEntry(client, e, b.kind as BoardKind, b.time_slot, b.board_no);
       await client.from("match_board_entries").update({ team_id: teamId, team_link_key: key }).eq("id", e.id);
       messages.push({ entryId: e.id, uid: e.zalo_uid, text: approvedMessage({ team: e.team_name, slot: b.time_slot, boardNo: b.board_no, kind: b.kind as BoardKind, link: `${origin}/team/${teamId}#${key}` }) });
     } catch (err) {
@@ -447,7 +453,7 @@ export async function resendLinks(client: Client, origin: string, uid: string) {
   const out: string[] = [];
   for (const e of entries ?? []) {
     const b = boards.find((x) => x.id === e.board_id)!;
-    const { teamId, key } = await teamForEntry(client, e, b.kind as BoardKind, b.time_slot);
+    const { teamId, key } = await teamForEntry(client, e, b.kind as BoardKind, b.time_slot, b.board_no);
     await client.from("match_board_entries").update({ team_id: teamId, updated_at: new Date().toISOString() }).eq("id", e.id);
     out.push(approvedMessage({ team: e.team_name, slot: b.time_slot, boardNo: b.board_no, kind: b.kind as BoardKind, link: `${origin}/team/${teamId}#${key}` }).replace(/^✅ Đã duyệt team .*$/m, `🔗 Link team ${e.team_name} — ${slotClock(b.time_slot)} B${b.board_no} (${KIND_LABEL[b.kind as BoardKind]})`));
   }

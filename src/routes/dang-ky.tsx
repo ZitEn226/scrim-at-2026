@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { AdminPage, Panel } from "@/components/AppNav";
 import { AdminAddTeam } from "@/components/live/AdminAddTeam";
 import { TeamSharePanel } from "@/components/live/TeamSharePanel";
+import { RegistrationBoardsAdmin } from "@/components/live/RegistrationBoardsAdmin";
 import { TimeSlotsAdmin } from "@/components/live/TimeSlotsAdmin";
 import { requireAdminRoute } from "@/lib/admin/guard";
 import { clearEditorForSlot } from "@/lib/live-match/editor-store";
@@ -30,6 +31,7 @@ function TeamsTab() {
       <Panel title="Khung giờ custom">
         <TimeSlotsAdmin />
       </Panel>
+      <RegistrationBoardsAdmin initialKind="giai" />
       <Panel title="Thêm team / xếp khung giờ">
         <AdminAddTeam onAdded={() => void qc.invalidateQueries({ queryKey: ["shared-teams"] })} />
       </Panel>

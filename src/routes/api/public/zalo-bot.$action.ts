@@ -8,7 +8,7 @@ import { KIND_LABEL, parseBoxCommand, slotClock, ZALO_GROUP_LINK } from "@/lib/z
  * Every call must carry the bot key from the admin "Bot Zalo" page; nothing here is public data.
  */
 const ackSchema = z.object({
-  kind: z.enum(["entry_link", "board_post", "reminder", "td_purchase"]),
+  kind: z.enum(["entry_link", "board_post", "reminder", "td_purchase", "logo_zip", "code_zip"]),
   id: z.string().min(1).max(100),
   error: z.string().max(300).optional(),
 });
@@ -197,7 +197,8 @@ export const Route = createFileRoute("/api/public/zalo-bot/$action")({
             }
             case "ack": {
               const a = ackSchema.parse(body);
-              if (a.kind === "td_purchase") await (await import("@/lib/scoring/td.server")).tdAckPurchase(client, a.id);
+              if (a.kind === "logo_zip" || a.kind === "code_zip") await (await import("@/lib/registration/archives.server")).ackArchive(client, z.string().uuid().parse(a.id), a.kind);
+              else if (a.kind === "td_purchase") await (await import("@/lib/scoring/td.server")).tdAckPurchase(client, a.id);
               else if (a.kind === "entry_link") await boards.ackLink(client, a.id);
               else if (a.kind === "reminder") await boards.ackReminder(client, a.id);
               else await boards.ackBoardPost(client, a.id, a.error);

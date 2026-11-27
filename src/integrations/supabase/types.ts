@@ -421,9 +421,12 @@ export type Database = {
       }
       logo_boards: {
         Row: {
+          board_no: number
           created_at: string
           id: string
           is_open: boolean
+          kind: string
+          play_date: string
           seats: number
           sort_order: number
           time_slot: string | null
@@ -431,9 +434,12 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          board_no?: number
           created_at?: string
           id?: string
           is_open?: boolean
+          kind?: string
+          play_date?: string
           seats?: number
           sort_order?: number
           time_slot?: string | null
@@ -441,9 +447,12 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          board_no?: number
           created_at?: string
           id?: string
           is_open?: boolean
+          kind?: string
+          play_date?: string
           seats?: number
           sort_order?: number
           time_slot?: string | null
@@ -455,6 +464,7 @@ export type Database = {
       logo_entries: {
         Row: {
           board_id: string
+          code_names: Json
           created_at: string
           game_ids: string[]
           id: string
@@ -465,6 +475,7 @@ export type Database = {
         }
         Insert: {
           board_id: string
+          code_names?: Json
           created_at?: string
           game_ids?: string[]
           id?: string
@@ -475,6 +486,7 @@ export type Database = {
         }
         Update: {
           board_id?: string
+          code_names?: Json
           created_at?: string
           game_ids?: string[]
           id?: string
@@ -657,6 +669,74 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      registration_archives: {
+        Row: {
+          board_id: string
+          code_sent_at: string | null
+          created_at: string
+          group_id: string
+          logo_sent_at: string | null
+          payload: Json
+        }
+        Insert: {
+          board_id: string
+          code_sent_at?: string | null
+          created_at?: string
+          group_id: string
+          logo_sent_at?: string | null
+          payload: Json
+        }
+        Update: {
+          board_id?: string
+          code_sent_at?: string | null
+          created_at?: string
+          group_id?: string
+          logo_sent_at?: string | null
+          payload?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registration_archives_board_id_fkey"
+            columns: ["board_id"]
+            isOneToOne: true
+            referencedRelation: "logo_boards"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      registration_teams: {
+        Row: {
+          board_id: string
+          created_at: string
+          team_id: string
+        }
+        Insert: {
+          board_id: string
+          created_at?: string
+          team_id: string
+        }
+        Update: {
+          board_id?: string
+          created_at?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registration_teams_board_id_fkey"
+            columns: ["board_id"]
+            isOneToOne: false
+            referencedRelation: "logo_boards"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "registration_teams_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "team_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       room_results: {
         Row: {

@@ -1,5 +1,12 @@
 # Roadmap
 
+## Request 2026-11-27 — khung giờ, bảng giải và ZIP trước trận
+- [x] Cập nhật chính xác 8 khoảng giờ; giữ mã giờ đang dùng để không mất liên kết box.
+- [x] Admin tạo nhiều bảng giải/thường, đội chọn đúng bảng khi đăng ký.
+- [x] Khóa đăng ký/chỉnh sửa trước giờ bắt đầu 20 phút, gửi hai ZIP theo đúng bảng/box và chống gửi lặp.
+- [x] Kiểm tra web: tạo B98/B99 cùng giờ, đăng ký đội, đọc lại trên admin, ZIP chứa đúng ID 10384488199 và code tên có dấu; các bảng/đội thử đã dọn. Quy tắc giờ và gửi lại từng ZIP đã kiểm tra bằng test; bộ cài có archives.mjs.
+- [ ] Gửi ZIP trên Zalo thật — cần xuất bản và cài lại bot trên máy của người dùng.
+
 ## Request 2026-11-25 — hướng dẫn sau khi duyệt box ID-MK
 - [x] Tag đúng người vừa được duyệt (một/nhiều người), gửi link đúng loại phòng và video Zian bản 4 trong box.
 - [x] Kiểm tra duyệt thất bại, duyệt bởi admin, chống gửi lặp và bộ cài bot.

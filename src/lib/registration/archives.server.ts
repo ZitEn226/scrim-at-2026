@@ -1,4 +1,5 @@
 import { registrationClosed } from "./deadline";
+import { ensureDailyBoards } from "./daily-boards.server";
 import { matchingRoom } from "./room-target";
 import { loadTimeSlots } from "@/lib/time-slots/time-slots.functions";
 import { buildNameCodeFile, nameCodeJson, fileSlug } from "@/lib/name-code/name-code";
@@ -89,6 +90,7 @@ export async function boardRoster(client: Client, b: { id: string; kind: string 
 
 /** Freeze a board's roster only after its authoritative deadline, even if no browser is open. */
 export async function archiveWork(client: Client) {
+  await ensureDailyBoards(client);
   const slots = await loadTimeSlots();
   const now = Date.now();
   const since = new Date(now + 7 * 3600_000 - 86400_000).toISOString().slice(0, 10);

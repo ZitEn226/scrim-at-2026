@@ -45,3 +45,4 @@ use the editor.
 - Registration boards share `logo_boards` with explicit room kind, board number and Vietnam play date; tournament rosters use `registration_teams`, while legacy slot participation stays an aggregate for Live identity so existing links keep working.
 - Registration deadlines derive from the admin-configured slot start and are enforced at insertion and team-detail updates; the existing bot work poll snapshots board-specific rosters and resumes each ZIP independently, avoiding a new recurring scheduler or cross-box fallback.
 - Registration board management lives in a shared component outside route modules, so both admin entry pages use the same controls without importing a split route component.
+- Daily registration B1 rows are materialized idempotently on registration reads and the existing bot work poll using the unique room/slot/board/date identity; extra boards use server-selected sequential numbers and never reset earlier rosters.

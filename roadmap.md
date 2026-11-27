@@ -289,3 +289,8 @@
 - [x] Chẩn đoán bot không nhận ID trong box ID-MK: người dùng xác nhận chưa cài lại bot.
 - [x] Sửa tải ảnh bảng trận/bảng tổng và lưu ảnh cho /tongtran.
 - [ ] Người dùng xuất bản và cài lại bot; kiểm tra gửi ID/bảng tổng trong Zalo thật — cần máy đang chạy bot.
+
+## Request 2026-11-27 — bảng mặc định hằng ngày
+- [ ] Mỗi khung giờ có B1 riêng từng ngày cho phòng giải và phòng thường.
+- [ ] Nhóm bảng theo khung giờ; thêm B2, B3 bằng nút bên dưới, giữ dữ liệu ngày cũ.
+- [ ] Kiểm thử tạo bảng và kiểm tra giao diện quản trị.

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { requireAdminRoute } from "@/lib/admin/guard";
 import { CheckCircle2, CloudDownload, Hourglass, ImagePlus, Loader2, Maximize2, Play, Rows3, Save, Send, Trash2, Trophy, Users, X, Zap } from "lucide-react";
@@ -33,6 +34,7 @@ import { WAIT_MAX_MS, WAIT_RETRY_MS, afterMiss, secondsLeft, startWait, waitStep
 import { LIVE_MATCHES, cleanMatchId, computeStandings } from "@/lib/live-match/standings";
 import { useSlotCodes } from "@/lib/time-slots/use-time-slots";
 import { cn } from "@/lib/utils";
+import { shouldSaveBoardImages } from "@/lib/live-match/board-export";
 
 export const Route = createFileRoute("/live")({
   beforeLoad: requireAdminRoute,
@@ -295,6 +297,7 @@ function LivePage() {
   };
 
   const [savingRoom, setSavingRoom] = useState(false);
+  const queryClient = useQueryClient();
   const savedRoom = useRef<string>("");
   const saveRoom = async (auto = false) => {
     if (!state.timeSlot) {
@@ -309,7 +312,6 @@ function LivePage() {
       await saveRoomResultFn({ data: { playedOn, slot: state.timeSlot, ...room } });
       savedRoom.current = `${playedOn}|${state.timeSlot}|${state.matchIds.join(",")}`;
       toast.success(auto ? "Đủ 4 trận — đã tự lưu kết quả phòng vào Bảng vàng tuần." : "Đã lưu kết quả phòng vào Bảng vàng tuần.");
-      if (auto && room.matches >= LIVE_MATCHES) void sendBoards(true);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Không lưu được kết quả phòng.");
     } finally {
@@ -327,17 +329,38 @@ function LivePage() {
     const playedOn = parseBoardDate(state.date) ?? vnDate();
     setSendingBoards(true);
     try {
-      const images = [await renderBoardPng(view, "total")];
-      if (view.mvp.player) images.push(await renderBoardPng(view, "mvpTotal"));
+      const images = [await renderBoardPng(view, "total", queryClient)];
+      if (view.mvp.player) images.push(await renderBoardPng(view, "mvpTotal", queryClient));
       const room = roomResultOf(state);
       const res = await queueRoomBoardsFn({ data: { slot, playedOn, auto, images, text: roomCaption(slot, playedOn.split("-").reverse().join("/"), room.teams, room.players) } });
       if (res.held) toast.success(`Đã lưu ảnh bảng tổng${view.mvp.player ? " + MVP tổng" : ""} — gõ /tongtran trong box Zalo để bot gửi.`);
+      return true;
     } catch (e) {
-      if (!auto) toast.error(e instanceof Error ? e.message : "Chưa gửi được bảng lên Zalo.");
+      console.error("Không lưu được ảnh bảng tổng cho bot", e);
+      toast.error(e instanceof Error ? e.message : "Chưa lưu được ảnh bảng tổng cho bot.");
+      return false;
     } finally {
       setSendingBoards(false);
     }
   };
+  // Restored/shared four-match results need images too; a fetch on this device is not required.
+  const savedBoards = useRef("");
+  const boardSignature = `${state.date}|${state.timeSlot}|${state.matchIds.join(",")}`;
+  useEffect(() => {
+    if (!shouldSaveBoardImages(hydrated, fetchedCount, state.timeSlot, boardSignature, savedBoards.current)) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let attempts = 0;
+    const save = async () => {
+      if (cancelled) return;
+      attempts += 1;
+      if (await sendBoards(true)) savedBoards.current = boardSignature;
+      else if (!cancelled && attempts < 3) timer = setTimeout(() => void save(), 10_000);
+    };
+    timer = setTimeout(() => void save(), 1000);
+    return () => { cancelled = true; clearTimeout(timer); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated, fetchedCount, boardSignature]);
   // after the 4th match the room goes into the weekly honours board by itself
   useEffect(() => {
     if (!hydrated || fetchedCount < LIVE_MATCHES || !state.timeSlot || !fetchedHere.current) return;

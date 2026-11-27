@@ -41,3 +41,4 @@ use the editor.
 - Fetching a MATCH ID ("Lấy") only loads data; OBS pages never replay or switch scenes on a new match, only on explicit replay/show commands, so a live game is never interrupted.
 - /td identity anchors on the newest logo board holding the pasted game ID (slot-preferred); outside that board the newest registration wins instead of leaving teams blank.
 - Room onboarding is recorded only after confirmed Zalo joins; shared registration URLs and videos are sent with exact member mentions through the persisted, step-resumable welcome helper, never exposing private team edit tokens in groups.
+- Offscreen LiveBoard image exports reuse the page QueryClientProvider, because scene children read admin-defined time slots; restored four-match results also save held bot images independently of local match fetching, so reopening Live can recover /tongtran pictures.

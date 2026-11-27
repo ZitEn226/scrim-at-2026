@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { QueryClientProvider, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { Download, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -13,7 +14,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * Renders one finished (no animation) scene off screen and returns it as a 1920×1080 PNG data URL.
  * Used by the download buttons and by the automatic "send boards to Zalo" after match 4.
  */
-export async function renderBoardPng(view: BoardView, scene: Scene): Promise<string> {
+export async function renderBoardPng(view: BoardView, scene: Scene, queryClient: QueryClient): Promise<string> {
   const [{ toPng }, { createRoot }, { flushSync }] = await Promise.all([import("html-to-image"), import("react-dom/client"), import("react-dom")]);
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
@@ -23,7 +24,11 @@ export async function renderBoardPng(view: BoardView, scene: Scene): Promise<str
   document.body.appendChild(host);
   const root = createRoot(host);
   try {
-    flushSync(() => root.render(<LiveBoard view={view} only={scene} intro={false} still />));
+    flushSync(() => root.render(
+      <QueryClientProvider client={queryClient}>
+        <LiveBoard view={view} only={scene} intro={false} still />
+      </QueryClientProvider>,
+    ));
     await document.fonts.ready;
     await wait(400);
     const node = host.firstElementChild as HTMLElement | null;
@@ -128,17 +133,19 @@ function ExportBoardImage({
   disabled?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
+  const queryClient = useQueryClient();
 
   const run = async () => {
     setBusy(true);
     try {
-      const url = await renderBoardPng(view, scene);
+      const url = await renderBoardPng(view, scene, queryClient);
       const a = document.createElement("a");
       a.href = url;
       a.download = fileName;
       a.click();
       toast.success(done);
-    } catch {
+    } catch (error) {
+      console.error("Không xuất được ảnh bảng điểm", error);
       toast.error("Chưa xuất được ảnh, hãy thử lại.");
     } finally {
       setBusy(false);

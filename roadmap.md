@@ -277,3 +277,8 @@
 - [x] Bỏ toàn bộ lửa khỏi ảnh /td; làm nền theo hai ảnh tham chiếu mới (image-7, image-8)
 - [x] Khung liên hệ /td: "Đăng kí tại", biểu tượng Zalo + 0374477155, biểu tượng TikTok + @grayy0205 và @custom.at
 - [x] Ảnh /td: khung liên hệ gọn lại với slogan "MUỐN CÓ TƯƠNG LAI - ĐĂNG KÝ CUSTOM AT"; thêm 4 ô bản đồ như bảng live, hiện đội BOOYAH mỗi map
+
+## Request 2026-11-27 — sửa tính điểm
+- [x] Chẩn đoán bot không nhận ID trong box ID-MK: người dùng xác nhận chưa cài lại bot.
+- [x] Sửa tải ảnh bảng trận/bảng tổng và lưu ảnh cho /tongtran.
+- [ ] Người dùng xuất bản và cài lại bot; kiểm tra gửi ID/bảng tổng trong Zalo thật — cần máy đang chạy bot.

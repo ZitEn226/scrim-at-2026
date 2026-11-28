@@ -1,6 +1,6 @@
 import type { TimeSlotDef } from "@/lib/time-slots/time-slots";
 
-export const REGISTRATION_LEAD_MINUTES = 20;
+export const REGISTRATION_LEAD_MINUTES = 5;
 export function registrationDeadline(
   day: string,
   slot: string | null,

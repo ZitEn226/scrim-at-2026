@@ -97,6 +97,42 @@ export function parseRegisterCommand(text: string, templates: BoardTemplates = D
   return { team, slot, boardNo: boardNo ?? 1, kind, price };
 }
 
+export interface BoardTarget { slot: string; boardNo: number; kind: BoardKind; price: number }
+
+function boardTarget(text: string, templates: BoardTemplates): BoardTarget | null {
+  const cmd = parseRegisterCommand(`X ${text}`, templates);
+  return cmd ? { slot: cmd.slot, boardNo: cmd.boardNo, kind: cmd.kind, price: cmd.price } : null;
+}
+
+/** Reply to the replacement player's message: /thay AT,VCA 13H B1 25K. */
+export function parseReplacementCommand(text: string, templates: BoardTemplates = DEFAULT_TEMPLATES) {
+  const m = text.normalize("NFC").trim().match(/^\/thay\s+([^\s,]+)\s*,\s*([^\s,]+)\s+(.+)$/i);
+  if (!m) return null;
+  const target = boardTarget(m[3]!, templates);
+  if (!target) return null;
+  const oldTeam = m[1]!.trim().slice(0, 40);
+  const newTeam = m[2]!.trim().slice(0, 40);
+  return oldTeam && newTeam ? { oldTeam, newTeam, ...target } : null;
+}
+
+/** /slotao AT,VCA,BCE 13H B1 25K — filler rows replaced by real registrations. */
+export function parseVirtualCommand(text: string, templates: BoardTemplates = DEFAULT_TEMPLATES) {
+  const m = text.normalize("NFC").trim().match(/^\/(?:slotao|slotảo)\s+(\S+)\s+(.+)$/i);
+  if (!m) return null;
+  const target = boardTarget(m[2]!, templates);
+  if (!target) return null;
+  const teams = [...new Set(m[1]!.split(",").map((s) => s.trim().slice(0, 40)).filter(Boolean))].slice(0, 30);
+  return teams.length ? { teams, ...target } : null;
+}
+
+/** /xoa AT 13H B1 25K (also /xoá, /xóa, /xoaslot). */
+export function parseDeleteSlotCommand(text: string, templates: BoardTemplates = DEFAULT_TEMPLATES) {
+  const m = text.normalize("NFC").trim().match(/^\/(?:xoa|xoá|xóa|xoaslot)\s+(.+)$/i);
+  if (!m) return null;
+  const cmd = parseRegisterCommand(m[1]!, templates);
+  return cmd ? { team: cmd.team, slot: cmd.slot, boardNo: cmd.boardNo, kind: cmd.kind, price: cmd.price } : null;
+}
+
 /** Which of a player's slots "/huy" cancels: every given part must match; nothing given = their only slot today. */
 export interface CancelFilter { slot?: string; boardNo?: number; kind?: BoardKind; team?: string }
 
@@ -166,6 +202,31 @@ export function freeSeat(seats: number, taken: number[]): number | null {
   return null;
 }
 
+export interface SeatLike {
+  id: string;
+  seat: number;
+  team_name: string;
+  is_virtual: boolean;
+}
+
+/** Real registrations consume virtual rows first, then empty seats; an all-real full board rejects. */
+export function planRealRegistration<T extends SeatLike>(entries: T[], seats: number, team: string, key: (s: string) => string):
+  | { type: "same"; entry: T }
+  | { type: "replaceVirtual"; entry: T }
+  | { type: "insert"; seat: number }
+  | { type: "full" } {
+  const same = entries.find((e) => key(e.team_name) === key(team));
+  if (same) return { type: "same", entry: same };
+  const virtual = [...entries].filter((e) => e.is_virtual).sort((a, b) => a.seat - b.seat)[0];
+  if (virtual) return { type: "replaceVirtual", entry: virtual };
+  const seat = freeSeat(seats, entries.map((e) => e.seat));
+  return seat ? { type: "insert", seat } : { type: "full" };
+}
+
+export function boardIsFull(entries: { is_virtual: boolean }[], seats: number): boolean {
+  return entries.length >= seats && entries.every((e) => !e.is_virtual);
+}
+
 /** Private message after the bot let a registered player into the box. */
 export function approvedMessage(r: { team: string; slot: string; boardNo: number; kind: BoardKind; link: string }): string {
   return [
@@ -205,7 +266,7 @@ export function parseTemplates(raw: unknown): BoardTemplates {
 // Boxes: main boxes (bills, admin replies, board posts) and one ID/password box per board.
 // ---------------------------------------------------------------------------------------------
 
-export type BoxRole = "main" | "room" | "score";
+export type BoxRole = "main" | "command" | "room" | "score";
 export const ZALO_GROUP_LINK = /^https:\/\/zalo\.me\/g\/[A-Za-z0-9_-]+\/?$/;
 
 /** "20H B1 25K" (as typed after /boxidmk, or on the web) → which board an ID/password box belongs to. */
@@ -232,8 +293,13 @@ export function isBotAdmin(uid: string, opts: { adminIds: readonly string[]; own
  */
 export function acceptsRegistration(groupId: string, boxes: readonly { role: BoxRole; group_id: string | null; enabled: boolean }[]): boolean {
   const box = boxes.find((b) => b.group_id === groupId);
-  if (box) return box.enabled && box.role === "main";
-  return !boxes.some((b) => b.role === "main" && b.enabled);
+  if (box) return box.enabled && (box.role === "main" || box.role === "command");
+  return !boxes.some((b) => (b.role === "main" || b.role === "command") && b.enabled);
+}
+
+/** Lệnh điều khiển bảng chỉ chạy trong box lệnh admin đã khai báo. */
+export function acceptsBoardControl(groupId: string, boxes: readonly { role: BoxRole; group_id: string | null; enabled: boolean }[]): boolean {
+  return boxes.some((b) => b.group_id === groupId && b.enabled && b.role === "command");
 }
 
 /** Text posted with the overall table + MVP pictures after /tongtran. */

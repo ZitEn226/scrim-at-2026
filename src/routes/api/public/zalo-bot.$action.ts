@@ -26,7 +26,7 @@ const claimSchema = z.object({
   groupId: gid,
   name: z.string().max(120).default(""),
   link: z.string().trim().max(200).refine((v) => !v || ZALO_GROUP_LINK.test(v)).default(""),
-  role: z.enum(["main", "room", "score"]),
+  role: z.enum(["main", "command", "room", "score"]),
   /** for an ID/password box: "20H B1 25K" */
   text: z.string().max(80).default(""),
 });

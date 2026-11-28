@@ -192,7 +192,7 @@ export const setGroupEnabledFn = createServerFn({ method: "POST" })
 
 /** Add a main box or the ID/password box of one board by its invite link (the bot reads the link). */
 export const addBoxFn = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ role: z.enum(["main", "room"]), link: zaloLink.refine((v) => !!v, "Dán link mời của box (https://zalo.me/g/…)."), kind: kind.optional(), slot: z.string().max(10).optional(), boardNo: z.number().int().min(1).max(30).optional() }))
+  .inputValidator(z.object({ role: z.enum(["main", "command", "room"]), link: zaloLink.refine((v) => !!v, "Dán link mời của box (https://zalo.me/g/…)."), kind: kind.optional(), slot: z.string().max(10).optional(), boardNo: z.number().int().min(1).max(30).optional() }))
   .handler(async ({ data }) => {
     const { client } = await admin();
     const now = new Date().toISOString();

@@ -109,6 +109,7 @@ export async function archiveWork(client: Client) {
     .eq("role", "room")
     .eq("enabled", true);
   for (const b of boards ?? []) {
+    if (b.kind !== "giai") continue; // phòng thường khóa đăng ký nhưng không gửi ZIP
     if (!registrationClosed(b.play_date, b.time_slot, slots, now)) continue;
     const box = matchingRoom(b, rooms ?? []);
     if (!box?.group_id) continue; // Missing box never redirects files into another board's group.

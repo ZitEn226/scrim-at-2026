@@ -304,7 +304,7 @@ export const removeTournamentEntryFn = createServerFn({ method: "POST" })
       .eq("id", data.boardId)
       .single();
     if (!board || registrationClosed(board.play_date, board.time_slot, await loadTimeSlots()))
-      throw new Error("Bảng đã chốt trước giờ bắn 20 phút.");
+      throw new Error("Bảng đã chốt trước giờ bắn 5 phút.");
     const { error } = await client
       .from("registration_teams")
       .delete()

@@ -1,5 +1,14 @@
 # Roadmap
 
+## Request 2026-11-28 — box lệnh admin, thao tác slot và slot ảo
+- [ ] Hoàn tất B1 mặc định hằng ngày và nút thêm bảng dưới từng khung giờ.
+- [ ] Box lệnh admin: /bang gửi bảng hiện tại kèm link vào tất cả box chính; mọi lượt lên slot đều gửi bảng ngay.
+- [ ] /thay đổi team và chuyển thông tin người đăng ký từ tin nhắn reply; lệnh xoá slot.
+- [ ] Khóa đăng ký/chỉnh sửa trước 5 phút cho cả hai loại phòng; chỉ phòng giải gửi ZIP logo và code tên.
+- [ ] Gọn phần chọn khung giờ/bảng phòng giải.
+- [ ] /slotao tạo slot ảo, tự thay bằng người đăng ký thật và báo đủ bảng ở 15 slot.
+- [ ] Kiểm thử quy tắc lệnh/slot, kiểm tra giao diện và cú pháp bộ cài bot.
+
 ## Request 2026-11-27 — khung giờ, bảng giải và ZIP trước trận
 - [x] Cập nhật chính xác 8 khoảng giờ; giữ mã giờ đang dùng để không mất liên kết box.
 - [x] Admin tạo nhiều bảng giải/thường, đội chọn đúng bảng khi đăng ký.

@@ -391,7 +391,7 @@ export const joinTournamentBoardFn = createServerFn({ method: "POST" })
     if (!board) throw new Error("Không tìm thấy bảng giải.");
     const { registrationClosed } = await import("@/lib/registration/deadline");
     const { loadTimeSlots } = await import("@/lib/time-slots/time-slots.functions");
-    if (!board.is_open || registrationClosed(board.play_date, board.time_slot, await loadTimeSlots())) throw new Error("Bảng đã đóng trước giờ bắn 20 phút.");
+    if (!board.is_open || registrationClosed(board.play_date, board.time_slot, await loadTimeSlots())) throw new Error("Bảng đã đóng trước giờ bắn 5 phút.");
     const result = data.join
       ? await client.from("registration_teams").upsert({ board_id: board.id, team_id: row.id }, { onConflict: "board_id,team_id", ignoreDuplicates: true })
       : await client.from("registration_teams").delete().eq("board_id", board.id).eq("team_id", row.id);

@@ -36,6 +36,20 @@
       "when": 1795757036720,
       "tag": "0004_freeze_registration_entries_after_deadline",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795869902773,
+      "tag": "0005_five_minute_cutoff_and_virtual_slots",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795869972087,
+      "tag": "0006_admin_command_boxes_and_full_notices",
+      "breakpoints": true
     }
   ]
 }

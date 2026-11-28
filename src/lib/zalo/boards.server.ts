@@ -12,7 +12,7 @@ import { hashTeamKey, randomTeamKey } from "@/lib/live-match/team-sharing";
 import { registrationGuidance } from "./registration-guidance";
 import type { WelcomeMessage } from "../../../zalo-bot/welcome.mjs";
 
-import { acceptsRegistration, approvedMessage, boardMessage, cancelMatches, parseCancelCommand, freeSeat, KIND_LABEL, memberCode, parseRegisterCommand, parseTemplates, slotClock, slotMinutes, type BoardKind, type BoardTemplates, type BoxRole } from "./boards";
+import { acceptsBoardControl, acceptsRegistration, approvedMessage, boardIsFull, boardMessage, cancelMatches, parseCancelCommand, parseDeleteSlotCommand, parseReplacementCommand, parseVirtualCommand, freeSeat, KIND_LABEL, memberCode, parseRegisterCommand, parseTemplates, planRealRegistration, slotClock, slotMinutes, type BoardKind, type BoardTemplates, type BoxRole } from "./boards";
 
 type Client = Awaited<ReturnType<typeof import("./bot.server").db>>;
 type Settings = Awaited<ReturnType<typeof import("./bot.server").getSettings>>;
@@ -109,7 +109,7 @@ export async function claimBox(client: Client, c: { groupId: string; name: strin
     if (error) throw new Error("Không lưu được box.");
     return;
   }
-  const { error } = await client.from("zalo_boxes").insert({ role: c.role === "score" ? "score" : "main", link: c.link, ...fields });
+  const { error } = await client.from("zalo_boxes").insert({ role: c.role === "score" ? "score" : c.role === "command" ? "command" : "main", link: c.link, ...fields });
   if (error) throw new Error("Không lưu được box.");
 }
 
@@ -141,6 +141,29 @@ export async function renderBoard(client: Client, b: BoardRow) {
   return boardText(b, await entriesOf(client, b.id), box?.link ?? "");
 }
 
+/** Persist one delivery per enabled main box; the bot acknowledges each after sending. */
+async function queueBoardForMains(client: Client, b: BoardRow) {
+  const { data: boxes } = await client.from("zalo_boxes").select("group_id").eq("role", "main").eq("enabled", true).not("group_id", "is", null);
+  const groupIds = [...new Set((boxes ?? []).map((x) => x.group_id).filter((x): x is string => !!x))];
+  if (!groupIds.length) return [] as { id: string; groupId: string; text: string }[];
+  const text = await renderBoard(client, b);
+  const posts: { id: string; groupId: string; text: string }[] = [];
+  for (const groupId of groupIds) {
+    const { data, error } = await client.from("bot_board_posts").insert({ board_id: b.id, group_id: groupId }).select("id").single();
+    if (error) throw new Error("Không xếp được bảng gửi tới box chính.");
+    posts.push({ id: data.id, groupId, text });
+  }
+  return posts;
+}
+
+/** First transition to a genuinely full board only; later remove/refill does not spam admin. */
+async function claimFullNotice(client: Client, b: BoardRow) {
+  const entries = await entriesOf(client, b.id);
+  if (!boardIsFull(entries, b.seats)) return false;
+  const { data } = await client.from("match_boards").update({ filled_notice_at: new Date().toISOString() }).eq("id", b.id).is("filled_notice_at", null).select("id").maybeSingle();
+  return !!data;
+}
+
 /**
  * The admin replied to a player's message with "TEAM GIỜ B# GIÁ": put that player's team on the
  * board (lowest free seat) and return the board for the bot to post in the same box.
@@ -148,7 +171,6 @@ export async function renderBoard(client: Client, b: BoardRow) {
 export async function registerFromReply(client: Client, settings: Settings, m: { uid: string; name: string; groupId: string; text: string }) {
   const cmd = parseRegisterCommand(m.text, templatesOf(settings));
   if (!cmd) return { result: "ignored" as const };
-  // only in main boxes (ID/password boxes are for the room itself)
   const boxes = await listBoxes(client);
   if (!acceptsRegistration(m.groupId, boxes)) return { result: "ignored" as const };
   const boxLink = (await roomBox(client, cmd.kind, cmd.slot, cmd.boardNo))?.link ?? "";
@@ -158,18 +180,26 @@ export async function registerFromReply(client: Client, settings: Settings, m: {
   const label = `${slotClock(cmd.slot)} B${cmd.boardNo} ${KIND_LABEL[cmd.kind].toLowerCase()}`;
   for (let attempt = 0; attempt < 4; attempt++) {
     const entries = await entriesOf(client, board.id);
-    const same = entries.find((e) => teamKey(e.team_name) === teamKey(cmd.team));
-    if (same) {
+    const plan = planRealRegistration(entries, board.seats, cmd.team, teamKey);
+    if (plan.type === "full") return { result: "error" as const, text: `😢 Bảng ${label} đã đủ ${board.seats} team. Thử B${cmd.boardNo + 1} nhé.` };
+    if (plan.type === "same" && !plan.entry.is_virtual) {
+      const same = plan.entry;
       if (same.zalo_uid && same.zalo_uid !== m.uid) return { result: "error" as const, text: `⚠️ Team ${cmd.team} đã có trong bảng ${label} (người khác đăng ký).` };
-      if (!same.zalo_uid) await client.from("match_board_entries").update({ zalo_uid: m.uid, zalo_name: m.name.slice(0, 80), updated_at: new Date().toISOString() }).eq("id", same.id);
-      return { result: "ok" as const, boardId: board.id, text: boardText(board, entries, boxLink), added: false, missingBox: !board.group_link && !boxLink };
+      if (!same.zalo_uid) {
+        await client.from("match_board_entries").update({ zalo_uid: m.uid, zalo_name: m.name.slice(0, 80), source_group_id: m.groupId, updated_at: new Date().toISOString() }).eq("id", same.id);
+        const after = await entriesOf(client, board.id);
+        return { result: "ok" as const, boardId: board.id, text: boardText(board, after, boxLink), posts: await queueBoardForMains(client, board), added: false, full: false, missingBox: !board.group_link && !boxLink };
+      }
+      return { result: "ok" as const, boardId: board.id, text: boardText(board, entries, boxLink), posts: [], added: false, full: false, missingBox: !board.group_link && !boxLink };
     }
-    const seat = freeSeat(board.seats, entries.map((e) => e.seat));
-    if (!seat) return { result: "error" as const, text: `😢 Bảng ${label} đã đủ ${board.seats} team. Thử B${cmd.boardNo + 1} nhé.` };
-    const { error } = await client.from("match_board_entries").insert({ board_id: board.id, seat, team_name: cmd.team, zalo_uid: m.uid, zalo_name: m.name.slice(0, 80), source_group_id: m.groupId });
+    const identity = { team_name: cmd.team, zalo_uid: m.uid, zalo_name: m.name.slice(0, 80), source_group_id: m.groupId, is_virtual: false, team_id: null, team_link_key: null, approved_at: null, link_sent_at: null, updated_at: new Date().toISOString() };
+    const { error } = plan.type === "insert"
+      ? await client.from("match_board_entries").insert({ board_id: board.id, seat: plan.seat, ...identity })
+      : await client.from("match_board_entries").update(identity).eq("id", plan.entry.id).eq("is_virtual", true);
     if (!error) {
       const after = await entriesOf(client, board.id);
-      return { result: "ok" as const, boardId: board.id, text: boardText(board, after, boxLink), added: true, missingBox: !board.group_link && !boxLink, kind: cmd.kind, team: cmd.team };
+      const posts = await queueBoardForMains(client, board);
+      return { result: "ok" as const, boardId: board.id, text: boardText(board, after, boxLink), posts, added: true, full: await claimFullNotice(client, board), missingBox: !board.group_link && !boxLink, kind: cmd.kind, team: cmd.team };
     }
     if (error.code !== "23505") throw new Error("Không thêm được team vào bảng.");
   }

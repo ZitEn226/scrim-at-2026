@@ -511,6 +511,7 @@ export type Database = {
           board_id: string
           created_at: string
           id: string
+          is_virtual: boolean
           link_sent_at: string | null
           seat: number
           source_group_id: string
@@ -526,6 +527,7 @@ export type Database = {
           board_id: string
           created_at?: string
           id?: string
+          is_virtual?: boolean
           link_sent_at?: string | null
           seat: number
           source_group_id?: string
@@ -541,6 +543,7 @@ export type Database = {
           board_id?: string
           created_at?: string
           id?: string
+          is_virtual?: boolean
           link_sent_at?: string | null
           seat?: number
           source_group_id?: string
@@ -577,6 +580,7 @@ export type Database = {
           created_at: string
           extra: string
           fee: string
+          filled_notice_at: string | null
           group_link: string
           id: string
           kind: string
@@ -597,6 +601,7 @@ export type Database = {
           created_at?: string
           extra?: string
           fee?: string
+          filled_notice_at?: string | null
           group_link?: string
           id?: string
           kind: string
@@ -617,6 +622,7 @@ export type Database = {
           created_at?: string
           extra?: string
           fee?: string
+          filled_notice_at?: string | null
           group_link?: string
           id?: string
           kind?: string

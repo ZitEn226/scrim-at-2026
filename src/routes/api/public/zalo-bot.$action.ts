@@ -98,6 +98,10 @@ export const Route = createFileRoute("/api/public/zalo-bot/$action")({
                 await boards.claimBox(client, { ...c, role: "main" });
                 return json({ ok: true, text: "✅ Đã đặt box này làm BOX CHÍNH. Admin reply bill ở đây (VD: AT 13H B1 25K) để xếp team, bot gửi bảng ngay trong box này." });
               }
+              if (c.role === "command") {
+                await boards.claimBox(client, { ...c, role: "command" });
+                return json({ ok: true, text: "✅ Đã đặt box này làm BOX LỆNH ADMIN. Gõ /bang, /thay, /xoa hoặc /slotao tại đây; bảng sẽ gửi tới tất cả box chính." });
+              }
               if (c.role === "score") {
                 await boards.claimBox(client, { ...c, role: "score" });
                 return json({ ok: true, text: "✅ Đã đặt box này làm BOX TÍNH ĐIỂM. Mọi người gõ /td + ID game để tính điểm (dùng lượt miễn phí), /diemdanh mỗi ngày nhận thêm lượt, /luot xem số lượt." });
@@ -115,24 +119,31 @@ export const Route = createFileRoute("/api/public/zalo-bot/$action")({
               const m = registerSchema.parse(body);
               const r = await boards.registerFromReply(client, settings, m);
               // a newly registered team earns free scoring turns for the member who sent the bill
+              let notice = "";
               if (r.result === "ok" && "kind" in r && r.added && r.kind) {
                 const td = await import("@/lib/scoring/td.server");
                 const { teamKey } = await import("@/lib/live-match/standings");
                 const bal = await td.tdRegisterTurns(client, m.uid, m.name, r.kind, `reg:${r.boardId}:${teamKey(r.team)}`);
-                if (bal !== null) return json({ ...r, text: `${r.text}\n\n🎟 +${r.kind === "giai" ? 8 : 4} lượt tính điểm miễn phí (đang có ${bal} lượt).` });
+                if (bal !== null) notice = `🎟 +${r.kind === "giai" ? 8 : 4} lượt tính điểm miễn phí (đang có ${bal} lượt).`;
               }
-              return json(r);
+              return json({ ...r, ...(notice ? { notice } : {}) });
             }
             case "cancel": {
-              const m = z.object({ uid, name: z.string().max(120).default(""), text: z.string().min(1).max(200) }).parse(body);
+              const m = z.object({ uid, name: z.string().max(120).default(""), groupId: gid, text: z.string().min(1).max(200) }).parse(body);
               return json(await boards.cancelFromReply(client, settings, m));
             }
             case "join":
               return json(await boards.joinRequests(client, origin, joinSchema.parse(body)));
             case "joined":
               return json(await boards.joinedMembers(client, origin, joinSchema.parse(body)));
+            case "replace":
+              return json(await boards.replaceFromReply(client, settings, registerSchema.parse(body)));
+            case "delete-slot":
+              return json(await boards.deleteSlotByCommand(client, settings, z.object({ groupId: gid, text: z.string().min(1).max(200) }).parse(body)));
+            case "virtual-slots":
+              return json(await boards.virtualSlotsFromCommand(client, settings, z.object({ groupId: gid, text: z.string().min(1).max(300) }).parse(body)));
             case "bang":
-              return json({ text: await boards.boardByCommand(client, settings, z.string().max(80).parse(body["text"])) });
+              return json(await boards.broadcastBoardByCommand(client, settings, gid.parse(body["groupId"]), z.string().max(80).parse(body["text"])));
             case "link": {
               const b = z.object({ uid }).parse(body);
               return json({ messages: await boards.resendLinks(client, origin, b.uid) });

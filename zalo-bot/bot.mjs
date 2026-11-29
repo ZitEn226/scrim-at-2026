@@ -275,7 +275,7 @@ async function resolveBoxes() {
         if (!gid) { const info = await api.getGroupLinkInfo({ link: b.link }); gid = String(info.groupId); name = info.name || ""; state.groupIds[b.link] = gid; save(); }
         await site("box-resolved", { id: b.id, groupId: gid, ...(name ? { name } : {}) });
         b.groupId = gid;
-        log(`Đã nhận box ${name || gid} (${b.role === "main" ? "box chính" : b.role === "score" ? "box tính điểm" : `ID-MK ${b.slot} B${b.boardNo}`})`);
+        log(`Đã nhận box ${name || gid} (${b.role === "main" ? "box chính" : b.role === "command" ? "box lệnh admin" : b.role === "score" ? "box tính điểm" : `ID-MK ${b.slot} B${b.boardNo}`})`);
       } else if (b.groupId && !b.link) {
         const d = await api.getGroupLinkDetail(b.groupId).catch(() => null);
         if (d?.link) { await site("box-resolved", { id: b.id, groupId: b.groupId, link: d.link }); b.link = d.link; }
@@ -485,6 +485,30 @@ async function switchAccount() {
   setTimeout(() => process.exit(0), 1500);
 }
 
+async function sendPostedBoards(posts) {
+  for (const p of posts || []) {
+    try {
+      await sendGroup(p.text, p.groupId);
+      await site("ack", { kind: "board_post", id: p.id });
+      log(`Đã gửi bảng tới box chính ${groupNames.get(p.groupId) || p.groupId}`);
+    } catch (e) {
+      log("Lỗi gửi bảng:", e.message);
+      await site("ack", { kind: "board_post", id: p.id, error: String(e.message).slice(0, 200) }).catch(() => {});
+    }
+  }
+}
+async function fullNotice(r, gid, commandText) {
+  if (!r.full) return;
+  const no = String(commandText).match(/B(?:ANG|ẢNG)?(\d{1,2})/i)?.[1] || "1";
+  await sendGroup(`✅ ĐỦ B${no} — tất cả slot đều là team thật!`, gid);
+}
+async function commandResult(r, gid, commandText) {
+  if (r.text) await sendGroup(r.text, gid);
+  if (r.posts?.length) await sendPostedBoards(r.posts);
+  else if (r.boardText) await sendGroup(r.boardText, gid);
+  await fullNotice(r, gid, commandText);
+}
+
 async function workTick() {
   const w = await site("work");
   if (w.relogin) return switchAccount();
@@ -511,10 +535,7 @@ async function workTick() {
       }
     });
   } catch (e) { log("ZIP chưa gửi xong, sẽ thử lại:", e.message); }
-  for (const p of w.boardPosts || []) {
-    try { await sendGroup(p.text, p.groupId); await site("ack", { kind: "board_post", id: p.id }); log("Đã gửi lại bảng theo lệnh trên web"); }
-    catch (e) { log("Lỗi gửi bảng:", e.message); await site("ack", { kind: "board_post", id: p.id, error: String(e.message).slice(0, 200) }).catch(() => {}); }
-  }
+  await sendPostedBoards(w.boardPosts || []);
   try { await sendWelcomes(w.entryLinks || []); }
   catch (e) { log("Lỗi gửi hướng dẫn đăng ký:", e.message); }
   for (const pending of Object.values(state.pendingJoins || {})) {
@@ -590,6 +611,11 @@ const ADMIN_HELP = [
   "",
   "• Reply bill người chơi: TÊN TEAM GIỜ B# GIÁ — VD: AT 13H B1 25K (phòng giải) · AT 20H B2 8K (phòng thường)",
   "• Reply tin nhắn người chơi: /huy → huỷ slot của người đó hôm nay (có nhiều slot thì gõ /huy 13H B1)",
+  "• /boxlenh → đặt box đang chat làm box lệnh admin",
+  "• Box lệnh: /bang 13H B1 25K → gửi bảng tới TẤT CẢ box chính",
+  "• Box lệnh: reply tin đăng ký VCA với /thay AT,VCA 13H B1 25K → VCA thay AT, kể cả quyền tự duyệt",
+  "• Box lệnh: /xoa AT 13H B1 25K → xoá slot AT",
+  "• Box lệnh: /slotao AT,VCA,BCE 13H B1 25K → lên slot ảo, đăng ký thật tự thay dần",
   "• /bang 13H B1 25K → gửi lại bảng",
   "• /tongtran → gửi ảnh bảng điểm tổng + MVP tổng (sau 4 trận)",
   "• Box ID-MK: admin chỉ gửi ID game (trên 8 số), không cần /td → bot tính đúng khung giờ của box",
@@ -702,8 +728,8 @@ async function onGroupMessage(m, text, gid, from, admin) {
     log(`Admin ${delta > 0 ? "cộng" : "trừ"} ${Math.abs(delta)} lượt tính điểm cho ${q.fromD || q.ownerId}`);
     return sendGroup(r.text, gid);
   }
-  if (/^\/boxchinh\b/i.test(t) || /^\/boxidmk\b/i.test(t) || /^\/boxtinhdiem\b/i.test(t)) {
-    const role = /^\/boxchinh/i.test(t) ? "main" : /^\/boxtinhdiem/i.test(t) ? "score" : "room";
+  if (/^\/boxchinh\b/i.test(t) || /^\/boxlenh\b/i.test(t) || /^\/boxidmk\b/i.test(t) || /^\/boxtinhdiem\b/i.test(t)) {
+    const role = /^\/boxchinh/i.test(t) ? "main" : /^\/boxlenh/i.test(t) ? "command" : /^\/boxtinhdiem/i.test(t) ? "score" : "room";
     const link = (await api.getGroupLinkDetail(gid).catch(() => null))?.link || "";
     const r = await site("claim-box", { groupId: gid, name: groupNames.get(gid) || "", link, role, text: t.replace(/^\/boxidmk\s*/i, "") });
     await refreshConfig();
@@ -741,20 +767,43 @@ async function onGroupMessage(m, text, gid, from, admin) {
   if (/^\/(huy|huỷ|hủy)(\s|$)/i.test(t)) {
     const q = m.data.quote;
     if (!q?.ownerId || String(q.ownerId) === ownId) return sendGroup("Trả lời (reply) tin nhắn của người chơi cần huỷ slot rồi gõ /huy. Nhiều slot thì gõ thêm giờ và bảng, VD /huy 13H B1.", gid);
-    const r = await site("cancel", { uid: String(q.ownerId), name: q.fromD || "", text: t });
+    const r = await site("cancel", { uid: String(q.ownerId), name: q.fromD || "", groupId: gid, text: t });
     if (r.ok) log(`Huỷ slot của ${q.fromD || q.ownerId} (${t})`);
-    return sendGroup(r.text, gid);
+    if (r.posts?.length) {
+      await sendPostedBoards(r.posts);
+      if (boxOf(gid)?.role === "command") await sendGroup(String(r.text).split("\n\n")[0], gid);
+    } else await sendGroup(r.text, gid);
+    return;
+  }
+  if (/^\/thay\b/i.test(t)) {
+    const q = m.data.quote;
+    if (!q?.ownerId || String(q.ownerId) === ownId) return sendGroup("Reply tin nhắn đăng ký của team mới rồi gõ /thay AT,VCA 13H B1 25K.", gid);
+    const r = await site("replace", { uid: String(q.ownerId), name: q.fromD || "", groupId: gid, text: t });
+    return commandResult(r, gid, t);
+  }
+  if (/^\/(xoa|xoá|xóa|xoaslot)\b/i.test(t)) {
+    const r = await site("delete-slot", { groupId: gid, text: t });
+    return commandResult(r, gid, t);
+  }
+  if (/^\/(slotao|slotảo)\b/i.test(t)) {
+    const r = await site("virtual-slots", { groupId: gid, text: t });
+    return commandResult(r, gid, t);
   }
   if (/^\/bang\b/i.test(t)) {
-    const r = await site("bang", { text: t.replace(/^\/bang\s*/i, "") });
-    return sendGroup(r.text || "Gõ: /bang 13H B1 25K", gid);
+    const r = await site("bang", { groupId: gid, text: t.replace(/^\/bang\s*/i, "") });
+    return commandResult(r, gid, t);
   }
   // admin trả lời tin/bill của người chơi: "AT 13H B1 25K" (chỉ trong box chính)
   const q = m.data.quote;
   if (q && q.ownerId && String(q.ownerId) !== ownId && !t.startsWith("/")) {
     const r = await site("register", { uid: String(q.ownerId), name: q.fromD || "", groupId: gid, text: t });
     if (r.result === "ok") {
-      await sendGroup(r.text, gid);
+      if (r.posts?.length) {
+        await sendPostedBoards(r.posts);
+        if (boxOf(gid)?.role === "command") await sendGroup(`✅ Đã lên slot ${t} và gửi bảng tới tất cả box chính.`, gid);
+      } else await sendGroup(r.text, gid);
+      if (r.notice) await sendGroup(r.notice, gid);
+      await fullNotice(r, gid, t);
       if (r.missingBox) await sendGroup("⚠️ Bảng này chưa có box ID-MK. Vào box ID-MK của bảng, gõ /boxidmk + giờ + bảng + giá (VD /boxidmk 13H B1 25K), hoặc thêm link trên web.", gid);
       log(`Xếp team ${t} (${q.fromD || q.ownerId}) vào bảng`);
     } else if (r.result === "error") await sendGroup(r.text, gid);
@@ -772,7 +821,7 @@ async function main() {
   await refreshConfig();
   await ensureDeps();
   void warmBoard();
-  log(`Bot chạy với tài khoản ${account || ownId}. Box chính: ${(config.boxes || []).filter((b) => b.role === "main").length} · Box ID-MK: ${roomBoxes().length} · Box tính điểm: ${(config.boxes || []).filter((b) => b.role === "score").length}.`);
+  log(`Bot chạy với tài khoản ${account || ownId}. Box chính: ${(config.boxes || []).filter((b) => b.role === "main").length} · Box lệnh: ${(config.boxes || []).filter((b) => b.role === "command").length} · Box ID-MK: ${roomBoxes().length} · Box tính điểm: ${(config.boxes || []).filter((b) => b.role === "score").length}.`);
 
   api.listener.on("message", (m) => {
     (async () => {

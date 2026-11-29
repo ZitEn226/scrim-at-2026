@@ -36,9 +36,11 @@ function BoxRow({ box, label, onChange }: { box: Box; label: string; onChange: (
 /** Main boxes (bills, admin replies, board posts) and the ID/password box of every board. */
 export function BoxesPanel({ boxes, onChange }: { boxes: Box[]; onChange: () => void }) {
   const mains = boxes.filter((b) => b.role === "main");
+  const commands = boxes.filter((b) => b.role === "command");
   const scores = boxes.filter((b) => b.role === "score");
   const rooms = boxes.filter((b) => b.role === "room").sort((a, b) => slotMinutes(a.time_slot ?? "") - slotMinutes(b.time_slot ?? "") || (a.board_no ?? 0) - (b.board_no ?? 0));
   const [mainLink, setMainLink] = useState("");
+  const [commandLink, setCommandLink] = useState("");
   const [room, setRoom] = useState<{ kind: BoardKind; slot: string; boardNo: number; link: string }>({ kind: "giai", slot: "20H", boardNo: 1, link: "" });
   const [busy, setBusy] = useState("");
   const add = async (what: string, data: Parameters<typeof addBoxFn>[0]["data"], done: () => void) => {
@@ -50,7 +52,7 @@ export function BoxesPanel({ boxes, onChange }: { boxes: Box[]; onChange: () => 
     <div className="grid gap-6 xl:grid-cols-2">
       <Panel title={`2 · Box chính (${mains.length})`}>
         <p className="mb-3 text-xs text-muted-foreground">
-          Box chính là nơi người chơi gửi bill/chat. Admin <b>reply</b> tin của họ bằng <code>AT 13H B1 25K</code> → bot gửi bảng ngay trong box đó. Thêm bao nhiêu box chính cũng được. Cách nhanh nhất: vào box đó trên Zalo, gõ <code>/boxchinh</code>.
+          Box chính là nơi người chơi gửi bill/chat. Admin <b>reply</b> tin của họ bằng <code>AT 13H B1 25K</code> → bảng mới gửi tới tất cả box chính. Thêm bao nhiêu box chính cũng được. Cách nhanh nhất: vào box đó trên Zalo, gõ <code>/boxchinh</code>.
         </p>
         <ul className="mb-3 space-y-1.5">{mains.map((b) => <BoxRow key={b.id} box={b} label="Box chính" onChange={onChange} />)}</ul>
         <p className="mb-1.5 mt-4 text-xs text-muted-foreground"><b>Box tính điểm</b>: mọi người gõ <code>/td + ID game</code> để tự tính điểm bằng lượt miễn phí. Vào box đó trên Zalo, admin gõ <code>/boxtinhdiem</code>.</p>
@@ -61,6 +63,15 @@ export function BoxesPanel({ boxes, onChange }: { boxes: Box[]; onChange: () => 
           <Input value={mainLink} onChange={(e) => setMainLink(e.target.value)} placeholder="Link mời box chính: https://zalo.me/g/…" />
           <Button variant="neon" size="sm" disabled={!!busy || !mainLink.trim()}>{busy === "main" ? <Loader2 className="animate-spin" /> : <Plus />} Thêm</Button>
         </form>
+        <div className="mt-5 border-t border-border pt-4">
+          <h3 className="font-display font-bold">Box lệnh admin ({commands.length})</h3>
+          <p className="mb-2 mt-1 text-xs text-muted-foreground">Vào box điều khiển gõ <code>/boxlenh</code>. Tại đây dùng <code>/bang</code>, <code>/thay</code>, <code>/xoa</code>, <code>/slotao</code>; kết quả xuất hiện ở mọi box chính.</p>
+          <ul className="mb-3 space-y-1.5">{commands.map((b) => <BoxRow key={b.id} box={b} label="Box lệnh" onChange={onChange} />)}</ul>
+          <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); void add("command", { role: "command", link: commandLink.trim() }, () => setCommandLink("")); }}>
+            <Input value={commandLink} onChange={(e) => setCommandLink(e.target.value)} placeholder="Link box lệnh admin" />
+            <Button variant="neon" size="sm" disabled={!!busy || !commandLink.trim()}>{busy === "command" ? <Loader2 className="animate-spin" /> : <Plus />} Thêm</Button>
+          </form>
+        </div>
       </Panel>
 
       <Panel title={`3 · Box ID-MK từng bảng (${rooms.length})`}>

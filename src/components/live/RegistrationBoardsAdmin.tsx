@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Copy, FileArchive, Loader2, Lock, Plus, Trash2, Unlock } from "lucide-react";
+import { ChevronDown, Copy, FileArchive, Loader2, Lock, Plus, Trash2, Unlock } from "lucide-react";
 import { toast } from "sonner";
 
 import { Panel } from "@/components/AppNav";
@@ -16,31 +16,19 @@ import {
   removeTournamentEntryFn,
   updateLogoBoardFn,
 } from "@/lib/logo-boards/logo-boards.functions";
+import { nextBoardNumber } from "@/lib/registration/daily-boards";
 import { useSiteOrigin } from "@/lib/obs-origin";
 import { useSlotCodes } from "@/lib/time-slots/use-time-slots";
 import { buildZip } from "@/lib/zip";
-
 import { vnDate } from "@/lib/honors/honors";
 
 type Board = LogoBoard & { entries: LogoEntry[] };
 
-export function RegistrationBoardsAdmin({
-  initialKind = "thuong",
-}: {
-  initialKind?: "giai" | "thuong";
-}) {
+export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKind?: "giai" | "thuong" }) {
   const slots = useSlotCodes();
-  const q = useQuery({
-    queryKey: ["admin-logo-boards"],
-    queryFn: () => listAdminLogoBoardsFn(),
-    refetchInterval: 20_000,
-  });
+  const q = useQuery({ queryKey: ["admin-logo-boards"], queryFn: () => listAdminLogoBoardsFn(), refetchInterval: 20_000 });
   const [kind, setKind] = useState<"giai" | "thuong">(initialKind);
-  const [boardNo, setBoardNo] = useState(1);
   const [playDate, setPlayDate] = useState(vnDate());
-  const [title, setTitle] = useState("");
-  const [slot, setSlot] = useState<string>("");
-  const [seats, setSeats] = useState(15);
   const [busy, setBusy] = useState<string | null>(null);
   const origin = useSiteOrigin();
   const link = `${origin}/${kind === "giai" ? "dang-ky-team" : "dang-ky-logo"}`;
@@ -57,305 +45,134 @@ export function RegistrationBoardsAdmin({
       setBusy(null);
     }
   };
-  const create = () =>
-    run(
-      "create",
-      async () => {
-        await createLogoBoardFn({
-          data: { title, timeSlot: slot || null, seats, isOpen: true, kind, boardNo, playDate },
-        });
-        setTitle("");
-      },
-      "Đã tạo bảng.",
-    );
-  const toggle = (b: Board) =>
-    run(b.id, () =>
-      updateLogoBoardFn({
-        data: {
-          id: b.id,
-          title: b.title,
-          timeSlot: b.timeSlot,
-          seats: b.seats,
-          isOpen: !b.isOpen,
-          kind: b.kind,
-          boardNo: b.boardNo,
-          playDate: b.playDate,
-        },
-      }),
-    );
-  const zip = (b: Board) =>
-    run(`zip-${b.id}`, async () => {
-      const { renderRoomLogo, roomLogoFileName } = await import("@/lib/live-match/room-logos");
-      const files = await Promise.all(
-        b.entries
-          .flatMap((e, i) => (e.logo ? [{ e, i }] : []))
-          .map(async ({ e, i }) => {
-            if (!e.logo) throw new Error("Không có logo");
-            return {
-              name: roomLogoFileName(i + 1) ?? logoFileName(i + 1, e.teamName, "png"),
-              data: await renderRoomLogo(e.logo, "plain"),
-            };
-          }),
-      );
-      const ids = b.entries
-        .map(
-          (e, i) =>
-            `${String(i + 1).padStart(2, "0")}\t${e.teamName}\t${e.gameIds.join(", ")}\tZalo: ${e.zaloName || "-"}`,
-        )
-        .join("\n");
-      files.push({ name: "danh-sach.txt", data: new TextEncoder().encode(ids) });
-      const url = URL.createObjectURL(buildZip(files));
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `logo-${b.title}.zip`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-    });
-  const codeZip = (b: Board) =>
-    run(`code-${b.id}`, async () => {
-      const json = await boardNameCodeFn({ data: { boardId: b.id } });
-      const url = URL.createObjectURL(
-        buildZip([{ name: "PlayerNameOverwrite.json", data: new TextEncoder().encode(json) }]),
-      );
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `code-ten-${b.title}.zip`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-    });
+
+  const addBoard = (slot: string, boards: Board[]) => run(`add-${slot}`, async () => {
+    const boardNo = nextBoardNumber(boards);
+    await createLogoBoardFn({ data: {
+      title: `${slot} ${kind === "giai" ? "PG" : "PT"} - Bảng ${boardNo}`,
+      timeSlot: slot,
+      seats: 15,
+      isOpen: true,
+      kind,
+      boardNo,
+      playDate,
+    } });
+  }, `Đã thêm B${nextBoardNumber(boards)} cho ${slot}.`);
+
+  const toggle = (b: Board) => run(b.id, () => updateLogoBoardFn({ data: {
+    id: b.id, title: b.title, timeSlot: b.timeSlot, seats: b.seats,
+    isOpen: !b.isOpen, kind: b.kind, boardNo: b.boardNo, playDate: b.playDate,
+  } }));
+
+  const zip = (b: Board) => run(`zip-${b.id}`, async () => {
+    const { renderRoomLogo, roomLogoFileName } = await import("@/lib/live-match/room-logos");
+    const files = await Promise.all(b.entries.flatMap((e, i) => e.logo ? [{ e, i }] : []).map(async ({ e, i }) => ({
+      name: roomLogoFileName(i + 1) ?? logoFileName(i + 1, e.teamName, "png"),
+      data: await renderRoomLogo(e.logo!, "plain"),
+    })));
+    const ids = b.entries.map((e, i) => `${String(i + 1).padStart(2, "0")}\t${e.teamName}\t${e.gameIds.join(", ")}\tZalo: ${e.zaloName || "-"}`).join("\n");
+    files.push({ name: "danh-sach.txt", data: new TextEncoder().encode(ids) });
+    const url = URL.createObjectURL(buildZip(files));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `logo-${b.title}.zip`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  });
+
+  const codeZip = (b: Board) => run(`code-${b.id}`, async () => {
+    const json = await boardNameCodeFn({ data: { boardId: b.id } });
+    const url = URL.createObjectURL(buildZip([{ name: "PlayerNameOverwrite.json", data: new TextEncoder().encode(json) }]));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `code-ten-${b.title}.zip`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  });
+
+  const visible = (q.data ?? []).filter((b) => b.kind === kind && b.playDate === playDate);
 
   return (
     <>
-      <div className="flex flex-wrap gap-2">
-        <Button variant={kind === "giai" ? "neon" : "ghostNeon"} onClick={() => setKind("giai")}>
-          Phòng giải
-        </Button>
-        <Button
-          variant={kind === "thuong" ? "neon" : "ghostNeon"}
-          onClick={() => setKind("thuong")}
-        >
-          Phòng thường
-        </Button>
+      <div className="flex flex-wrap items-end gap-2">
+        <Button variant={kind === "giai" ? "neon" : "ghostNeon"} onClick={() => setKind("giai")}>Phòng giải</Button>
+        <Button variant={kind === "thuong" ? "neon" : "ghostNeon"} onClick={() => setKind("thuong")}>Phòng thường</Button>
+        <label className="ms-auto space-y-1 text-xs text-muted-foreground">
+          Ngày bắn
+          <Input aria-label="Ngày bắn" type="date" value={playDate} onChange={(e) => setPlayDate(e.target.value)} />
+        </label>
       </div>
-      <Panel
-        title="Link gửi logo"
-        action={
-          <Button
-            type="button"
-            variant="ghostNeon"
-            size="sm"
-            onClick={() => {
-              void navigator.clipboard.writeText(link);
-              toast.success("Đã chép link.");
-            }}
-          >
-            <Copy /> Chép link
-          </Button>
-        }
-      >
+      <Panel title="Link đăng ký" action={<Button type="button" variant="ghostNeon" size="sm" onClick={() => { void navigator.clipboard.writeText(link); toast.success("Đã chép link."); }}><Copy /> Chép link</Button>}>
         <p className="break-all font-mono text-sm">{link}</p>
       </Panel>
-      <Panel title="Thêm bảng">
-        <div className="mb-4 grid gap-3 sm:grid-cols-2">
-          <label className="space-y-1 text-xs text-muted-foreground">
-            Ngày bắn
-            <Input
-              aria-label="Ngày bắn"
-              type="date"
-              value={playDate}
-              onChange={(e) => setPlayDate(e.target.value)}
-            />
-          </label>
-          <label className="space-y-1 text-xs text-muted-foreground">
-            Số bảng (B1, B2…)
-            <Input
-              aria-label="Số bảng"
-              type="number"
-              min={1}
-              max={99}
-              value={boardNo}
-              onChange={(e) => setBoardNo(Number(e.target.value) || 1)}
-            />
-          </label>
-        </div>
-        <form
-          className="grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_120px_auto] sm:items-end"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void create();
-          }}
-        >
-          <label className="space-y-1 text-xs text-muted-foreground">
-            Tên bảng
-            <Input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="VD: Bảng A — 13H"
-              maxLength={60}
-              required
-            />
-          </label>
-          <label className="space-y-1 text-xs text-muted-foreground">
-            Khung giờ
-            <select
-              value={slot}
-              onChange={(e) => setSlot(e.target.value)}
-              className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm text-foreground"
-            >
-              <option value="">Chọn khung giờ</option>
-              {slots.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="space-y-1 text-xs text-muted-foreground">
-            Số team
-            <Input
-              type="number"
-              min={1}
-              max={60}
-              value={seats}
-              onChange={(e) => setSeats(Math.max(1, Math.min(60, Number(e.target.value) || 1)))}
-            />
-          </label>
-          <Button
-            type="submit"
-            variant="neon"
-            disabled={busy === "create" || !title.trim() || !slot}
-          >
-            {busy === "create" ? <Loader2 className="animate-spin" /> : <Plus />} Tạo bảng
-          </Button>
-        </form>
-      </Panel>
-      {q.isLoading && (
-        <p className="flex items-center gap-2 text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" /> Đang tải…
-        </p>
-      )}
-      {q.data?.length === 0 && <p className="text-muted-foreground">Chưa có bảng nào.</p>}
-      {q.data
-        ?.filter((b) => b.kind === kind)
-        .map((b) => (
-          <Panel
-            key={b.id}
-            title={`${b.title} · ${b.playDate}${b.timeSlot ? ` · ${b.timeSlot}` : ""} · B${b.boardNo} — ${b.count}/${b.seats}`}
-            action={
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghostNeon"
-                  disabled={busy === b.id}
-                  onClick={() => void toggle(b)}
-                >
-                  {b.isOpen ? (
-                    <>
-                      <Lock /> Đóng nhận
-                    </>
-                  ) : (
-                    <>
-                      <Unlock /> Mở nhận
-                    </>
-                  )}
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghostNeon"
-                  disabled={!b.entries.length || busy === `zip-${b.id}`}
-                  onClick={() => void zip(b)}
-                >
-                  {busy === `zip-${b.id}` ? <Loader2 className="animate-spin" /> : <FileArchive />}{" "}
-                  Tải ZIP
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghostNeon"
-                  disabled={!b.entries.length || busy === `code-${b.id}`}
-                  onClick={() => void codeZip(b)}
-                >
-                  <FileArchive /> ZIP code tên
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  aria-label={`Xoá ${b.title}`}
-                  onClick={() => {
-                    if (confirm(`Xoá ${b.title} và toàn bộ logo?`))
-                      void run(
-                        b.id,
-                        () => deleteLogoBoardFn({ data: { id: b.id } }),
-                        "Đã xoá bảng.",
-                      );
-                  }}
-                >
-                  <Trash2 />
-                </Button>
-              </div>
-            }
-          >
-            {!b.entries.length ? (
-              <p className="text-sm text-muted-foreground">
-                {b.isOpen ? "Đang chờ team gửi logo." : "Bảng đang đóng."}
-              </p>
-            ) : (
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {b.entries.map((e, i) => (
-                  <li
-                    key={e.id}
-                    className="flex items-center gap-3 rounded-xl border border-border p-2"
-                  >
-                    <span className="w-6 text-center font-display font-bold text-muted-foreground">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    {e.logo ? (
-                      <img
-                        src={e.logo}
-                        alt={`Logo ${e.teamName}`}
-                        className="size-12 rounded-full object-cover"
-                      />
-                    ) : (
-                      <span className="size-12 rounded-full bg-muted" />
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate font-semibold">{e.teamName}</div>
-                      <div className="truncate font-mono text-xs text-muted-foreground">
-                        {e.gameIds.join(" · ")}
-                      </div>
-                      {e.zaloName && (
-                        <div className="truncate text-xs text-muted-foreground">
-                          Zalo: <span className="font-semibold text-foreground">{e.zaloName}</span>
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card/40 px-4 py-3 text-sm">
+        <span><b>B1 cố định mỗi ngày.</b> Chỉ cần thêm B2, B3 khi bảng đầu gần đủ.</span>
+        <span className="text-xs text-muted-foreground">Khóa đăng ký trước giờ bắn 5 phút</span>
+      </div>
+      {q.isLoading && <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" /> Đang tải…</p>}
+      <div className="grid gap-4 xl:grid-cols-2">
+        {slots.map((slot) => {
+          const boards = visible.filter((b) => b.timeSlot === slot).sort((a, b) => a.boardNo - b.boardNo);
+          return (
+            <Panel key={slot} title={`${slot} · ${boards.length} bảng`} action={
+              <Button type="button" size="sm" variant="neon" disabled={busy === `add-${slot}`} onClick={() => void addBoard(slot, boards)}>
+                {busy === `add-${slot}` ? <Loader2 className="animate-spin" /> : <Plus />} Thêm bảng
+              </Button>
+            }>
+              {!boards.length ? <p className="text-sm text-muted-foreground">B1 sẽ tự xuất hiện sau khi tải lại.</p> : (
+                <div className="space-y-2">
+                  {boards.map((b) => (
+                    <details key={b.id} className="group rounded-xl border border-border bg-background/40" open={b.boardNo === 1 && boards.length === 1}>
+                      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 p-3">
+                        <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" />
+                        <span className="font-display text-lg font-bold">B{b.boardNo}</span>
+                        <span className="text-sm text-muted-foreground">{b.count}/{b.seats} team</span>
+                        <span className={`ms-auto text-xs ${b.isOpen ? "text-primary" : "text-destructive"}`}>{b.isOpen ? "Đang nhận" : "Đã đóng"}</span>
+                      </summary>
+                      <div className="border-t border-border p-3">
+                        <div className="mb-3 flex flex-wrap gap-2">
+                          <Button type="button" size="sm" variant="ghostNeon" disabled={busy === b.id} onClick={() => void toggle(b)}>
+                            {b.isOpen ? <><Lock /> Đóng nhận</> : <><Unlock /> Mở nhận</>}
+                          </Button>
+                          {b.kind === "giai" && <>
+                            <Button type="button" size="sm" variant="ghostNeon" disabled={!b.entries.length || busy === `zip-${b.id}`} onClick={() => void zip(b)}>
+                              {busy === `zip-${b.id}` ? <Loader2 className="animate-spin" /> : <FileArchive />} ZIP logo
+                            </Button>
+                            <Button type="button" size="sm" variant="ghostNeon" disabled={!b.entries.length || busy === `code-${b.id}`} onClick={() => void codeZip(b)}><FileArchive /> ZIP code tên</Button>
+                          </>}
+                          {b.boardNo > 1 && <Button type="button" size="icon" variant="ghost" aria-label={`Xoá B${b.boardNo}`} onClick={() => { if (confirm(`Xoá B${b.boardNo} và toàn bộ đăng ký?`)) void run(b.id, () => deleteLogoBoardFn({ data: { id: b.id } }), "Đã xoá bảng."); }}><Trash2 /></Button>}
                         </div>
-                      )}
-                    </div>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      aria-label={`Xoá ${e.teamName}`}
-                      onClick={() =>
-                        void run(e.id, () => {
-                          if (b.kind === "giai") {
-                            const teamId = e.id.split(":")[1];
-                            if (!teamId) throw new Error("Không thấy đội");
-                            return removeTournamentEntryFn({ data: { boardId: b.id, teamId } });
-                          }
-                          return deleteLogoEntryFn({ data: { id: e.id } });
-                        })
-                      }
-                    >
-                      <Trash2 />
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Panel>
-        ))}
+                        {!b.entries.length ? <p className="text-sm text-muted-foreground">Chưa có team đăng ký.</p> : (
+                          <ul className="grid gap-2 sm:grid-cols-2">
+                            {b.entries.map((e, i) => (
+                              <li key={e.id} className="flex items-center gap-2 rounded-lg border border-border p-2">
+                                <span className="w-6 text-center font-display font-bold text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                                {e.logo ? <img src={e.logo} alt={`Logo ${e.teamName}`} className="size-10 rounded-full object-cover" /> : <span className="size-10 rounded-full bg-muted" />}
+                                <div className="min-w-0 flex-1">
+                                  <div className="truncate font-semibold">{e.teamName}</div>
+                                  <div className="truncate font-mono text-xs text-muted-foreground">{e.gameIds.join(" · ") || "Chưa có ID"}</div>
+                                </div>
+                                <Button type="button" variant="ghost" size="icon" aria-label={`Xoá ${e.teamName}`} onClick={() => void run(e.id, () => {
+                                  if (b.kind === "giai") {
+                                    const teamId = e.id.split(":")[1];
+                                    if (!teamId) throw new Error("Không thấy đội");
+                                    return removeTournamentEntryFn({ data: { boardId: b.id, teamId } });
+                                  }
+                                  return deleteLogoEntryFn({ data: { id: e.id } });
+                                })}><Trash2 /></Button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              )}
+            </Panel>
+          );
+        })}
+      </div>
     </>
   );
 }

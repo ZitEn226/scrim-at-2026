@@ -63,6 +63,7 @@ const toBoard = (r: BoardRow, count: number): LogoBoard => ({
 
 async function boardsWithCounts(onlyOpen: boolean, kind?: "giai" | "thuong") {
   const client = await db();
+  await (await import("@/lib/registration/daily-boards.server")).ensureDailyBoards(client);
   let q = client
     .from("logo_boards")
     .select("id, title, time_slot, seats, is_open, kind, board_no, play_date")

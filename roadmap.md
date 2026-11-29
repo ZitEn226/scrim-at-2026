@@ -5,7 +5,7 @@
 - [ ] Box lệnh admin: /bang gửi bảng hiện tại kèm link vào tất cả box chính; mọi lượt lên slot đều gửi bảng ngay.
 - [ ] /thay đổi team và chuyển thông tin người đăng ký từ tin nhắn reply; lệnh xoá slot.
 - [ ] Khóa đăng ký/chỉnh sửa trước 5 phút cho cả hai loại phòng; chỉ phòng giải gửi ZIP logo và code tên.
-- [ ] Gọn phần chọn khung giờ/bảng phòng giải.
+- [ ] Gọn admin: B1 cố định hằng ngày, nút Thêm bảng ngay dưới từng ô khung giờ; ngườ i chơi bấm khung giờ chính rồi mới mở các B1/B2/B3.
 - [ ] /slotao tạo slot ảo, tự thay bằng người đăng ký thật và báo đủ bảng ở 15 slot.
 - [ ] Kiểm thử quy tắc lệnh/slot, kiểm tra giao diện và cú pháp bộ cài bot.
 

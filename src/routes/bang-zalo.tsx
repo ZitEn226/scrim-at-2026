@@ -222,8 +222,8 @@ function EntryRow({ seat, entry, max, busy, run }: { seat: number; entry: Board[
       <span className="w-7 text-right font-mono text-muted-foreground">{String(seat).padStart(2, "0")}</span>
       <Input value={name} onChange={(e) => setName(e.target.value)} className="h-8 flex-1" maxLength={40} aria-label={`Tên team số ${seat}`} />
       <Input value={uid} onChange={(e) => setUid(e.target.value)} className="h-8 w-32 font-mono text-xs" placeholder="ID Zalo" aria-label={`ID Zalo team số ${seat}`} title={entry.zalo_name ? `Người đăng ký: ${entry.zalo_name}` : undefined} />
-      <span className={cn("w-16 shrink-0 text-center text-[10px] font-bold uppercase", entry.link_sent_at ? "text-primary" : entry.approved_at ? "text-chrome" : "text-muted-foreground")} title={entry.memberNo ? memberCode(entry.memberNo) : undefined}>
-        {entry.link_sent_at ? "Đã gửi link" : entry.approved_at ? "Đã vào box" : entry.memberNo ? memberCode(entry.memberNo) : "Chờ"}
+      <span className={cn("w-16 shrink-0 text-center text-[10px] font-bold uppercase", entry.is_virtual ? "text-booyah" : entry.link_sent_at ? "text-primary" : entry.approved_at ? "text-chrome" : "text-muted-foreground")} title={entry.memberNo ? memberCode(entry.memberNo) : undefined}>
+        {entry.is_virtual ? "Slot ảo" : entry.link_sent_at ? "Đã gửi link" : entry.approved_at ? "Đã vào box" : entry.memberNo ? memberCode(entry.memberNo) : "Chờ"}
       </span>
       {changed && <Button size="icon" variant="neon" className="size-8" aria-label="Lưu" disabled={busy} onClick={() => void run("edit", () => updateEntryFn({ data: { id: entry.id, teamName: name.trim(), zaloUid: uid.trim() } }), "Đã sửa.")}><Save /></Button>}
       <Button size="icon" variant="ghost" className="size-8" aria-label="Lên" disabled={busy || seat === 1} onClick={() => void run("mv", () => moveEntryFn({ data: { id: entry.id, seat: seat - 1 } }))}><ArrowUp /></Button>

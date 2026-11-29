@@ -17,6 +17,7 @@ export function dailyBoardRows(slots: TimeSlotDef[], playDate: string) {
   );
 }
 
-export function nextBoardNumber(boards: { board_no: number }[]) {
-  return Math.max(1, ...boards.map((b) => b.board_no)) + 1;
+export function nextBoardNumber(boards: { board_no?: number; boardNo?: number }[]) {
+  const numbers = boards.map((b) => b.board_no ?? b.boardNo ?? 0);
+  return numbers.length ? Math.max(...numbers) + 1 : 1;
 }

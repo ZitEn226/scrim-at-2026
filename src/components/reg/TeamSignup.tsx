@@ -19,6 +19,7 @@ import { LazyPromoCarousel, LazyWeeklyHonors, WhenVisible } from "@/components/r
 import { RegShell } from "@/components/reg/RegShell";
 import { LogoCropDialog } from "@/components/reg/LogoCropDialog";
 import { RegMemberCodes } from "@/components/reg/RegMemberCodes";
+import { TournamentBoardPicker } from "@/components/reg/TournamentBoardPicker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -35,7 +36,6 @@ import {
   saveInvitedTeamFn,
 } from "@/lib/live-match/team-sharing.functions";
 import { listTournamentBoardsFn } from "@/lib/logo-boards/logo-boards.functions";
-import { slotRange } from "@/lib/time-slots/time-slots";
 import { useTimeSlots } from "@/lib/time-slots/use-time-slots";
 import { cn } from "@/lib/utils";
 
@@ -337,49 +337,13 @@ export function TeamSignup({ collectionId }: { collectionId: string }) {
                   <p className="rg-hint">
                     Bấm để chọn một hoặc nhiều khung giờ team sẽ đánh. Có thể đổi lại sau khi gửi.
                   </p>
-                  <div
-                    className="grid grid-cols-2 gap-2 sm:grid-cols-3"
-                    role="group"
-                    aria-label="Khung giờ custom"
-                  >
-                    {timeSlots.map((s) => {
-                      const choices = boards.data?.filter((b) => b.timeSlot === s.code) ?? [];
-                      return (
-                        <div key={s.code} className="space-y-2">
-                          <span className="rg-label">
-                            {s.code} · {slotRange(s)}
-                          </span>
-                          {choices.length === 0 && <p className="rg-hint">Chưa có bảng mở</p>}
-                          {choices.map((b) => {
-                            const on = slots.includes(b.id);
-                            return (
-                              <Button
-                                key={b.id}
-                                type="button"
-                                variant="ghostNeon"
-                                aria-pressed={on}
-                                disabled={busy || b.count >= b.seats}
-                                onClick={() =>
-                                  setSlots((x) => (on ? x.filter((y) => y !== b.id) : [...x, b.id]))
-                                }
-                                className={cn(
-                                  "flex min-h-16 flex-col items-center justify-center rounded-xl border px-2 py-2 transition-colors",
-                                  on
-                                    ? "border-primary bg-primary text-primary-foreground"
-                                    : "border-border hover:border-primary/60",
-                                )}
-                              >
-                                <span className="font-display text-2xl font-bold">{b.title}</span>
-                                <span className="text-xs opacity-80">
-                                  {b.playDate} · {b.count}/{b.seats}
-                                </span>
-                              </Button>
-                            );
-                          })}
-                        </div>
-                      );
-                    })}
-                  </div>
+                  <TournamentBoardPicker
+                    timeSlots={timeSlots}
+                    boards={boards.data ?? []}
+                    selected={slots}
+                    disabled={busy}
+                    onToggle={(board) => setSlots((old) => old.includes(board.id) ? old.filter((id) => id !== board.id) : [...old, board.id])}
+                  />
                 </>
               )}
 

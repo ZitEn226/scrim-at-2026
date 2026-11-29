@@ -23,6 +23,7 @@ describe("daily registration boards", () => {
       .toEqual(Array(4).fill("2026-11-28"));
   });
   it("adds B2 then B3 below a slot without reusing existing numbers", () => {
+    expect(nextBoardNumber([])).toBe(1);
     expect(nextBoardNumber([{ board_no: 1 }])).toBe(2);
     expect(nextBoardNumber([{ board_no: 1 }, { board_no: 2 }])).toBe(3);
     expect(nextBoardNumber([{ board_no: 1 }, { board_no: 4 }])).toBe(5);

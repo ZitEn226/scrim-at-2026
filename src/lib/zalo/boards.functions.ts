@@ -36,7 +36,7 @@ export const getBoardsPanelFn = createServerFn({ method: "POST" })
     const { parseTemplates } = await import("./boards");
     const { data: boards } = await client.from("match_boards").select("*").eq("play_date", data.date);
     const ids = (boards ?? []).map((b) => b.id);
-    const { data: entries } = ids.length ? await client.from("match_board_entries").select("id, board_id, seat, team_name, zalo_uid, zalo_name, team_id, approved_at, link_sent_at").in("board_id", ids).order("seat") : { data: [] };
+    const { data: entries } = ids.length ? await client.from("match_board_entries").select("id, board_id, seat, team_name, zalo_uid, zalo_name, team_id, approved_at, link_sent_at, is_virtual").in("board_id", ids).order("seat") : { data: [] };
     const uids = [...new Set((entries ?? []).map((e) => e.zalo_uid).filter((u): u is string => !!u))];
     const { data: members } = uids.length ? await client.from("zalo_members").select("uid, member_no").in("uid", uids) : { data: [] };
     const memberNo = Object.fromEntries((members ?? []).map((m) => [m.uid, m.member_no]));
@@ -116,13 +116,20 @@ export const addEntryFn = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { client } = await admin();
     const { freeSeat } = await import("./boards");
-    const { data: b } = await client.from("match_boards").select("seats").eq("id", data.boardId).single();
+    const { data: b } = await client.from("match_boards").select("*").eq("id", data.boardId).single();
     if (!b) throw new Error("Không thấy bảng.");
-    const { data: rows } = await client.from("match_board_entries").select("seat").eq("board_id", data.boardId);
-    const seat = freeSeat(b.seats, (rows ?? []).map((r) => r.seat));
-    if (!seat) throw new Error("Bảng đã đủ team.");
-    const { error } = await client.from("match_board_entries").insert({ board_id: data.boardId, seat, team_name: data.teamName, zalo_uid: data.zaloUid || null });
+    const { data: rows } = await client.from("match_board_entries").select("*").eq("board_id", data.boardId);
+    const { planRealRegistration } = await import("./boards");
+    const { teamKey } = await import("@/lib/live-match/standings");
+    const plan = planRealRegistration(rows ?? [], b.seats, data.teamName, teamKey);
+    if (plan.type === "full") throw new Error("Bảng đã đủ team.");
+    if (plan.type === "same") throw new Error("Team này đã có trong bảng.");
+    const identity = { team_name: data.teamName, zalo_uid: data.zaloUid || null, zalo_name: "", is_virtual: false, team_id: null, team_link_key: null, approved_at: null, link_sent_at: null, updated_at: new Date().toISOString() };
+    const { error } = plan.type === "insert"
+      ? await client.from("match_board_entries").insert({ board_id: data.boardId, seat: plan.seat, ...identity })
+      : await client.from("match_board_entries").update(identity).eq("id", plan.entry.id).eq("is_virtual", true);
     if (error) throw new Error("Không thêm được team.");
+    await (await import("./boards.server")).queueBoardForMains(client, b);
     return { ok: true };
   });
 
@@ -130,8 +137,19 @@ export const updateEntryFn = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid(), teamName: z.string().trim().min(1).max(40), zaloUid: z.string().trim().regex(/^(\d{3,25})?$/, "ID Zalo chỉ gồm chữ số") }))
   .handler(async ({ data }) => {
     const { client } = await admin();
-    const { error } = await client.from("match_board_entries").update({ team_name: data.teamName, zalo_uid: data.zaloUid || null, updated_at: new Date().toISOString() }).eq("id", data.id);
+    const { data: old } = await client.from("match_board_entries").select("*").eq("id", data.id).single();
+    if (!old) throw new Error("Không thấy team.");
+    const { data: b } = await client.from("match_boards").select("*").eq("id", old.board_id).single();
+    if (!b) throw new Error("Không thấy bảng.");
+    const identityChanged = old.team_name !== data.teamName || (old.zalo_uid ?? "") !== data.zaloUid;
+    const { error } = await client.from("match_board_entries").update({
+      team_name: data.teamName, zalo_uid: data.zaloUid || null, is_virtual: false,
+      ...(identityChanged ? { team_id: null, team_link_key: null, approved_at: null, link_sent_at: null } : {}),
+      updated_at: new Date().toISOString(),
+    }).eq("id", data.id);
     if (error) throw new Error("Không sửa được team.");
+    if (identityChanged) await (await import("./boards.server")).cleanupEntryTeam(client, old.team_id, b);
+    await (await import("./boards.server")).queueBoardForMains(client, b);
     return { ok: true };
   });
 
@@ -139,8 +157,14 @@ export const removeEntryFn = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data }) => {
     const { client } = await admin();
+    const { data: old } = await client.from("match_board_entries").select("*").eq("id", data.id).single();
+    if (!old) throw new Error("Không thấy team.");
+    const { data: b } = await client.from("match_boards").select("*").eq("id", old.board_id).single();
+    if (!b) throw new Error("Không thấy bảng.");
     const { error } = await client.from("match_board_entries").delete().eq("id", data.id);
     if (error) throw new Error("Không xoá được team.");
+    await (await import("./boards.server")).cleanupEntryTeam(client, old.team_id, b);
+    await (await import("./boards.server")).queueBoardForMains(client, b);
     return { ok: true };
   });
 
@@ -198,8 +222,8 @@ export const addBoxFn = createServerFn({ method: "POST" })
     const now = new Date().toISOString();
     const { data: same } = await client.from("zalo_boxes").select("id").eq("link", data.link).maybeSingle();
     if (same) throw new Error("Link này đã có trong danh sách box.");
-    if (data.role === "main") {
-      const { error } = await client.from("zalo_boxes").insert({ role: "main", link: data.link });
+    if (data.role === "main" || data.role === "command") {
+      const { error } = await client.from("zalo_boxes").insert({ role: data.role, link: data.link });
       if (error) throw new Error("Không thêm được box.");
       return { ok: true };
     }

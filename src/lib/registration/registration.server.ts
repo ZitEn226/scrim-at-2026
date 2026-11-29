@@ -24,6 +24,6 @@ export async function assertTeamRegistrationEditable(
   if (
     boards?.some((b) => b.play_date >= today && registrationClosed(b.play_date, b.time_slot, slots))
   ) {
-    throw new Error("Bảng đã khóa logo, tên team và code tên trước giờ bắn 20 phút.");
+    throw new Error("Bảng đã khóa logo, tên team và code tên trước giờ bắn 5 phút.");
   }
 }

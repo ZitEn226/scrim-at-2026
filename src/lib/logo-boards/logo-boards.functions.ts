@@ -11,7 +11,7 @@ import {
 
 const BUCKET = "team-logos";
 import { loadTimeSlots } from "@/lib/time-slots/time-slots.functions";
-import { registrationClosed } from "@/lib/registration/deadline";
+import { registrationClosed, registrationIsOpen } from "@/lib/registration/deadline";
 import { vnDate } from "@/lib/honors/honors";
 
 const SIGNED_FOR = 60 * 60 * 6;
@@ -49,6 +49,7 @@ type BoardRow = {
   kind: string;
   board_no: number;
   play_date: string;
+  registration_override: boolean;
 };
 const toBoard = (r: BoardRow, count: number): LogoBoard => ({
   id: r.id,
@@ -60,6 +61,7 @@ const toBoard = (r: BoardRow, count: number): LogoBoard => ({
   kind: r.kind === "giai" ? "giai" : "thuong",
   boardNo: r.board_no,
   playDate: r.play_date,
+  registrationOverride: r.registration_override,
 });
 
 async function boardsWithCounts(onlyOpen: boolean, kind?: "giai" | "thuong") {
@@ -67,7 +69,7 @@ async function boardsWithCounts(onlyOpen: boolean, kind?: "giai" | "thuong") {
   await (await import("@/lib/registration/daily-boards.server")).ensureDailyBoards(client);
   let q = client
     .from("logo_boards")
-    .select("id, title, time_slot, seats, is_open, kind, board_no, play_date")
+    .select("id, title, time_slot, seats, is_open, kind, board_no, play_date, registration_override")
     .eq("bot_deleted", false)
     .order("sort_order")
     .order("created_at");
@@ -86,7 +88,7 @@ async function boardsWithCounts(onlyOpen: boolean, kind?: "giai" | "thuong") {
   return (data ?? [])
     .map((b) =>
       toBoard(
-        { ...b, is_open: b.is_open && !registrationClosed(b.play_date, b.time_slot, slots) },
+        { ...b, is_open: registrationIsOpen(b, slots) },
         b.kind === "giai"
           ? (teams ?? []).filter((e) => e.board_id === b.id).length
           : (entries ?? []).filter((e) => e.board_id === b.id).length,
@@ -110,7 +112,7 @@ export const submitLogoEntryFn = createServerFn({ method: "POST" })
     const client = await db();
     const { data: board, error } = await client
       .from("logo_boards")
-      .select("id, is_open, seats, time_slot, play_date, kind")
+      .select("id, is_open, seats, time_slot, play_date, kind, registration_override")
       .eq("bot_deleted", false)
       .eq("id", data.boardId)
       .maybeSingle();
@@ -122,9 +124,7 @@ export const submitLogoEntryFn = createServerFn({ method: "POST" })
     const refusal = boardRefusal(
       {
         ...board,
-        is_open:
-          board.is_open &&
-          !registrationClosed(board.play_date, board.time_slot, await loadTimeSlots()),
+        is_open: registrationIsOpen(board, await loadTimeSlots()),
       },
       entries ?? [],
       data.teamName,
@@ -260,16 +260,25 @@ export const createLogoBoardFn = createServerFn({ method: "POST" })
       await assertSlot(data.timeSlot);
     }
     const { count } = await client.from("logo_boards").select("id", { count: "exact", head: true });
+    let numbersQuery = client.from("logo_boards").select("board_no").eq("kind", data.kind).eq("play_date", data.playDate);
+    numbersQuery = data.timeSlot ? numbersQuery.eq("time_slot", data.timeSlot) : numbersQuery.is("time_slot", null);
+    const { data: numbers, error: numbersError } = await numbersQuery;
+    if (numbersError) throw new Error("Không chọn được số bảng mới.");
+    const { nextBoardNumber } = await import("@/lib/registration/daily-boards");
+    const boardNo = Math.max(data.boardNo, nextBoardNumber(numbers ?? []));
+    const title = data.title.replace(/Bảng\s+\d+\s*$/i, `Bảng ${boardNo}`);
+    const registrationOverride = data.isOpen && registrationClosed(data.playDate, data.timeSlot, await loadTimeSlots());
     const { error } = await client
       .from("logo_boards")
       .insert({
-        title: data.title,
+        title,
         time_slot: data.timeSlot,
         seats: data.seats,
         is_open: data.isOpen,
+        registration_override: registrationOverride,
         sort_order: count ?? 0,
         kind: data.kind,
-        board_no: data.boardNo,
+        board_no: boardNo,
         play_date: data.playDate,
       });
     if (error)
@@ -278,13 +287,14 @@ export const createLogoBoardFn = createServerFn({ method: "POST" })
           ? "Loại phòng, ngày, khung giờ và số bảng này đã có. Chọn số bảng khác."
           : "Không tạo được bảng.",
       );
-    return { ok: true };
+    return { ok: true, boardNo, title };
   });
 
 export const updateLogoBoardFn = createServerFn({ method: "POST" })
   .inputValidator(logoBoardInputSchema.extend({ id: z.string().uuid() }))
   .handler(async ({ data }) => {
     const client = await admin();
+    const registrationOverride = data.isOpen && registrationClosed(data.playDate, data.timeSlot, await loadTimeSlots());
     const { error } = await client
       .from("logo_boards")
       .update({
@@ -292,6 +302,7 @@ export const updateLogoBoardFn = createServerFn({ method: "POST" })
         time_slot: data.timeSlot,
         seats: data.seats,
         is_open: data.isOpen,
+        registration_override: registrationOverride,
         kind: data.kind,
         board_no: data.boardNo,
         play_date: data.playDate,
@@ -338,10 +349,10 @@ export const removeTournamentEntryFn = createServerFn({ method: "POST" })
     const client = await admin();
     const { data: board } = await client
       .from("logo_boards")
-      .select("play_date,time_slot")
+      .select("play_date,time_slot,registration_override")
       .eq("id", data.boardId)
       .single();
-    if (!board || registrationClosed(board.play_date, board.time_slot, await loadTimeSlots()))
+    if (!board || (!board.registration_override && registrationClosed(board.play_date, board.time_slot, await loadTimeSlots())))
       throw new Error("Bảng đã chốt trước giờ bắn 5 phút.");
     const { error } = await client
       .from("registration_teams")

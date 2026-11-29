@@ -458,6 +458,7 @@ export type Database = {
           is_open: boolean
           kind: string
           play_date: string
+          registration_override: boolean
           seats: number
           sort_order: number
           time_slot: string | null
@@ -472,6 +473,7 @@ export type Database = {
           is_open?: boolean
           kind?: string
           play_date?: string
+          registration_override?: boolean
           seats?: number
           sort_order?: number
           time_slot?: string | null
@@ -486,6 +488,7 @@ export type Database = {
           is_open?: boolean
           kind?: string
           play_date?: string
+          registration_override?: boolean
           seats?: number
           sort_order?: number
           time_slot?: string | null

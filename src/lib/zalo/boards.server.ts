@@ -506,9 +506,9 @@ async function teamForEntry(client: Client, e: { id: string; team_name: string; 
   // phòng giải at a standard slot also shows up in that slot's room on the web (logos, live board)
   if (kind === "giai" && (await loadTimeSlots()).some((s) => s.code === slot)) {
     await client.from("team_participations").upsert({ team_id: teamId, collection_id: main.id, generation: main.generation, time_slot: slot }, { onConflict: "team_id,generation,time_slot", ignoreDuplicates: true });
-    const {data: board} = await client.from("logo_boards").select("id,play_date,time_slot,is_open").eq("kind",kind).eq("time_slot",slot).eq("board_no",boardNo).eq("play_date",vnDate()).maybeSingle();
+    const {data: board} = await client.from("logo_boards").select("id,play_date,time_slot,is_open,registration_override").eq("kind",kind).eq("time_slot",slot).eq("board_no",boardNo).eq("play_date",vnDate()).maybeSingle();
     const {registrationClosed} = await import("@/lib/registration/deadline");
-    if (board?.is_open && !registrationClosed(board.play_date,board.time_slot,await loadTimeSlots())) {
+    if (board?.is_open && (board.registration_override || !registrationClosed(board.play_date,board.time_slot,await loadTimeSlots()))) {
       const {error} = await client.from("registration_teams").upsert({board_id:board.id,team_id:teamId},{onConflict:"board_id,team_id",ignoreDuplicates:true});
       if(error) throw new Error(error.message);
     }

@@ -1,5 +1,12 @@
 # Roadmap
 
+## Request 2026-11-29 — admin đóng/mở bảng mọi lúc
+- [x] Admin đóng hoặc mở lại bảng bất cứ lúc nào; mở lại sau giờ chốt cho phép đăng ký/sửa tiếp.
+- [x] Giữ chốt tự động trước 5 phút khi admin chưa mở lại; kiểm tra web, database và bot.
+- [x] Sửa thêm bảng khi số bảng đề xuất đã tồn tại; chọn số tiếp theo và hiển thị đúng tên bảng mới.
+- [x] Thử admin thật trên bảng 10H tạm: đóng làm ẩn link, mở lại nhận logo, xoá đội/bảng thử; 353 kiểm thử và typecheck đạt.
+- [ ] Hướng dẫn cập nhật bot giữ phiên Zalo; publish/cài lại và thử Zalo thật cần thao tác của người dùng.
+
 ## Request 2026-11-29 — /autobang theo khung giờ, đúng 8 phút
 - [x] `/autobang 18H` bật được trước 18:08 và tự gửi mọi bảng 18H ngay từ lúc bật; từ 18:08 trở đi không tự gửi nữa.
 - [x] Cho phép bật/dừng nhiều khung giờ; bảng mới thêm trong khung đã bật cũng được áp dụng; admin dừng bất kỳ lúc nào.

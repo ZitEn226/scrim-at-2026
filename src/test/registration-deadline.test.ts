@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { registrationClosed, registrationDeadline } from "@/lib/registration/deadline";
+import { registrationClosed, registrationDeadline, registrationIsOpen } from "@/lib/registration/deadline";
 import { DEFAULT_TIME_SLOTS } from "@/lib/time-slots/time-slots";
 
 describe("registration closes 5 minutes before configured start in Vietnam", () => {
@@ -15,5 +15,12 @@ describe("registration closes 5 minutes before configured start in Vietnam", () 
   });
   it("new admin-defined slots use the same 5-minute rule", () => {
     expect(registrationDeadline("2026-11-27", "9H", [{ code: "9H", start: "09:10", end: "11:00" }])).toBe(Date.parse("2026-11-27T09:05:00+07:00"));
+  });
+  it("only an explicit admin reopen overrides the elapsed cutoff", () => {
+    const board = { is_open: true, registration_override: false, play_date: "2026-11-27", time_slot: "10H" };
+    const afterCutoff = Date.parse("2026-11-27T10:30:00+07:00");
+    expect(registrationIsOpen(board, DEFAULT_TIME_SLOTS, afterCutoff)).toBe(false);
+    expect(registrationIsOpen({ ...board, registration_override: true }, DEFAULT_TIME_SLOTS, afterCutoff)).toBe(true);
+    expect(registrationIsOpen({ ...board, is_open: false, registration_override: true }, DEFAULT_TIME_SLOTS, afterCutoff)).toBe(false);
   });
 });

@@ -13,7 +13,7 @@ export async function assertTeamRegistrationEditable(
   if (!memberships?.length) return;
   const { data: boards, error } = await client
     .from("logo_boards")
-    .select("play_date,time_slot")
+    .select("play_date,time_slot,registration_override")
     .in(
       "id",
       memberships.map((m) => m.board_id),
@@ -22,7 +22,7 @@ export async function assertTeamRegistrationEditable(
   const slots = await loadTimeSlots();
   const today = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
   if (
-    boards?.some((b) => b.play_date >= today && registrationClosed(b.play_date, b.time_slot, slots))
+    boards?.some((b) => b.play_date >= today && !b.registration_override && registrationClosed(b.play_date, b.time_slot, slots))
   ) {
     throw new Error("Bảng đã khóa logo, tên team và code tên trước giờ bắn 5 phút.");
   }

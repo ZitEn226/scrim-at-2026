@@ -391,7 +391,7 @@ export const joinTournamentBoardFn = createServerFn({ method: "POST" })
     if (!board) throw new Error("Không tìm thấy bảng giải.");
     const { registrationClosed } = await import("@/lib/registration/deadline");
     const { loadTimeSlots } = await import("@/lib/time-slots/time-slots.functions");
-    if (!board.is_open || registrationClosed(board.play_date, board.time_slot, await loadTimeSlots())) throw new Error("Bảng đã đóng trước giờ bắn 5 phút.");
+    if (!board.is_open || (!board.registration_override && registrationClosed(board.play_date, board.time_slot, await loadTimeSlots()))) throw new Error("Bảng đã đóng trước giờ bắn 5 phút.");
     const result = await client.rpc("select_tournament_board", { p_team: row.id, p_board: board.id, p_join: data.join });
     if (result.error) throw new Error(result.error.message);
     // Keep the existing slot aggregate for Live identity, without collapsing the registration board roster.

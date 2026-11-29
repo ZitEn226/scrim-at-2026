@@ -52,7 +52,7 @@ export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKin
 
   const addBoard = (slot: string, boards: Board[]) => run(`add-${slot}`, async () => {
     const boardNo = nextBoardNumber(boards);
-    await createLogoBoardFn({ data: {
+    const result = await createLogoBoardFn({ data: {
       title: `${slot} ${kind === "giai" ? "PG" : "PT"} - Bảng ${boardNo}`,
       timeSlot: slot,
       seats: kind === "giai" ? 15 : 12,
@@ -61,12 +61,13 @@ export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKin
       boardNo,
       playDate,
     } });
-  }, `Đã thêm B${nextBoardNumber(boards)} cho ${slot}.`);
+    toast.success(`Đã thêm B${result.boardNo} cho ${slot}.`);
+  });
 
   const toggle = (b: Board) => run(b.id, () => updateLogoBoardFn({ data: {
     id: b.id, title: b.title, timeSlot: b.timeSlot, seats: b.seats,
     isOpen: !b.isOpen, kind: b.kind, boardNo: b.boardNo, playDate: b.playDate,
-  } }));
+  } }), b.isOpen ? `Đã đóng B${b.boardNo}.` : `Đã mở B${b.boardNo}; người chơi có thể đăng ký.`);
 
   const zip = (b: Board) => run(`zip-${b.id}`, async () => {
     const { renderRoomLogo, roomLogoFileName } = await import("@/lib/live-match/room-logos");
@@ -115,7 +116,7 @@ export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKin
       </div>
       <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card/40 px-4 py-3 text-sm">
         <span><b>B1 cố định mỗi ngày.</b> Chỉ cần thêm B2, B3 khi bảng đầu gần đủ.</span>
-        <span className="text-xs text-muted-foreground">Khóa đăng ký trước giờ bắn 5 phút</span>
+        <span className="text-xs text-muted-foreground">Tự chốt trước 5 phút · Admin đóng/mở lại bất cứ lúc nào</span>
       </div>
       {q.isLoading && <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" /> Đang tải…</p>}
       <div className="grid gap-4 xl:grid-cols-2">
@@ -135,7 +136,7 @@ export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKin
                         <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" />
                         <span className="font-display text-lg font-bold">B{b.boardNo}</span>
                         <span className="text-sm text-muted-foreground">{b.count}/{b.seats} team</span>
-                        <span className={`ms-auto text-xs ${b.isOpen ? "text-primary" : "text-destructive"}`}>{b.isOpen ? "Đang nhận" : "Đã đóng"}</span>
+                        <span className={`ms-auto text-xs ${b.isOpen ? "text-primary" : "text-destructive"}`}>{b.isOpen ? (b.registrationOverride ? "Admin đã mở lại" : "Đang nhận") : "Đã đóng"}</span>
                       </summary>
                       <div className="border-t border-border p-3">
                         <div className="mb-3 flex flex-wrap gap-2">

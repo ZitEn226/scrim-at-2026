@@ -19,3 +19,20 @@ export function registrationClosed(
   const at = registrationDeadline(day, slot, slots);
   return at !== null && now >= at;
 }
+
+/** The normal cutoff always wins unless an admin explicitly reopened this board. */
+export function registrationIsOpen(
+  board: {
+    is_open: boolean;
+    registration_override: boolean;
+    play_date: string;
+    time_slot: string | null;
+  },
+  slots: TimeSlotDef[],
+  now = Date.now(),
+) {
+  return board.is_open && (
+    board.registration_override ||
+    !registrationClosed(board.play_date, board.time_slot, slots, now)
+  );
+}

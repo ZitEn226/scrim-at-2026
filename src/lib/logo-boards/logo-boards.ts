@@ -46,6 +46,7 @@ export interface LogoBoard {
   kind: "giai" | "thuong";
   boardNo: number;
   playDate: string;
+  registrationOverride: boolean;
 }
 export interface LogoEntry {
   id: string;

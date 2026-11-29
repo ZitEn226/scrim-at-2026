@@ -92,6 +92,13 @@
       "when": 1795947787402,
       "tag": "0012_auto_board_slot_windows",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795949826263,
+      "tag": "0013_admin_reopen_registration_boards",
+      "breakpoints": true
     }
   ]
 }

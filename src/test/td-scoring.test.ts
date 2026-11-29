@@ -110,6 +110,9 @@ describe("Champion Rush (CPR)", () => {
   it("reads a custom CPR target together with the existing /td options", async () => {
     const { parseTdOptions } = await import("@/lib/scoring/td");
     expect(parseTdOptions("/td 1234567890 cpr55").cpr).toBe(55);
+    expect(parseTdOptions("/td 1234567890 cpr60").cpr).toBe(60);
+    expect(parseTdOptions("/td 1234567890 cpr70").cpr).toBe(70);
+    expect(parseTdOptions("/td 1234567890 cpr120").cpr).toBe(120);
     expect(parseTdOptions("/td 1234567890 CPR 80 hqua xoa1,2")).toMatchObject({ cpr: 80, daysBack: 1, drop: [1, 2] });
     expect(parseTdOptions("/td 1234567890").cpr).toBeNull();
   });

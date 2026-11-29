@@ -28,7 +28,7 @@ export type BoardTemplates = Record<BoardKind, BoardTemplate>;
 
 export const DEFAULT_TEMPLATES: BoardTemplates = {
   giai: { price: 25, title: "👑 PHÒNG GIẢI AT 👑", fee: "25K/TEAM", prizes: ["130K", "50K", "25K"], caster: "BLV", extra: "🖼️ LOGO | 🔑 CODE TÊN", seats: 15, slots: "" },
-  thuong: { price: 8, title: "🎮 PHÒNG THƯỜNG AT 🎮", fee: "8K/TEAM", prizes: ["50K", "16K", "8K"], caster: "BLV", extra: "🖼️ LOGO | 🔑 CODE TÊN", seats: 15, slots: "" },
+  thuong: { price: 8, title: "🎮 PHÒNG THƯỜNG AT 🎮", fee: "8K/TEAM", prizes: ["50K", "16K", "8K"], caster: "BLV", extra: "🖼️ LOGO | 🔑 CODE TÊN", seats: 12, slots: "" },
 };
 
 export interface RegisterCommand {

@@ -37,6 +37,13 @@ describe("board message", () => {
 });
 
 describe("seats and IDs", () => {
+  it("defaults tournament rooms to 15 teams and regular rooms to 12 teams", () => {
+    expect(DEFAULT_TEMPLATES.giai.seats).toBe(15);
+    expect(DEFAULT_TEMPLATES.thuong.seats).toBe(12);
+    const regular = boardMessage({ ...DEFAULT_TEMPLATES.thuong, time_slot: "20H", board_no: 1, group_link: "" }, []);
+    expect(regular.split("\n")).toContain("1️⃣2️⃣");
+    expect(regular.split("\n")).not.toContain("1️⃣3️⃣");
+  });
   it("takes the lowest free seat, null when full", () => {
     expect(freeSeat(15, [1, 2, 4])).toBe(3);
     expect(freeSeat(2, [1, 2])).toBeNull();

@@ -10,7 +10,7 @@ import { teamKey } from "@/lib/live-match/standings";
 import { loadTimeSlots } from "@/lib/time-slots/time-slots.functions";
 import { hashTeamKey, randomTeamKey } from "@/lib/live-match/team-sharing";
 import { registrationGuidance } from "./registration-guidance";
-import { boardHasNotEnded, boardReleased, missingReminderBucket, parseBoardSelection } from "./board-selection";
+import { automaticReleaseSlot, boardHasNotEnded, boardReleased, missingReminderBucket, parseBoardSelection } from "./board-selection";
 import type { WelcomeMessage } from "../../../zalo-bot/welcome.mjs";
 
 import { acceptsBoardControl, acceptsRegistration, approvedMessage, boardIsFull, boardMessage, cancelMatches, parseCancelCommand, parseDeleteSlotCommand, parseReplacementCommand, parseVirtualCommand, freeSeat, KIND_LABEL, memberCode, parseRegisterCommand, parseTemplates, planRealRegistration, slotClock, slotMinutes, type BoardKind, type BoardTemplates, type BoxRole } from "./boards";
@@ -342,9 +342,12 @@ export async function bulkBoardCommand(client: Client, settings: Settings, group
 export async function automaticBoardWork(client: Client, settings: Settings) {
   await (await import("@/lib/registration/daily-boards.server")).ensureDailyBoards(client);
   const slots = await loadTimeSlots();
-  const { data: registrations } = await client.from("logo_boards").select("kind,time_slot,board_no,play_date").eq("play_date", vnDate()).eq("bot_deleted", false).order("board_no").limit(500);
+  const today = vnDate();
+  const releaseSlot = automaticReleaseSlot(today, slots);
+  if (!releaseSlot) return;
+  const { data: registrations } = await client.from("logo_boards").select("kind,time_slot,board_no,play_date").eq("play_date", today).eq("bot_deleted", false).order("board_no").limit(500);
   for (const r of registrations ?? []) {
-    if (!r.time_slot || (r.kind !== "giai" && r.kind !== "thuong") || !boardReleased({ play_date: r.play_date, time_slot: r.time_slot }, slots)) continue;
+    if (!r.time_slot || r.time_slot !== releaseSlot || (r.kind !== "giai" && r.kind !== "thuong") || !boardReleased({ play_date: r.play_date, time_slot: r.time_slot }, slots)) continue;
     const b = await getOrCreateBoard(client, templatesOf(settings), r.play_date, r.kind, r.time_slot, r.board_no);
     if (b.auto_posted_at) continue;
     const { error } = await client.rpc("queue_automatic_board", { p_board: b.id });

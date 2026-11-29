@@ -10,7 +10,7 @@ export function dailyBoardRows(slots: TimeSlotDef[], playDate: string) {
       time_slot: slot.code,
       board_no: 1,
       play_date: playDate,
-      seats: 15,
+      seats: kind === "giai" ? 15 : 12,
       is_open: true,
       sort_order: index,
     })),

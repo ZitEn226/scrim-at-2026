@@ -44,3 +44,13 @@ export function boardReleased(b: { play_date: string; time_slot: string }, slots
   const at = boardReleaseAt(b.play_date, b.time_slot, slots);
   return at !== null && now >= at && boardHasNotEnded(b, slots, now);
 }
+
+/** Only the newest due slot may auto-post; missed older slots must never be backfilled later. */
+export function automaticReleaseSlot(day: string, slots: TimeSlotDef[], now = Date.now()): string | null {
+  let latest: { code: string; at: number } | null = null;
+  for (const slot of slots) {
+    const at = boardReleaseAt(day, slot.code, slots);
+    if (at !== null && at <= now && (!latest || at > latest.at)) latest = { code: slot.code, at };
+  }
+  return latest?.code ?? null;
+}

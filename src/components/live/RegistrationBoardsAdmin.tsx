@@ -55,7 +55,7 @@ export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKin
     await createLogoBoardFn({ data: {
       title: `${slot} ${kind === "giai" ? "PG" : "PT"} - Bảng ${boardNo}`,
       timeSlot: slot,
-      seats: 15,
+      seats: kind === "giai" ? 15 : 12,
       isOpen: true,
       kind,
       boardNo,

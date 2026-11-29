@@ -1,5 +1,11 @@
 # Roadmap
 
+## Request 2026-11-29 — sửa /guiall và lịch chạy bảng
+- [x] `/guiall 18h` chỉ gửi bảng 18H; không gửi kèm 15H.
+- [x] Chặn phần chạy bảng tự động gửi bù khung cũ khi đã tới lượt khung kế tiếp; giữ nguyên toàn bộ tính điểm.
+- [x] Mặc định phòng thường 12 team, phòng giải 15 team ở mọi nơi tạo bảng; cập nhật bảng hôm nay khi không có team quá vị trí 12.
+- [x] 349 kiểm thử đạt; thử bảng 15H giả lập không tạo bảng/xếp gửi lại và đã dọn dữ liệu thử.
+
 ## Request 2026-11-29 — bảng LIVE trong trận cập nhật liên tục
 - [x] Giữ bảng 15 đội hiện 30 giây và đặt nhịp kiểm tra dữ liệu 0,1 giây.
 - [x] Kill mới đổi số và bật hiệu ứng; đội bị loại hiện ELIMINATED và tối hàng; top 1 sáng nhất.

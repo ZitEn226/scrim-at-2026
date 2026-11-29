@@ -1,9 +1,10 @@
 import { expect, it } from "vitest";
 import { DEFAULT_TEMPLATES } from "@/lib/zalo/boards";
-import { boardHasNotEnded, boardReleaseAt, boardReleased, missingReminderBucket, parseBoardSelection } from "@/lib/zalo/board-selection";
+import { automaticReleaseSlot, boardHasNotEnded, boardReleaseAt, boardReleased, missingReminderBucket, parseBoardSelection } from "@/lib/zalo/board-selection";
 const slots = [{ code: "10H", start: "10:00", end: "12:00" }, { code: "23H40", start: "23:40", end: "01:30" }];
 it("selects both room kinds for a whole slot or all slots", () => {
   expect(parseBoardSelection("/guiall 10h", DEFAULT_TEMPLATES)).toEqual({ type: "slot", slot: "10H" });
+  expect(parseBoardSelection("/guiall 18h", DEFAULT_TEMPLATES)).toEqual({ type: "slot", slot: "18H" });
   expect(parseBoardSelection("/guiall all", DEFAULT_TEMPLATES)).toEqual({ type: "all" });
 });
 it("parses every explicit deletion target without guessing a missing board", () => {
@@ -36,4 +37,11 @@ it("releases 13H at 10:08 and 15H at 13:08, keeping a 20H registration silent ea
   expect(boardReleased({ play_date: "2026-11-29", time_slot: "20H" }, schedule, Date.parse("2026-11-29T10:30:00+07:00"))).toBe(false);
   expect(boardReleased({ play_date: "2026-11-29", time_slot: "13H" }, schedule, Date.parse("2026-11-29T10:07:59+07:00"))).toBe(false);
   expect(boardReleased({ play_date: "2026-11-29", time_slot: "13H" }, schedule, Date.parse("2026-11-29T10:08:00+07:00"))).toBe(true);
+});
+it("auto-posts only 18H after 15:08 instead of backfilling the missed 15H board", () => {
+  const schedule = [...slots, { code: "13H", start: "13:00", end: "15:00" }, { code: "15H", start: "15:00", end: "17:00" }, { code: "18H", start: "17:00", end: "19:40" }, { code: "20H", start: "20:00", end: "21:30" }];
+  expect(automaticReleaseSlot("2026-11-29", schedule, Date.parse("2026-11-29T13:08:00+07:00"))).toBe("15H");
+  expect(automaticReleaseSlot("2026-11-29", schedule, Date.parse("2026-11-29T15:07:59+07:00"))).toBe("15H");
+  expect(automaticReleaseSlot("2026-11-29", schedule, Date.parse("2026-11-29T15:08:00+07:00"))).toBe("18H");
+  expect(automaticReleaseSlot("2026-11-29", schedule, Date.parse("2026-11-29T15:54:00+07:00"))).toBe("18H");
 });

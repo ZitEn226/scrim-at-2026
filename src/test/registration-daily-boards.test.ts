@@ -16,6 +16,11 @@ describe("daily registration boards", () => {
       }
     }
   });
+  it("defaults tournament boards to 15 teams and regular boards to 12 teams", () => {
+    const rows = dailyBoardRows(slots, "2026-11-29");
+    expect(rows.filter((r) => r.kind === "giai").every((r) => r.seats === 15)).toBe(true);
+    expect(rows.filter((r) => r.kind === "thuong").every((r) => r.seats === 12)).toBe(true);
+  });
   it("keeps each day's boards separate", () => {
     expect(dailyBoardRows(slots, "2026-11-27").map((r) => r.play_date))
       .toEqual(Array(4).fill("2026-11-27"));

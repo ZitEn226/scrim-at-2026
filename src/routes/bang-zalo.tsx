@@ -310,9 +310,10 @@ function Members({ members, total }: { members: PanelData["members"]; total: num
 
 function Commands() {
   const rows: [string, string][] = [
-    ["Reply bill: AT 13H B1 25K", "Admin: xếp team ngay. Bảng chỉ tự gửi sau khi bật /autobang; nếu chưa tới giờ phát thì chờ khung trước bắt đầu được 8 phút."],
-    ["/autobang 18H B1 25K, 20H B2 8K", "Admin, box lệnh: bật tự gửi một hoặc nhiều bảng, ghi rõ giờ + bảng + giá/loại phòng. Bảng chưa bật không tự gửi."],
-    ["/stopautobang", "Admin, box lệnh: dừng tự gửi tất cả bảng hôm nay; có thể ghi danh sách bảng phía sau để chỉ dừng các bảng đó."],
+    ["Reply bill: AT 13H B1 25K", "Admin: xếp team ngay. Bảng chỉ tự gửi nếu khung đã bật /autobang và chưa qua mốc tên khung +8 phút."],
+    ["/autobang 18H · /autobang 18H,20H", "Admin, box lệnh: gửi ngay mọi bảng của một hoặc nhiều khung từ lúc bật; 18H tự dừng từ 18:08. Bảng thêm sau cũng được áp dụng."],
+    ["/stopautobang", "Admin, box lệnh: dừng tự gửi mọi khung hôm nay; /stopautobang 18H,20H chỉ dừng các khung được chọn."],
+    ["/them AT,VCA,BCE", "Admin trong box ID-MK: thêm nhiều team thật theo giờ/bảng/loại phòng của box. Hoặc gõ /them AT,VCA,BCE 20H B2 8K để chọn bảng rõ ràng."],
     ["Reply /huy · /huy 13H B1", "Admin, trong box chính: trả lời tin của người chơi để huỷ slot hôm nay của người đó. Có nhiều slot thì ghi rõ giờ/bảng; cũng có thể ghi giá hoặc tên team, VD /huy AT 20H 8K."],
     ["/bang 13H B1 25K", "Admin: gửi lại bảng đó vào box đang chat."],
     ["/xoabang 10H B1 25K, 13H B2 25K", "Admin, box chính/box lệnh: xoá một hoặc nhiều bảng hôm nay, không xoá hồ sơ đội hoặc box Zalo."],

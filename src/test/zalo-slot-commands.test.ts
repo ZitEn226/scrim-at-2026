@@ -6,6 +6,7 @@ import {
   boardMessage,
   DEFAULT_TEMPLATES,
   parseDeleteSlotCommand,
+  parseManualTeamsCommand,
   parseReplacementCommand,
   parseVirtualCommand,
   planRealRegistration,
@@ -43,6 +44,20 @@ describe("replace, delete and virtual-slot command parsing", () => {
   });
   it("rejects an unknown room price", () => {
     expect(parseVirtualCommand("/slotao AT,VCA 13H B1 30K")).toBeNull();
+  });
+});
+
+describe("admin adds several real teams with /them", () => {
+  it("inherits slot, board and room kind from the configured ID-password box", () => {
+    expect(parseManualTeamsCommand("/them AT,VCA,BCE", DEFAULT_TEMPLATES, { slot: "18H", boardNo: 2, kind: "thuong" })).toEqual({ teams: ["AT", "VCA", "BCE"], slot: "18H", boardNo: 2, kind: "thuong" });
+  });
+  it("accepts an explicit target and comma-separated team names containing spaces", () => {
+    expect(parseManualTeamsCommand("/thêm AT, KID LÕ, QDN ESP 20H B2 8K")).toEqual({ teams: ["AT", "KID LÕ", "QDN ESP"], slot: "20H", boardNo: 2, kind: "thuong" });
+  });
+  it("requires a target outside a room box and rejects duplicate names", () => {
+    expect(parseManualTeamsCommand("/them AT,VCA")).toBeNull();
+    expect(parseManualTeamsCommand("/them AT,at 20H B2 8K")).toBeNull();
+    expect(parseManualTeamsCommand("/them AT,VCA 20H B2 30K")).toBeNull();
   });
 });
 

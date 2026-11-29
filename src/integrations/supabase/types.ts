@@ -38,6 +38,33 @@ export type Database = {
         }
         Relationships: []
       }
+      auto_board_slots: {
+        Row: {
+          created_at: string
+          enabled: boolean
+          id: string
+          play_date: string
+          time_slot: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          play_date: string
+          time_slot: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          play_date?: string
+          time_slot?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       bank_transactions: {
         Row: {
           admin_notified_at: string | null

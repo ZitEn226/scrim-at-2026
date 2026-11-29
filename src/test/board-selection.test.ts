@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { DEFAULT_TEMPLATES } from "@/lib/zalo/boards";
-import { automaticReleaseSlot, boardAutoPostReady, boardHasNotEnded, boardReleaseAt, boardReleased, missingReminderBucket, parseBoardSelection } from "@/lib/zalo/board-selection";
+import { autoSlotActive, boardHasNotEnded, missingReminderBucket, parseAutoSlotsCommand, parseBoardSelection } from "@/lib/zalo/board-selection";
 const slots = [{ code: "10H", start: "10:00", end: "12:00" }, { code: "23H40", start: "23:40", end: "01:30" }];
 it("selects both room kinds for a whole slot or all slots", () => {
   expect(parseBoardSelection("/guiall 10h", DEFAULT_TEMPLATES)).toEqual({ type: "slot", slot: "10H" });
@@ -30,37 +30,18 @@ it("reminds every five minutes from one hour before, stopping at the five-minute
   expect(missingReminderBucket("2026-11-29", "10H", slots, "2026-11-29T09:00:01+07:00", at("09:05:00"))).toBe(at("09:05:00"));
   expect(missingReminderBucket("2026-11-29", "10H", slots, null, at("09:55:00"))).toBeNull();
 });
-it("releases 13H at 10:08 and 15H at 13:08, keeping a 20H registration silent earlier", () => {
-  const schedule = [...slots, { code: "13H", start: "13:00", end: "15:00" }, { code: "15H", start: "15:00", end: "17:00" }, { code: "20H", start: "20:00", end: "21:30" }];
-  expect(boardReleaseAt("2026-11-29", "13H", schedule)).toBe(Date.parse("2026-11-29T10:08:00+07:00"));
-  expect(boardReleaseAt("2026-11-29", "15H", schedule)).toBe(Date.parse("2026-11-29T13:08:00+07:00"));
-  expect(boardReleased({ play_date: "2026-11-29", time_slot: "20H" }, schedule, Date.parse("2026-11-29T10:30:00+07:00"))).toBe(false);
-  expect(boardReleased({ play_date: "2026-11-29", time_slot: "13H" }, schedule, Date.parse("2026-11-29T10:07:59+07:00"))).toBe(false);
-  expect(boardReleased({ play_date: "2026-11-29", time_slot: "13H" }, schedule, Date.parse("2026-11-29T10:08:00+07:00"))).toBe(true);
+it("parses one or several auto slots, with commas or spaces", () => {
+  expect(parseAutoSlotsCommand("/autobang 18h")).toEqual(["18H"]);
+  expect(parseAutoSlotsCommand("/autobang 18H,20h,23h40")).toEqual(["18H", "20H", "23H40"]);
+  expect(parseAutoSlotsCommand("/stopautobang 18H 20H 18H")).toEqual(["18H", "20H"]);
+  expect(parseAutoSlotsCommand("/autobang 18H B1 25K")).toBeNull();
 });
-it("auto-posts only 18H after 15:08 instead of backfilling the missed 15H board", () => {
-  const schedule = [...slots, { code: "13H", start: "13:00", end: "15:00" }, { code: "15H", start: "15:00", end: "17:00" }, { code: "18H", start: "17:00", end: "19:40" }, { code: "20H", start: "20:00", end: "21:30" }];
-  expect(automaticReleaseSlot("2026-11-29", schedule, Date.parse("2026-11-29T13:08:00+07:00"))).toBe("15H");
-  expect(automaticReleaseSlot("2026-11-29", schedule, Date.parse("2026-11-29T15:07:59+07:00"))).toBe("15H");
-  expect(automaticReleaseSlot("2026-11-29", schedule, Date.parse("2026-11-29T15:08:00+07:00"))).toBe("18H");
-  expect(automaticReleaseSlot("2026-11-29", schedule, Date.parse("2026-11-29T15:54:00+07:00"))).toBe("18H");
-});
-it("requires exact slot, board and room kind for /autobang, including several boards", () => {
-  expect(parseBoardSelection("/autobang 18H B1 25K", DEFAULT_TEMPLATES, true)).toEqual({ type: "boards", boards: [{ slot: "18H", boardNo: 1, kind: "giai" }] });
-  expect(parseBoardSelection("/autobang 18H B1 25K, 20H B2 8K, 23H40 B3 25K", DEFAULT_TEMPLATES, true)).toEqual({ type: "boards", boards: [
-    { slot: "18H", boardNo: 1, kind: "giai" },
-    { slot: "20H", boardNo: 2, kind: "thuong" },
-    { slot: "23H40", boardNo: 3, kind: "giai" },
-  ] });
-  expect(parseBoardSelection("/autobang 18H", DEFAULT_TEMPLATES, true)).toBeNull();
-  expect(parseBoardSelection("/autobang 18H B1", DEFAULT_TEMPLATES, true)).toBeNull();
-});
-it("never auto-posts a board unless that board is enabled and its release time has arrived", () => {
-  const schedule = [...slots, { code: "13H", start: "13:00", end: "15:00" }];
-  const atRelease = Date.parse("2026-11-29T10:08:00+07:00");
-  const disabled = { play_date: "2026-11-29", time_slot: "13H", auto_board_enabled: false };
-  const enabled = { ...disabled, auto_board_enabled: true };
-  expect(boardAutoPostReady(disabled, schedule, atRelease)).toBe(false);
-  expect(boardAutoPostReady(enabled, schedule, atRelease - 1)).toBe(false);
-  expect(boardAutoPostReady(enabled, schedule, atRelease)).toBe(true);
+it("starts auto as soon as admin enables it and stops at the slot code's named time plus eight minutes", () => {
+  const schedule = [...slots, { code: "18H", start: "17:00", end: "19:40" }, { code: "20H", start: "20:00", end: "21:30" }];
+  const at = (time: string) => Date.parse(`2026-11-29T${time}+07:00`);
+  expect(autoSlotActive("2026-11-29", "18H", schedule, at("16:00:00"))).toBe(true);
+  expect(autoSlotActive("2026-11-29", "18H", schedule, at("18:00:00"))).toBe(true);
+  expect(autoSlotActive("2026-11-29", "18H", schedule, at("18:07:59"))).toBe(true);
+  expect(autoSlotActive("2026-11-29", "18H", schedule, at("18:08:00"))).toBe(false);
+  expect(autoSlotActive("2026-11-29", "20H", schedule, at("20:08:00"))).toBe(false);
 });

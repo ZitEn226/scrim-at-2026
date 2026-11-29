@@ -142,6 +142,8 @@ export const Route = createFileRoute("/api/public/zalo-bot/$action")({
               return json(await boards.deleteSlotByCommand(client, settings, z.object({ groupId: gid, text: z.string().min(1).max(200) }).parse(body)));
             case "virtual-slots":
               return json(await boards.virtualSlotsFromCommand(client, settings, z.object({ groupId: gid, text: z.string().min(1).max(300) }).parse(body)));
+            case "them":
+              return json(await boards.addTeamsFromCommand(client, settings, z.object({ groupId: gid, text: z.string().min(1).max(1000) }).parse(body)));
             case "bang":
               return json(await boards.broadcastBoardByCommand(client, settings, gid.parse(body["groupId"]), z.string().max(80).parse(body["text"])));
             case "guiall":

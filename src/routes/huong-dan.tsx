@@ -152,7 +152,8 @@ const chapters: { id: string; title: string; steps: string[] }[] = [
   ] },
   { id: "lenh", title: "14 · Toàn bộ lệnh của bot", steps: [
     "Reply bill: AT 13H B1 25K — admin, trong box chính hoặc box lệnh: xếp team ngay. Không có bảng nào tự gửi nếu chưa bật /autobang cho đúng bảng đó.",
-    "/autobang 18H B1 25K — admin, trong box lệnh: bật tự gửi đúng giờ + bảng + loại phòng; có thể liệt kê nhiều bảng bằng dấu phẩy. /stopautobang — dừng tất cả; ghi danh sách phía sau để dừng từng bảng.",
+    "/autobang 18H — admin bật lúc nào trước 18:08 cũng được: bot gửi ngay mọi bảng 18H từ lúc bật và tự dừng từ 18:08; bảng thêm sau cũng được áp dụng. /autobang 18H,20H,23H40 — bật nhiều khung. /stopautobang — dừng tất cả bất kỳ lúc nào; thêm danh sách khung để dừng từng khung.",
+    "/them AT,VCA,BCE — admin trong box ID-MK: thêm nhiều team thật theo giờ/bảng/loại phòng đã gắn với box. Có thể gõ /them AT,VCA,BCE 20H B2 8K để chọn bảng rõ ràng.",
     "Reply /huy — admin, trong box chính: huỷ slot hôm nay của tài khoản được reply. Có nhiều slot thì gõ /huy 13H B1; có thể lọc thêm bằng giá hoặc tên team, ví dụ /huy AT 20H 8K.",
     "/boxlenh — admin: đặt box đang chat làm box lệnh; /bang 13H B1 25K từ box này gửi bảng tới tất cả box chính.",
     "/xoabang 10H B1 25K, 13H B2 25K — xoá một/nhiều bảng hôm nay, giữ box Zalo và hồ sơ đội.",

@@ -1,8 +1,18 @@
 # Roadmap
 
+## Request 2026-11-29 — /autobang theo khung giờ, đúng 8 phút
+- [x] `/autobang 18H` bật được trước 18:08 và tự gửi mọi bảng 18H ngay từ lúc bật; từ 18:08 trở đi không tự gửi nữa.
+- [x] Cho phép bật/dừng nhiều khung giờ; bảng mới thêm trong khung đã bật cũng được áp dụng; admin dừng bất kỳ lúc nào.
+- [x] Giữ /them, gửi tay và tính điểm; thử 6 bảng trên hai khung tạm, bảng thêm muộn, dừng riêng/tất cả và chặn lượt chờ sau mốc.
+
+## Request 2026-11-29 — /them nhiều team
+- [x] `/them A,B,C` trong box ID-MK dùng giờ/bảng/loại phòng của box; hỗ trợ ghi đủ giờ/bảng/giá trong lệnh.
+- [x] Thêm nhiều team thật cùng lúc, chặn trùng và vượt sức chứa; giữ quy tắc chỉ tự phát bảng khi đã /autobang.
+- [x] Cập nhật hướng dẫn, kiểm thử và thử lệnh qua API bot bằng dữ liệu tạm đã dọn.
+
 ## Request 2026-11-29 — /autobang và /stopautobang
-- [x] Mọi bảng mặc định không tự gửi; chỉ bảng được bật bằng `/autobang GIỜ BẢNG LOẠI PHÒNG` mới phát tự động.
-- [x] Cho phép một lệnh bật/dừng nhiều bảng; `/stopautobang` không tham số dừng tất cả, chặn cả lượt tự động đang chờ.
+- [x] Mọi bảng mặc định không tự gửi; thêm lệnh bật/dừng và chặn cả lượt tự động đang chờ.
+- [x] Đã nâng lên công tắc theo khung giờ, nhiều khung và mốc +8 phút ở mục mới nhất.
 - [x] Giữ `/bang` và `/guiall` gửi tay; cập nhật hướng dẫn, 351 kiểm thử đạt và thử hai lệnh qua API bot bằng bảng tạm đã dọn.
 - [ ] Xuất bản, cài lại bot và thử hai lệnh trong Zalo thật — cần máy và tài khoản Zalo của người dùng.
 
@@ -35,7 +45,7 @@
 - [x] Đăng ký logo một bảng, cho chuyển/xoá an toàn trước hạn.
 - [x] Giữ 42 ảnh HUB PIC nguyên từng byte; chỉ căn đường chia MapTeamBG, giữ tên/kích thước cả 43 ảnh. Bộ ZIP tải ở quản trị.
 - [x] Khung avatar tròn dùng chung ảnh cho LIVE/web/bot, lấy nét viền từ HUB PIC gốc.
-- [x] Slot tương lai lên âm thầm; tự gửi bảng kế tiếp sau 8 phút từ giờ bắt đầu khung trước (10:08 → 13H; 13:08 → 15H), cả giải/thường.
+- [x] Lịch gửi tự động sau đã được thay bằng `/autobang` theo khung: gửi ngay khi bật và dừng tại mốc tên khung +8 phút.
 - [x] Nhắc đúng người thiếu thông tin mỗi 5 phút trong giờ trước trận, dừng khi chốt.
 - [x] Kiểm thử quy tắc; thử web tải B2 có 11 đội, chuyển/xoá đăng ký, chặn ID trùng và mã sửa sai; thử xoá hai bảng bằng API bot, dọn bảng thử.
 - [ ] Xuất bản, cài lại bot và xác nhận gửi bảng/ZIP/tag trong Zalo thật — cần máy và tài khoản Zalo của người dùng.

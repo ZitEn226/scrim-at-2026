@@ -1,5 +1,5 @@
 import { normalizeSlot, parseBoxCommand, type BoardTemplates } from "./boards";
-import type { TimeSlotDef } from "@/lib/time-slots/time-slots";
+import { codeStart, type TimeSlotDef } from "@/lib/time-slots/time-slots";
 
 export type BoardSelection = { type: "all" } | { type: "slot"; slot: string } | { type: "boards"; boards: { slot: string; boardNo: number; kind: string }[] };
 export function parseBoardSelection(text: string, templates: BoardTemplates, exact = false): BoardSelection | null {
@@ -31,31 +31,20 @@ export function missingReminderBucket(day: string, slot: string, slots: TimeSlot
   return last && Date.parse(last) >= bucket ? null : bucket;
 }
 
-/** A future board is released eight minutes after the immediately preceding configured start. */
-export function boardReleaseAt(day: string, code: string, slots: TimeSlotDef[]): number | null {
-  const ordered = [...slots].sort((a, b) => a.start.localeCompare(b.start));
-  const index = ordered.findIndex((s) => s.code === code);
-  if (index < 0) return null;
-  const previous = ordered[index - 1] ?? ordered[ordered.length - 1];
-  if (!previous) return null;
-  return Date.parse(`${day}T${previous.start}:00+07:00`) - (index === 0 ? 86_400_000 : 0) + 8 * 60_000;
-}
-export function boardReleased(b: { play_date: string; time_slot: string }, slots: TimeSlotDef[], now = Date.now()) {
-  const at = boardReleaseAt(b.play_date, b.time_slot, slots);
-  return at !== null && now >= at && boardHasNotEnded(b, slots, now);
+/** /autobang 18H,20H or /stopautobang 18H 20H — one switch for every board of each slot. */
+export function parseAutoSlotsCommand(text: string): string[] | null {
+  const value = text.replace(/^\/(?:autobang|stopautobang)\s*/i, "").trim();
+  if (!value) return null;
+  const tokens = value.split(/[\s,]+/).filter(Boolean);
+  if (!tokens.length || tokens.length > 30) return null;
+  const slots = tokens.map((token) => normalizeSlot(token));
+  if (slots.some((slot) => slot === null)) return null;
+  return [...new Set(slots.filter((slot): slot is string => slot !== null))];
 }
 
-/** No board posts automatically until an admin explicitly enables that exact board. */
-export function boardAutoPostReady(b: { play_date: string; time_slot: string; auto_board_enabled: boolean }, slots: TimeSlotDef[], now = Date.now()) {
-  return b.auto_board_enabled && boardReleased(b, slots, now);
-}
-
-/** Only the newest due slot may auto-post; missed older slots must never be backfilled later. */
-export function automaticReleaseSlot(day: string, slots: TimeSlotDef[], now = Date.now()): string | null {
-  let latest: { code: string; at: number } | null = null;
-  for (const slot of slots) {
-    const at = boardReleaseAt(day, slot.code, slots);
-    if (at !== null && at <= now && (!latest || at > latest.at)) latest = { code: slot.code, at };
-  }
-  return latest?.code ?? null;
+/** Once admin enables a slot it posts immediately, and always stops at the slot code's named time + 8 minutes. */
+export function autoSlotActive(day: string, code: string, slots: TimeSlotDef[], now = Date.now()) {
+  if (!slots.some((s) => s.code === code)) return false;
+  const cutoff = Date.parse(`${day}T${codeStart(code)}:00+07:00`) + 8 * 60_000;
+  return now < cutoff;
 }

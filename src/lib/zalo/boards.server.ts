@@ -10,15 +10,24 @@ import { teamKey } from "@/lib/live-match/standings";
 import { loadTimeSlots } from "@/lib/time-slots/time-slots.functions";
 import { hashTeamKey, randomTeamKey } from "@/lib/live-match/team-sharing";
 import { registrationGuidance } from "./registration-guidance";
-import { automaticReleaseSlot, boardAutoPostReady, boardHasNotEnded, boardReleased, missingReminderBucket, parseBoardSelection } from "./board-selection";
+import { autoSlotActive, boardHasNotEnded, missingReminderBucket, parseAutoSlotsCommand, parseBoardSelection } from "./board-selection";
 import type { WelcomeMessage } from "../../../zalo-bot/welcome.mjs";
 
-import { acceptsBoardControl, acceptsRegistration, approvedMessage, boardIsFull, boardMessage, cancelMatches, parseCancelCommand, parseDeleteSlotCommand, parseReplacementCommand, parseVirtualCommand, freeSeat, KIND_LABEL, memberCode, parseRegisterCommand, parseTemplates, planRealRegistration, slotClock, slotMinutes, type BoardKind, type BoardTemplates, type BoxRole } from "./boards";
+import { acceptsBoardControl, acceptsRegistration, approvedMessage, boardIsFull, boardMessage, cancelMatches, parseCancelCommand, parseDeleteSlotCommand, parseManualTeamsCommand, parseReplacementCommand, parseVirtualCommand, freeSeat, KIND_LABEL, memberCode, parseRegisterCommand, parseTemplates, planRealRegistration, slotClock, slotMinutes, type BoardKind, type BoardTemplates, type BoxRole } from "./boards";
 
 type Client = Awaited<ReturnType<typeof import("./bot.server").db>>;
 type Settings = Awaited<ReturnType<typeof import("./bot.server").getSettings>>;
 
 export const templatesOf = (s: Settings): BoardTemplates => parseTemplates(s.board_templates);
+
+async function autoSlotEnabled(client: Client, day: string, timeSlot: string) {
+  const { data } = await client.from("auto_board_slots").select("enabled").eq("play_date", day).eq("time_slot", timeSlot).maybeSingle();
+  return !!data?.enabled;
+}
+
+async function autoBoardReady(client: Client, b: { play_date: string; time_slot: string }, slots: Awaited<ReturnType<typeof loadTimeSlots>>) {
+  return autoSlotActive(b.play_date, b.time_slot, slots) && await autoSlotEnabled(client, b.play_date, b.time_slot);
+}
 
 /** Remembers who wrote where, one row (and one member number) per Zalo account. */
 export async function touchMembers(client: Client, seen: { uid: string; name: string; groupId?: string | undefined }[]) {
@@ -146,7 +155,7 @@ export async function renderBoard(client: Client, b: BoardRow) {
 
 /** Persist one delivery per enabled main box; the bot acknowledges each after sending. */
 export async function queueBoardForMains(client: Client, b: BoardRow, explicit = false) {
-  if (!explicit && !boardAutoPostReady(b, await loadTimeSlots())) return [] as { id: string; groupId: string; text: string }[];
+  if (!explicit && !(await autoBoardReady(client, b, await loadTimeSlots()))) return [] as { id: string; groupId: string; text: string }[];
   const { data: boxes } = await client.from("zalo_boxes").select("group_id").eq("role", "main").eq("enabled", true).not("group_id", "is", null);
   const groupIds = [...new Set((boxes ?? []).map((x) => x.group_id).filter((x): x is string => !!x))];
   if (!groupIds.length) return [] as { id: string; groupId: string; text: string }[];
@@ -183,12 +192,13 @@ export async function registerFromReply(client: Client, settings: Settings, m: {
   await touchMembers(client, [{ uid: m.uid, name: m.name, groupId: m.groupId }]);
   const label = `${slotClock(cmd.slot)} B${cmd.boardNo} ${KIND_LABEL[cmd.kind].toLowerCase()}`;
   const slots = await loadTimeSlots();
-  const silent = !boardAutoPostReady(board, slots);
+  const autoEnabled = await autoSlotEnabled(client, board.play_date, board.time_slot);
+  const silent = !autoEnabled || !autoSlotActive(board.play_date, board.time_slot, slots);
   const replyText = (entries: { seat: number; team_name: string }[]) => {
     if (!silent) return boardText(board, entries, boxLink);
-    const timing = board.auto_board_enabled
-      ? "Bảng sẽ tự gửi khi tới lượt khung giờ này."
-      : "Bảng chưa bật tự gửi; admin dùng /autobang cho bảng này hoặc /bang khi cần.";
+    const timing = autoEnabled
+      ? "Khung này đã qua mốc +8 phút nên không còn tự gửi; admin dùng /bang khi cần."
+      : "Bảng chưa bật tự gửi; admin dùng /autobang cho khung này hoặc /bang khi cần.";
     return `✅ Đã lên slot ${cmd.team} — ${label}. ${timing}`;
   };
   for (let attempt = 0; attempt < 4; attempt++) {
@@ -304,6 +314,40 @@ export async function virtualSlotsFromCommand(client: Client, settings: Settings
   return { ok: true as const, posts: await queueBoardForMains(client, b), text: `🎭 Đã lên ${rows.length} slot ảo cho ${slotClock(b.time_slot)} B${b.board_no}. Đăng ký thật sẽ tự thay từng slot ảo.`, boardText: await renderBoard(client, b) };
 }
 
+/** /them A,B,C in a configured room box, or with an explicit GIỜ B# GIÁ target. */
+export async function addTeamsFromCommand(client: Client, settings: Settings, m: { groupId: string; text: string }) {
+  const boxes = await listBoxes(client);
+  const source = boxes.find((b) => b.group_id === m.groupId && b.enabled);
+  if (!source || (source.role !== "main" && source.role !== "command" && source.role !== "room")) return { ok: false as const, text: "⚠️ /them chỉ dùng trong box chính, box lệnh hoặc box ID-MK.", posts: [] };
+  const roomTarget = source.role === "room" && source.kind && source.time_slot && source.board_no
+    ? { kind: source.kind, slot: source.time_slot, boardNo: source.board_no }
+    : null;
+  const cmd = parseManualTeamsCommand(m.text, templatesOf(settings), roomTarget);
+  if (!cmd) return { ok: false as const, text: "Gõ /them AT,VCA,BCE trong box ID-MK, hoặc /them AT,VCA,BCE 20H B2 8K để ghi rõ giờ + bảng + giá/loại phòng.", posts: [] };
+  const b = await getOrCreateBoard(client, templatesOf(settings), vnDate(), cmd.kind, cmd.slot, cmd.boardNo);
+  const entries = await entriesOf(client, b.id);
+  const keys = cmd.teams.map(teamKey);
+  if (entries.some((e) => keys.includes(teamKey(e.team_name)))) return { ok: false as const, text: "Một team trong danh sách đã có trên bảng; chưa thêm team nào.", posts: [] };
+  if (entries.length + cmd.teams.length > b.seats) return { ok: false as const, text: `Bảng chỉ có ${b.seats} slot, không đủ chỗ cho ${cmd.teams.length} team; chưa thêm team nào.`, posts: [] };
+  const taken = entries.map((e) => e.seat);
+  const rows = cmd.teams.map((team) => {
+    const seat = freeSeat(b.seats, taken);
+    if (!seat) throw new Error("Bảng không còn chỗ cho team.");
+    taken.push(seat);
+    return { board_id: b.id, seat, team_name: team, zalo_uid: null, zalo_name: "", source_group_id: m.groupId, is_virtual: false };
+  });
+  const { error } = await client.from("match_board_entries").insert(rows);
+  if (error) throw new Error("Không thêm được các team, hãy thử lại.");
+  return {
+    ok: true as const,
+    posts: await queueBoardForMains(client, b),
+    full: await claimFullNotice(client, b),
+    boardNo: b.board_no,
+    text: `✅ Đã thêm ${rows.length} team vào ${slotClock(b.time_slot)} B${b.board_no} (${KIND_LABEL[b.kind as BoardKind]}).`,
+    boardText: await renderBoard(client, b),
+  };
+}
+
 /** In a command box /bang fans out to every main box; elsewhere it keeps the old local reply. */
 export async function broadcastBoardByCommand(client: Client, settings: Settings, groupId: string, text: string) {
   const cmd = parseRegisterCommand(`X ${text}`, templatesOf(settings));
@@ -345,48 +389,50 @@ export async function bulkBoardCommand(client: Client, settings: Settings, group
   return { ok: true, text: `📣 Đã xếp gửi ${selected.length} bảng đang chạy/sắp diễn ra tới tất cả box chính.`, posts };
 }
 
-/** /autobang enables exact boards; /stopautobang stops all of today's boards or only the listed ones. */
+/** /autobang immediately enables every board of each listed slot until that slot code's +8-minute cutoff. */
 export async function autoBoardCommand(client: Client, settings: Settings, groupId: string, text: string, enable: boolean) {
+  void settings;
   if (!(await acceptsBoardControl(groupId, await listBoxes(client)))) return { ok: false, text: "⚠️ Lệnh này chỉ dùng trong box lệnh admin.", posts: [] };
   const today = vnDate();
   const argument = text.replace(/^\/(?:autobang|stopautobang)\s*/i, "").trim();
   if (!enable && !argument) {
-    const { data, error } = await client.from("match_boards").update({ auto_board_enabled: false, updated_at: new Date().toISOString() }).eq("play_date", today).eq("auto_board_enabled", true).select("id");
+    const { data, error } = await client.from("auto_board_slots").update({ enabled: false, updated_at: new Date().toISOString() }).eq("play_date", today).eq("enabled", true).select("id");
     if (error) throw new Error("Không dừng được gửi bảng tự động.");
-    return { ok: true, text: data?.length ? `⏹ Đã dừng tự gửi ${data.length} bảng hôm nay. Các bảng khác vẫn giữ nguyên.` : "ℹ️ Hôm nay không có bảng nào đang bật tự gửi.", posts: [] };
+    return { ok: true, text: data?.length ? `⏹ Đã dừng tự gửi ${data.length} khung giờ hôm nay.` : "ℹ️ Hôm nay không có khung giờ nào đang bật tự gửi.", posts: [] };
   }
-  const selection = parseBoardSelection(text, templatesOf(settings), true);
-  if (selection?.type !== "boards") return { ok: false, text: enable ? "Gõ /autobang 18H B1 25K hoặc /autobang 18H B1 25K, 20H B2 8K (giờ + bảng + giá/loại phòng)." : "Gõ /stopautobang để dừng tất cả, hoặc /stopautobang 18H B1 25K, 20H B2 8K để dừng bảng được chọn.", posts: [] };
-  if (enable) await (await import("@/lib/registration/daily-boards.server")).ensureDailyBoards(client);
-  const changed: BoardRow[] = [];
-  for (const target of selection.boards) {
-    const b = enable
-      ? await getOrCreateBoard(client, templatesOf(settings), today, target.kind as BoardKind, target.slot, target.boardNo)
-      : await commandBoard(client, { kind: target.kind as BoardKind, slot: target.slot, boardNo: target.boardNo });
-    if (!b) continue;
-    const { error } = await client.from("match_boards").update({ auto_board_enabled: enable, updated_at: new Date().toISOString() }).eq("id", b.id);
-    if (error) throw new Error(enable ? "Không bật được gửi bảng tự động." : "Không dừng được gửi bảng tự động.");
-    changed.push({ ...b, auto_board_enabled: enable });
+  const slots = parseAutoSlotsCommand(text);
+  if (!slots?.length) return { ok: false, text: enable ? "Gõ /autobang 18H hoặc /autobang 18H,20H,23H40 để tự gửi mọi bảng của các khung đó." : "Gõ /stopautobang để dừng tất cả, hoặc /stopautobang 18H,20H để dừng khung được chọn.", posts: [] };
+  if (enable) {
+    const configured = await loadTimeSlots();
+    const unknown = slots.filter((slot) => !configured.some((s) => s.code === slot));
+    if (unknown.length) return { ok: false, text: `⚠️ ${unknown.join(", ")} chưa có trong danh sách khung giờ admin. Thêm khung trên web trước.`, posts: [] };
+    const expired = slots.filter((slot) => !autoSlotActive(today, slot, configured));
+    if (expired.length) return { ok: false, text: `⚠️ ${expired.join(", ")} đã qua mốc +8 phút nên không thể bật auto. Bạn vẫn có thể gửi tay bằng /bang hoặc /guiall.`, posts: [] };
+    const { error } = await client.from("auto_board_slots").upsert(slots.map((time_slot) => ({ play_date: today, time_slot, enabled: true, updated_at: new Date().toISOString() })), { onConflict: "play_date,time_slot" });
+    if (error) throw new Error("Không bật được gửi bảng tự động.");
+  } else {
+    const { error } = await client.from("auto_board_slots").update({ enabled: false, updated_at: new Date().toISOString() }).eq("play_date", today).in("time_slot", slots);
+    if (error) throw new Error("Không dừng được gửi bảng tự động.");
   }
-  if (!changed.length) return { ok: false, text: "Không tìm thấy bảng hôm nay để dừng tự gửi.", posts: [] };
-  const list = changed.map((b) => `• ${slotClock(b.time_slot)} B${b.board_no} — ${KIND_LABEL[b.kind as BoardKind]}`).join("\n");
+  const list = slots.map((slot) => `• ${slotClock(slot)} — mọi bảng, dừng tại mốc khung +8 phút`).join("\n");
   return { ok: true, text: enable
-    ? `✅ Đã bật tự gửi ${changed.length} bảng:\n${list}\nChỉ các bảng này tự gửi; /stopautobang để dừng tất cả.`
-    : `⏹ Đã dừng tự gửi ${changed.length} bảng:\n${list}`, posts: [] };
+    ? `✅ Đã bật tự gửi ${slots.length} khung giờ:\n${list}\nBot gửi ngay từ lúc bật và dừng tại mốc khung +8 phút.`
+    : `⏹ Đã dừng tự gửi ${slots.length} khung giờ:\n${slots.map((slot) => `• ${slotClock(slot)}`).join("\n")}`, posts: [] };
 }
 
-/** Existing bot work poll releases only boards explicitly enabled by /autobang. */
+/** Existing bot work poll releases every board of enabled slots immediately until each slot's +8-minute cutoff. */
 export async function automaticBoardWork(client: Client, settings: Settings) {
   await (await import("@/lib/registration/daily-boards.server")).ensureDailyBoards(client);
   const slots = await loadTimeSlots();
   const today = vnDate();
-  const releaseSlot = automaticReleaseSlot(today, slots);
-  if (!releaseSlot) return;
+  const { data: enabled } = await client.from("auto_board_slots").select("time_slot").eq("play_date", today).eq("enabled", true).limit(50);
+  const active = new Set((enabled ?? []).filter((s) => autoSlotActive(today, s.time_slot, slots)).map((s) => s.time_slot));
+  if (!active.size) return;
   const { data: registrations } = await client.from("logo_boards").select("kind,time_slot,board_no,play_date").eq("play_date", today).eq("bot_deleted", false).order("board_no").limit(500);
   for (const r of registrations ?? []) {
-    if (!r.time_slot || r.time_slot !== releaseSlot || (r.kind !== "giai" && r.kind !== "thuong") || !boardReleased({ play_date: r.play_date, time_slot: r.time_slot }, slots)) continue;
+    if (!r.time_slot || !active.has(r.time_slot) || (r.kind !== "giai" && r.kind !== "thuong")) continue;
     const b = await getOrCreateBoard(client, templatesOf(settings), r.play_date, r.kind, r.time_slot, r.board_no);
-    if (!b.auto_board_enabled || b.auto_posted_at) continue;
+    if (b.auto_posted_at) continue;
     const { error } = await client.rpc("queue_automatic_board", { p_board: b.id });
     if (error) throw new Error("Không xếp gửi tự động được bảng.");
   }
@@ -555,8 +601,8 @@ export async function boardPosts(client: Client) {
   for (const p of data ?? []) {
     const { data: b } = await client.from("match_boards").select("*").eq("id", p.board_id).maybeSingle();
     if (!b) { await client.from("bot_board_posts").update({ sent_at: new Date().toISOString(), error: "Bảng đã bị xoá" }).eq("id", p.id); continue; }
-    if (p.is_automatic && !b.auto_board_enabled) {
-      await client.from("bot_board_posts").update({ sent_at: new Date().toISOString(), error: "Admin đã dừng tự gửi bảng" }).eq("id", p.id);
+    if (p.is_automatic && !(await autoBoardReady(client, b, await loadTimeSlots()))) {
+      await client.from("bot_board_posts").update({ sent_at: new Date().toISOString(), error: "Khung đã tắt hoặc qua mốc +8 phút" }).eq("id", p.id);
       continue;
     }
     out.push({ id: p.id, groupId: p.group_id, text: await renderBoard(client, b) });

@@ -125,6 +125,31 @@ export function parseVirtualCommand(text: string, templates: BoardTemplates = DE
   return teams.length ? { teams, ...target } : null;
 }
 
+/**
+ * /them A,B,C inside a configured room box, or /them A,B,C 20H B2 8K elsewhere.
+ * These are real admin-entered teams, not virtual placeholders; comma-separated names may contain spaces.
+ */
+export function parseManualTeamsCommand(text: string, templates: BoardTemplates = DEFAULT_TEMPLATES, boxTarget?: { slot: string; boardNo: number; kind: BoardKind } | null) {
+  const m = text.normalize("NFC").trim().match(/^\/(?:them|thêm)\s+(.+)$/i);
+  if (!m) return null;
+  let body = m[1]!.trim();
+  let target = boxTarget ?? null;
+  const words = body.split(/\s+/);
+  const tail = words.slice(-3);
+  if (tail.length === 3 && tail.some((w) => BOARD_RE.test(w)) && tail.some((w) => PRICE_RE.test(w)) && tail.some((w) => /[Hh:]/.test(w) && normalizeSlot(w))) {
+    const explicit = parseBoxCommand(tail.join(" "), templates);
+    if (!explicit) return null;
+    target = explicit;
+    body = words.slice(0, -3).join(" ");
+  }
+  if (!target) return null;
+  const teams = body.split(",").map((s) => s.trim());
+  if (!teams.length || teams.length > 30 || teams.some((s) => !s || s.length > 40)) return null;
+  const keys = teams.map((s) => s.toLocaleUpperCase("vi-VN"));
+  if (new Set(keys).size !== keys.length) return null;
+  return { teams, ...target };
+}
+
 /** /xoa AT 13H B1 25K (also /xoá, /xóa, /xoaslot). */
 export function parseDeleteSlotCommand(text: string, templates: BoardTemplates = DEFAULT_TEMPLATES) {
   const m = text.normalize("NFC").trim().match(/^\/(?:xoa|xoá|xóa|xoaslot)\s+(.+)$/i);

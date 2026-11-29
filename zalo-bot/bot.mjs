@@ -500,7 +500,7 @@ async function sendPostedBoards(posts) {
 }
 async function fullNotice(r, gid, commandText) {
   if (!r.full) return;
-  const no = String(commandText).match(/B(?:ANG|ẢNG)?(\d{1,2})/i)?.[1] || "1";
+  const no = r.boardNo || String(commandText).match(/B(?:ANG|ẢNG)?(\d{1,2})/i)?.[1] || "1";
   await sendGroup(`✅ ĐỦ B${no} — tất cả slot đều là team thật!`, gid);
 }
 async function commandResult(r, gid, commandText) {
@@ -629,13 +629,16 @@ const ADMIN_HELP = [
   "• Box lệnh: reply tin đăng ký VCA với /thay AT,VCA 13H B1 25K → VCA thay AT, kể cả quyền tự duyệt",
   "• Box lệnh: /xoa AT 13H B1 25K → xoá slot AT",
   "• Box lệnh: /slotao AT,VCA,BCE 13H B1 25K → lên slot ảo, đăng ký thật tự thay dần",
+  "• /them AT,VCA,BCE → thêm nhiều team thật theo box ID-MK hiện tại",
+  "• /them AT,VCA,BCE 20H B2 8K → thêm team vào bảng được chỉ định",
   "• /bang 13H B1 25K → gửi lại bảng",
   "• /xoabang 10H B1 25K, 13H B2 25K → xoá một hoặc nhiều bảng hôm nay",
   "• /guiall 10H → gửi mọi bảng 10H; /guiall all → mọi khung giờ còn chạy/sắp diễn ra",
   "• /guiall 10H B1 25K, 13H B2 25K → chỉ gửi các bảng được chỉ định",
-  "• /autobang 18H B1 25K → chỉ bảng đó tự gửi; nhiều bảng cách nhau bởi dấu phẩy",
-  "• /stopautobang → dừng tự gửi tất cả; thêm danh sách bảng để chỉ dừng bảng đó",
-  "• Không có bảng nào tự gửi nếu chưa /autobang; /bang và /guiall vẫn gửi tay",
+  "• /autobang 18H → gửi ngay MỌI bảng 18H từ lúc bật, tự dừng từ 18:08",
+  "• /autobang 18H,20H,23H40 → bật tự gửi nhiều khung giờ",
+  "• /stopautobang → dừng tất cả; /stopautobang 18H,20H → dừng khung được chọn",
+  "• Khung nào chưa /autobang thì không tự gửi; /bang và /guiall vẫn gửi tay",
   "• /tongtran → gửi ảnh bảng điểm tổng + MVP tổng (sau 4 trận)",
   "• Box ID-MK: admin chỉ gửi ID game (trên 8 số), không cần /td → bot tính đúng khung giờ của box",
   "• Box tính điểm: /td + ID game → chọn khung giờ",
@@ -807,6 +810,10 @@ async function onGroupMessage(m, text, gid, from, admin) {
   }
   if (/^\/(slotao|slotảo)\b/i.test(t)) {
     const r = await site("virtual-slots", { groupId: gid, text: t });
+    return commandResult(r, gid, t);
+  }
+  if (/^\/(them|thêm)\b/i.test(t)) {
+    const r = await site("them", { groupId: gid, text: t });
     return commandResult(r, gid, t);
   }
   if (/^\/bang\b/i.test(t)) {

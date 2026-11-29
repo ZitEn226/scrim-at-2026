@@ -192,8 +192,8 @@ export function boardMessage(b: BoardHeader, entries: { seat: number; team_name:
     const t = bySeat.get(i);
     out.push(t ? `${keycap(i)} ${t}✅` : keycap(i));
   }
+  out.push("", "━━━━━━━━━━━━━━");
   if (b.group_link) out.push("", `👉 Link vào box ID & mật khẩu: ${b.group_link}`, "(Bấm link → Xin vào nhóm, bot tự duyệt đúng người đã đăng ký)");
-  out.push("━━━━━━━━━━━━━━");
   return out.join("\n");
 }
 

@@ -33,6 +33,9 @@ describe("board message", () => {
     expect(text).toContain("0️⃣2️⃣ QDN ESP✅");
     expect(text.split("\n")).toContain("1️⃣5️⃣");
     expect(text).toContain("https://zalo.me/g/abc");
+    expect(text.indexOf("👉 Link vào box ID & mật khẩu:")).toBeGreaterThan(text.indexOf("1️⃣5️⃣"));
+    expect(text.indexOf("👉 Link vào box ID & mật khẩu:")).toBeGreaterThan(text.lastIndexOf("━━━━━━━━━━━━━━"));
+    expect(text.trim().endsWith("(Bấm link → Xin vào nhóm, bot tự duyệt đúng người đã đăng ký)")).toBe(true);
   });
 });
 

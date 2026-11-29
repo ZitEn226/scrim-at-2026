@@ -1,5 +1,9 @@
 # Roadmap
 
+## Request 2026-11-29 — link ID-MK cuối bảng
+- [x] Đưa link ID-MK và hướng dẫn xin vào nhóm xuống cuối tin nhắn, sau toàn bộ slot và vạch kết.
+- [x] 32 kiểm thử liên quan đạt; giữ phòng giải 15 team và phòng thường 12 team.
+
 ## Request 2026-11-29 — sửa /guiall và lịch chạy bảng
 - [x] `/guiall 18h` chỉ gửi bảng 18H; không gửi kèm 15H.
 - [x] Chặn phần chạy bảng tự động gửi bù khung cũ khi đã tới lượt khung kế tiếp; giữ nguyên toàn bộ tính điểm.

@@ -1,18 +1,19 @@
 # Roadmap
 
 ## Request 2026-11-28 — box lệnh admin, thao tác slot và slot ảo
-- [ ] Hoàn tất B1 mặc định hằng ngày và nút thêm bảng dưới từng khung giờ.
-- [ ] Box lệnh admin: /bang gửi bảng hiện tại kèm link vào tất cả box chính; mọi lượt lên slot đều gửi bảng ngay.
-- [ ] /thay đổi team và chuyển thông tin người đăng ký từ tin nhắn reply; lệnh xoá slot.
-- [ ] Khóa đăng ký/chỉnh sửa trước 5 phút cho cả hai loại phòng; chỉ phòng giải gửi ZIP logo và code tên.
-- [ ] Gọn admin: B1 cố định hằng ngày, nút Thêm bảng ngay dưới từng ô khung giờ; ngườ i chơi bấm khung giờ chính rồi mới mở các B1/B2/B3.
-- [ ] /slotao tạo slot ảo, tự thay bằng người đăng ký thật và báo đủ bảng ở 15 slot.
-- [ ] Kiểm thử quy tắc lệnh/slot, kiểm tra giao diện và cú pháp bộ cài bot.
+- [x] Hoàn tất B1 mặc định hằng ngày và nút thêm bảng dưới từng khung giờ.
+- [x] Box lệnh admin: /bang gửi bảng hiện tại kèm link vào tất cả box chính; mọi lượt lên slot đều gửi bảng ngay.
+- [x] /thay đổi team và chuyển thông tin người đăng ký từ tin nhắn reply; lệnh xoá slot.
+- [x] Khóa đăng ký/chỉnh sửa trước 5 phút cho cả hai loại phòng; chỉ phòng giải gửi ZIP logo và code tên.
+- [x] Gọn admin: B1 cố định hằng ngày, nút Thêm bảng ngay dưới từng ô khung giờ; link đăng ký bấm khung giờ chính rồi mới mở B1/B2/B3.
+- [x] /slotao tạo slot ảo, tự thay bằng người đăng ký thật và báo đủ bảng ở 15 slot.
+- [x] 326 kiểm thử qua; thử API phát bảng tới mọi box chính, thay/xoá slot, 15 slot thật, chỉ người mới được duyệt; thử giao diện admin và link trên điện thoại; dữ liệu thử đã dọn.
+- [ ] Xuất bản, cài lại bot và thử các lệnh trên box Zalo thật — cần máy đang chạy bot của người dùng.
 
 ## Request 2026-11-27 — khung giờ, bảng giải và ZIP trước trận
 - [x] Cập nhật chính xác 8 khoảng giờ; giữ mã giờ đang dùng để không mất liên kết box.
 - [x] Admin tạo nhiều bảng giải/thường, đội chọn đúng bảng khi đăng ký.
-- [x] Khóa đăng ký/chỉnh sửa trước giờ bắt đầu 20 phút, gửi hai ZIP theo đúng bảng/box và chống gửi lặp.
+- [x] Khóa đăng ký/chỉnh sửa trước giờ bắt đầu 5 phút; chỉ phòng giải gửi hai ZIP đúng bảng/box và chống gửi lặp.
 - [x] Kiểm tra web: tạo B98/B99 cùng giờ, đăng ký đội, đọc lại trên admin, ZIP chứa đúng ID 10384488199 và code tên có dấu; các bảng/đội thử đã dọn. Quy tắc giờ và gửi lại từng ZIP đã kiểm tra bằng test; bộ cài có archives.mjs.
 - [ ] Gửi ZIP trên Zalo thật — cần xuất bản và cài lại bot trên máy của người dùng.
 

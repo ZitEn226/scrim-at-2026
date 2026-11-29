@@ -153,7 +153,8 @@ const chapters: { id: string; title: string; steps: string[] }[] = [
   { id: "lenh", title: "14 · Toàn bộ lệnh của bot", steps: [
     "Reply bill: AT 13H B1 25K — admin, trong box chính: xếp team vào bảng và gửi bảng.",
     "Reply /huy — admin, trong box chính: huỷ slot hôm nay của tài khoản được reply. Có nhiều slot thì gõ /huy 13H B1; có thể lọc thêm bằng giá hoặc tên team, ví dụ /huy AT 20H 8K.",
-    "/bang 13H B1 25K — admin: gửi lại bảng đó.",
+    "/boxlenh — admin: đặt box đang chat làm box lệnh; /bang 13H B1 25K từ box này gửi bảng tới tất cả box chính.",
+    "Trong box lệnh: reply tin đăng ký team mới với /thay AT,VCA 13H B1 25K — VCA chiếm slot AT và người mới được tự duyệt; /xoa AT 13H B1 25K — xoá slot; /slotao AT,VCA,BCE 13H B1 25K — lên slot ảo, đăng ký thật tự thay dần và báo khi đủ 15 team.",
     "/tongtran (hoặc /tongtran 20H) — admin: gửi ảnh bảng điểm tổng + MVP tổng.",
     "/boxchinh — admin: đặt box đang chat làm box chính.",
     "/boxidmk 20H B1 25K — admin: đặt box đang chat làm box ID-MK của bảng đó (8K = phòng thường).",

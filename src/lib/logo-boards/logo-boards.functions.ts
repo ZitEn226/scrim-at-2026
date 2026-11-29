@@ -12,6 +12,7 @@ import {
 const BUCKET = "team-logos";
 import { loadTimeSlots } from "@/lib/time-slots/time-slots.functions";
 import { registrationClosed } from "@/lib/registration/deadline";
+import { vnDate } from "@/lib/honors/honors";
 
 const SIGNED_FOR = 60 * 60 * 6;
 
@@ -69,7 +70,7 @@ async function boardsWithCounts(onlyOpen: boolean, kind?: "giai" | "thuong") {
     .select("id, title, time_slot, seats, is_open, kind, board_no, play_date")
     .order("sort_order")
     .order("created_at");
-  if (onlyOpen) q = q.eq("is_open", true);
+  if (onlyOpen) q = q.eq("is_open", true).eq("play_date", vnDate());
   if (kind) q = q.eq("kind", kind);
   const { data, error } = await q;
   if (error) throw new Error("Không tải được danh sách bảng.");

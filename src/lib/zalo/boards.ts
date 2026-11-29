@@ -182,7 +182,10 @@ export interface BoardHeader {
 export function boardMessage(b: BoardHeader, entries: { seat: number; team_name: string }[]): string {
   const bySeat = new Map(entries.map((e) => [e.seat, e.team_name]));
   const [p1 = "", p2 = "", p3 = ""] = b.prizes;
-  const out: string[] = ["📝 LỊCH CUSTOM HÔM NAY", "", `🕙 ${slotClock(b.time_slot)} B${b.board_no} | 💵 ${b.fee}`, "", b.title];
+  const out: string[] = [];
+  // The hint sits first so readers know the box link is waiting at the bottom of a long post.
+  if (b.group_link) out.push('🔑 LINK IDMK ở cuối tin nhắn — bấm "Xem thêm" để thấy slot', "");
+  out.push("📝 LỊCH CUSTOM HÔM NAY", "", `🕙 ${slotClock(b.time_slot)} B${b.board_no} | 💵 ${b.fee}`, "", b.title);
   if (b.caster) out.push(`🔴 LIVE | 🎙️ ${b.caster}`);
   if (b.extra) out.push(b.extra);
   out.push("");
@@ -192,8 +195,8 @@ export function boardMessage(b: BoardHeader, entries: { seat: number; team_name:
     const t = bySeat.get(i);
     out.push(t ? `${keycap(i)} ${t}✅` : keycap(i));
   }
-  out.push("", "━━━━━━━━━━━━━━");
   if (b.group_link) out.push("", `👉 Link vào box ID & mật khẩu: ${b.group_link}`, "(Bấm link → Xin vào nhóm, bot tự duyệt đúng người đã đăng ký)");
+  out.push("━━━━━━━━━━━━━━");
   return out.join("\n");
 }
 

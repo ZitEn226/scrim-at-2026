@@ -1,7 +1,7 @@
 # Roadmap
 
-## Request 2026-11-29 — link ID-MK cuối bảng
-- [x] Đưa link ID-MK và hướng dẫn xin vào nhóm xuống cuối tin nhắn, sau toàn bộ slot và vạch kết.
+## Request 2026-11-29 — dòng gợi ý LINK IDMK đầu bảng
+- [x] Thêm dòng "LINK IDMK ở cuối tin nhắn — bấm Xem thêm để thấy slot" làm dòng ĐẦU tin nhắn; link ID-MK giữ nguyên vị trí cũ.
 - [x] 32 kiểm thử liên quan đạt; giữ phòng giải 15 team và phòng thường 12 team.
 
 ## Request 2026-11-29 — sửa /guiall và lịch chạy bảng

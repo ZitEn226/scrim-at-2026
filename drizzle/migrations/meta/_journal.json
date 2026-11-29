@@ -78,6 +78,13 @@
       "when": 1795935148539,
       "tag": "0010_one_daily_regular_logo_board_per_game_id",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795947271572,
+      "tag": "0011_explicit_auto_board_schedules",
+      "breakpoints": true
     }
   ]
 }

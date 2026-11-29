@@ -100,7 +100,7 @@ export const Route = createFileRoute("/api/public/zalo-bot/$action")({
               }
               if (c.role === "command") {
                 await boards.claimBox(client, { ...c, role: "command" });
-                return json({ ok: true, text: "✅ Đã đặt box này làm BOX LỆNH ADMIN. Gõ /bang, /thay, /xoa hoặc /slotao tại đây; bảng sẽ gửi tới tất cả box chính." });
+                return json({ ok: true, text: "✅ Đã đặt box này làm BOX LỆNH ADMIN. Gõ /autobang + giờ + bảng + giá để bật tự gửi, /stopautobang để dừng; /bang và /guiall vẫn gửi tay." });
               }
               if (c.role === "score") {
                 await boards.claimBox(client, { ...c, role: "score" });
@@ -147,6 +147,9 @@ export const Route = createFileRoute("/api/public/zalo-bot/$action")({
             case "guiall":
             case "xoabang":
               return json(await boards.bulkBoardCommand(client, settings, gid.parse(body["groupId"]), z.string().min(1).max(1000).parse(body["text"]), params.action === "xoabang"));
+            case "autobang":
+            case "stopautobang":
+              return json(await boards.autoBoardCommand(client, settings, gid.parse(body["groupId"]), z.string().min(1).max(1000).parse(body["text"]), params.action === "autobang"));
             case "link": {
               const b = z.object({ uid }).parse(body);
               return json({ messages: await boards.resendLinks(client, origin, b.uid) });

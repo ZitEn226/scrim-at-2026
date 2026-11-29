@@ -633,7 +633,9 @@ const ADMIN_HELP = [
   "• /xoabang 10H B1 25K, 13H B2 25K → xoá một hoặc nhiều bảng hôm nay",
   "• /guiall 10H → gửi mọi bảng 10H; /guiall all → mọi khung giờ còn chạy/sắp diễn ra",
   "• /guiall 10H B1 25K, 13H B2 25K → chỉ gửi các bảng được chỉ định",
-  "• Lên slot giờ xa: lưu ngay, chưa gửi bảng; 10:08 mở gửi 13H, 13:08 mở gửi 15H (cả giải/thường)",
+  "• /autobang 18H B1 25K → chỉ bảng đó tự gửi; nhiều bảng cách nhau bởi dấu phẩy",
+  "• /stopautobang → dừng tự gửi tất cả; thêm danh sách bảng để chỉ dừng bảng đó",
+  "• Không có bảng nào tự gửi nếu chưa /autobang; /bang và /guiall vẫn gửi tay",
   "• /tongtran → gửi ảnh bảng điểm tổng + MVP tổng (sau 4 trận)",
   "• Box ID-MK: admin chỉ gửi ID game (trên 8 số), không cần /td → bot tính đúng khung giờ của box",
   "• Box tính điểm: /td + ID game → chọn khung giờ",
@@ -811,8 +813,8 @@ async function onGroupMessage(m, text, gid, from, admin) {
     const r = await site("bang", { groupId: gid, text: t.replace(/^\/bang\s*/i, "") });
     return commandResult(r, gid, t);
   }
-  if (/^\/(guiall|xoabang)\b/i.test(t)) {
-    const action = /^\/xoabang\b/i.test(t) ? "xoabang" : "guiall";
+  if (/^\/(guiall|xoabang|autobang|stopautobang)\b/i.test(t)) {
+    const action = t.match(/^\/(guiall|xoabang|autobang|stopautobang)\b/i)[1].toLowerCase();
     const r = await site(action, { groupId: gid, text: t });
     return commandResult(r, gid, t);
   }

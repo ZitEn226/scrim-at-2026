@@ -3,7 +3,7 @@ import type { TimeSlotDef } from "@/lib/time-slots/time-slots";
 
 export type BoardSelection = { type: "all" } | { type: "slot"; slot: string } | { type: "boards"; boards: { slot: string; boardNo: number; kind: string }[] };
 export function parseBoardSelection(text: string, templates: BoardTemplates, exact = false): BoardSelection | null {
-  const value = text.replace(/^\/(?:guiall|xoabang)\s*/i, "").trim();
+  const value = text.replace(/^\/(?:guiall|xoabang|autobang|stopautobang)\s*/i, "").trim();
   if (!exact && /^all$/i.test(value)) return { type: "all" };
   const slot = normalizeSlot(value);
   if (!exact && slot) return { type: "slot", slot };
@@ -43,6 +43,11 @@ export function boardReleaseAt(day: string, code: string, slots: TimeSlotDef[]):
 export function boardReleased(b: { play_date: string; time_slot: string }, slots: TimeSlotDef[], now = Date.now()) {
   const at = boardReleaseAt(b.play_date, b.time_slot, slots);
   return at !== null && now >= at && boardHasNotEnded(b, slots, now);
+}
+
+/** No board posts automatically until an admin explicitly enables that exact board. */
+export function boardAutoPostReady(b: { play_date: string; time_slot: string; auto_board_enabled: boolean }, slots: TimeSlotDef[], now = Date.now()) {
+  return b.auto_board_enabled && boardReleased(b, slots, now);
 }
 
 /** Only the newest due slot may auto-post; missed older slots must never be backfilled later. */

@@ -310,7 +310,9 @@ function Members({ members, total }: { members: PanelData["members"]; total: num
 
 function Commands() {
   const rows: [string, string][] = [
-    ["Reply bill: AT 13H B1 25K", "Admin: xếp team ngay. Bảng tương lai chưa gửi đến khi khung trước bắt đầu được 8 phút: 10:08 → 13H; 13:08 → 15H. Cả giải và thường."],
+    ["Reply bill: AT 13H B1 25K", "Admin: xếp team ngay. Bảng chỉ tự gửi sau khi bật /autobang; nếu chưa tới giờ phát thì chờ khung trước bắt đầu được 8 phút."],
+    ["/autobang 18H B1 25K, 20H B2 8K", "Admin, box lệnh: bật tự gửi một hoặc nhiều bảng, ghi rõ giờ + bảng + giá/loại phòng. Bảng chưa bật không tự gửi."],
+    ["/stopautobang", "Admin, box lệnh: dừng tự gửi tất cả bảng hôm nay; có thể ghi danh sách bảng phía sau để chỉ dừng các bảng đó."],
     ["Reply /huy · /huy 13H B1", "Admin, trong box chính: trả lời tin của người chơi để huỷ slot hôm nay của người đó. Có nhiều slot thì ghi rõ giờ/bảng; cũng có thể ghi giá hoặc tên team, VD /huy AT 20H 8K."],
     ["/bang 13H B1 25K", "Admin: gửi lại bảng đó vào box đang chat."],
     ["/xoabang 10H B1 25K, 13H B2 25K", "Admin, box chính/box lệnh: xoá một hoặc nhiều bảng hôm nay, không xoá hồ sơ đội hoặc box Zalo."],

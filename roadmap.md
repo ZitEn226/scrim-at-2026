@@ -1,5 +1,11 @@
 # Roadmap
 
+## Request 2026-11-29 — /autobang và /stopautobang
+- [x] Mọi bảng mặc định không tự gửi; chỉ bảng được bật bằng `/autobang GIỜ BẢNG LOẠI PHÒNG` mới phát tự động.
+- [x] Cho phép một lệnh bật/dừng nhiều bảng; `/stopautobang` không tham số dừng tất cả, chặn cả lượt tự động đang chờ.
+- [x] Giữ `/bang` và `/guiall` gửi tay; cập nhật hướng dẫn, 351 kiểm thử đạt và thử hai lệnh qua API bot bằng bảng tạm đã dọn.
+- [ ] Xuất bản, cài lại bot và thử hai lệnh trong Zalo thật — cần máy và tài khoản Zalo của người dùng.
+
 ## Request 2026-11-29 — dòng gợi ý LINK IDMK đầu bảng
 - [x] Thêm dòng "LINK IDMK ở cuối tin nhắn — bấm Xem thêm để thấy slot" làm dòng ĐẦU tin nhắn; link ID-MK giữ nguyên vị trí cũ.
 - [x] 32 kiểm thử liên quan đạt; giữ phòng giải 15 team và phòng thường 12 team.

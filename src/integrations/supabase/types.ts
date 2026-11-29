@@ -89,6 +89,7 @@ export type Database = {
           error: string | null
           group_id: string
           id: string
+          is_automatic: boolean
           sent_at: string | null
         }
         Insert: {
@@ -97,6 +98,7 @@ export type Database = {
           error?: string | null
           group_id: string
           id?: string
+          is_automatic?: boolean
           sent_at?: string | null
         }
         Update: {
@@ -105,6 +107,7 @@ export type Database = {
           error?: string | null
           group_id?: string
           id?: string
+          is_automatic?: boolean
           sent_at?: string | null
         }
         Relationships: [
@@ -579,6 +582,7 @@ export type Database = {
       }
       match_boards: {
         Row: {
+          auto_board_enabled: boolean
           auto_posted_at: string | null
           board_no: number
           box_id: string
@@ -601,6 +605,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          auto_board_enabled?: boolean
           auto_posted_at?: string | null
           board_no: number
           box_id?: string
@@ -623,6 +628,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          auto_board_enabled?: boolean
           auto_posted_at?: string | null
           board_no?: number
           box_id?: string

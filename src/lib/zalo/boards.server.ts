@@ -10,7 +10,7 @@ import { teamKey } from "@/lib/live-match/standings";
 import { loadTimeSlots } from "@/lib/time-slots/time-slots.functions";
 import { hashTeamKey, randomTeamKey } from "@/lib/live-match/team-sharing";
 import { registrationGuidance } from "./registration-guidance";
-import { automaticReleaseSlot, boardHasNotEnded, boardReleased, missingReminderBucket, parseBoardSelection } from "./board-selection";
+import { automaticReleaseSlot, boardAutoPostReady, boardHasNotEnded, boardReleased, missingReminderBucket, parseBoardSelection } from "./board-selection";
 import type { WelcomeMessage } from "../../../zalo-bot/welcome.mjs";
 
 import { acceptsBoardControl, acceptsRegistration, approvedMessage, boardIsFull, boardMessage, cancelMatches, parseCancelCommand, parseDeleteSlotCommand, parseReplacementCommand, parseVirtualCommand, freeSeat, KIND_LABEL, memberCode, parseRegisterCommand, parseTemplates, planRealRegistration, slotClock, slotMinutes, type BoardKind, type BoardTemplates, type BoxRole } from "./boards";
@@ -146,7 +146,7 @@ export async function renderBoard(client: Client, b: BoardRow) {
 
 /** Persist one delivery per enabled main box; the bot acknowledges each after sending. */
 export async function queueBoardForMains(client: Client, b: BoardRow, explicit = false) {
-  if (!explicit && !boardReleased(b, await loadTimeSlots())) return [] as { id: string; groupId: string; text: string }[];
+  if (!explicit && !boardAutoPostReady(b, await loadTimeSlots())) return [] as { id: string; groupId: string; text: string }[];
   const { data: boxes } = await client.from("zalo_boxes").select("group_id").eq("role", "main").eq("enabled", true).not("group_id", "is", null);
   const groupIds = [...new Set((boxes ?? []).map((x) => x.group_id).filter((x): x is string => !!x))];
   if (!groupIds.length) return [] as { id: string; groupId: string; text: string }[];
@@ -182,8 +182,15 @@ export async function registerFromReply(client: Client, settings: Settings, m: {
   if (!board.post_group_id && m.groupId) await client.from("match_boards").update({ post_group_id: m.groupId }).eq("id", board.id);
   await touchMembers(client, [{ uid: m.uid, name: m.name, groupId: m.groupId }]);
   const label = `${slotClock(cmd.slot)} B${cmd.boardNo} ${KIND_LABEL[cmd.kind].toLowerCase()}`;
-  const silent = !boardReleased(board, await loadTimeSlots());
-  const replyText = (entries: { seat: number; team_name: string }[]) => silent ? `✅ Đã lên slot ${cmd.team} — ${label}. Bảng sẽ gửi khi tới lượt khung giờ này.` : boardText(board, entries, boxLink);
+  const slots = await loadTimeSlots();
+  const silent = !boardAutoPostReady(board, slots);
+  const replyText = (entries: { seat: number; team_name: string }[]) => {
+    if (!silent) return boardText(board, entries, boxLink);
+    const timing = board.auto_board_enabled
+      ? "Bảng sẽ tự gửi khi tới lượt khung giờ này."
+      : "Bảng chưa bật tự gửi; admin dùng /autobang cho bảng này hoặc /bang khi cần.";
+    return `✅ Đã lên slot ${cmd.team} — ${label}. ${timing}`;
+  };
   for (let attempt = 0; attempt < 4; attempt++) {
     const entries = await entriesOf(client, board.id);
     const plan = planRealRegistration(entries, board.seats, cmd.team, teamKey);
@@ -338,7 +345,37 @@ export async function bulkBoardCommand(client: Client, settings: Settings, group
   return { ok: true, text: `📣 Đã xếp gửi ${selected.length} bảng đang chạy/sắp diễn ra tới tất cả box chính.`, posts };
 }
 
-/** Existing bot work poll releases the next slot; no additional recurring scheduler. */
+/** /autobang enables exact boards; /stopautobang stops all of today's boards or only the listed ones. */
+export async function autoBoardCommand(client: Client, settings: Settings, groupId: string, text: string, enable: boolean) {
+  if (!(await acceptsBoardControl(groupId, await listBoxes(client)))) return { ok: false, text: "⚠️ Lệnh này chỉ dùng trong box lệnh admin.", posts: [] };
+  const today = vnDate();
+  const argument = text.replace(/^\/(?:autobang|stopautobang)\s*/i, "").trim();
+  if (!enable && !argument) {
+    const { data, error } = await client.from("match_boards").update({ auto_board_enabled: false, updated_at: new Date().toISOString() }).eq("play_date", today).eq("auto_board_enabled", true).select("id");
+    if (error) throw new Error("Không dừng được gửi bảng tự động.");
+    return { ok: true, text: data?.length ? `⏹ Đã dừng tự gửi ${data.length} bảng hôm nay. Các bảng khác vẫn giữ nguyên.` : "ℹ️ Hôm nay không có bảng nào đang bật tự gửi.", posts: [] };
+  }
+  const selection = parseBoardSelection(text, templatesOf(settings), true);
+  if (selection?.type !== "boards") return { ok: false, text: enable ? "Gõ /autobang 18H B1 25K hoặc /autobang 18H B1 25K, 20H B2 8K (giờ + bảng + giá/loại phòng)." : "Gõ /stopautobang để dừng tất cả, hoặc /stopautobang 18H B1 25K, 20H B2 8K để dừng bảng được chọn.", posts: [] };
+  if (enable) await (await import("@/lib/registration/daily-boards.server")).ensureDailyBoards(client);
+  const changed: BoardRow[] = [];
+  for (const target of selection.boards) {
+    const b = enable
+      ? await getOrCreateBoard(client, templatesOf(settings), today, target.kind as BoardKind, target.slot, target.boardNo)
+      : await commandBoard(client, { kind: target.kind as BoardKind, slot: target.slot, boardNo: target.boardNo });
+    if (!b) continue;
+    const { error } = await client.from("match_boards").update({ auto_board_enabled: enable, updated_at: new Date().toISOString() }).eq("id", b.id);
+    if (error) throw new Error(enable ? "Không bật được gửi bảng tự động." : "Không dừng được gửi bảng tự động.");
+    changed.push({ ...b, auto_board_enabled: enable });
+  }
+  if (!changed.length) return { ok: false, text: "Không tìm thấy bảng hôm nay để dừng tự gửi.", posts: [] };
+  const list = changed.map((b) => `• ${slotClock(b.time_slot)} B${b.board_no} — ${KIND_LABEL[b.kind as BoardKind]}`).join("\n");
+  return { ok: true, text: enable
+    ? `✅ Đã bật tự gửi ${changed.length} bảng:\n${list}\nChỉ các bảng này tự gửi; /stopautobang để dừng tất cả.`
+    : `⏹ Đã dừng tự gửi ${changed.length} bảng:\n${list}`, posts: [] };
+}
+
+/** Existing bot work poll releases only boards explicitly enabled by /autobang. */
 export async function automaticBoardWork(client: Client, settings: Settings) {
   await (await import("@/lib/registration/daily-boards.server")).ensureDailyBoards(client);
   const slots = await loadTimeSlots();
@@ -349,7 +386,7 @@ export async function automaticBoardWork(client: Client, settings: Settings) {
   for (const r of registrations ?? []) {
     if (!r.time_slot || r.time_slot !== releaseSlot || (r.kind !== "giai" && r.kind !== "thuong") || !boardReleased({ play_date: r.play_date, time_slot: r.time_slot }, slots)) continue;
     const b = await getOrCreateBoard(client, templatesOf(settings), r.play_date, r.kind, r.time_slot, r.board_no);
-    if (b.auto_posted_at) continue;
+    if (!b.auto_board_enabled || b.auto_posted_at) continue;
     const { error } = await client.rpc("queue_automatic_board", { p_board: b.id });
     if (error) throw new Error("Không xếp gửi tự động được bảng.");
   }
@@ -513,11 +550,15 @@ export async function ackLink(client: Client, entryId: string) {
 
 /** Boards the admin asked (on the web) to post again. */
 export async function boardPosts(client: Client) {
-  const { data } = await client.from("bot_board_posts").select("id, board_id, group_id").is("sent_at", null).gte("created_at", new Date(Date.now() - 6 * 3600_000).toISOString()).order("created_at").limit(5);
+  const { data } = await client.from("bot_board_posts").select("id, board_id, group_id, is_automatic").is("sent_at", null).gte("created_at", new Date(Date.now() - 6 * 3600_000).toISOString()).order("created_at").limit(5);
   const out: { id: string; groupId: string; text: string }[] = [];
   for (const p of data ?? []) {
     const { data: b } = await client.from("match_boards").select("*").eq("id", p.board_id).maybeSingle();
     if (!b) { await client.from("bot_board_posts").update({ sent_at: new Date().toISOString(), error: "Bảng đã bị xoá" }).eq("id", p.id); continue; }
+    if (p.is_automatic && !b.auto_board_enabled) {
+      await client.from("bot_board_posts").update({ sent_at: new Date().toISOString(), error: "Admin đã dừng tự gửi bảng" }).eq("id", p.id);
+      continue;
+    }
     out.push({ id: p.id, groupId: p.group_id, text: await renderBoard(client, b) });
   }
   return out;

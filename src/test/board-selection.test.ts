@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { DEFAULT_TEMPLATES } from "@/lib/zalo/boards";
-import { automaticReleaseSlot, boardHasNotEnded, boardReleaseAt, boardReleased, missingReminderBucket, parseBoardSelection } from "@/lib/zalo/board-selection";
+import { automaticReleaseSlot, boardAutoPostReady, boardHasNotEnded, boardReleaseAt, boardReleased, missingReminderBucket, parseBoardSelection } from "@/lib/zalo/board-selection";
 const slots = [{ code: "10H", start: "10:00", end: "12:00" }, { code: "23H40", start: "23:40", end: "01:30" }];
 it("selects both room kinds for a whole slot or all slots", () => {
   expect(parseBoardSelection("/guiall 10h", DEFAULT_TEMPLATES)).toEqual({ type: "slot", slot: "10H" });
@@ -44,4 +44,23 @@ it("auto-posts only 18H after 15:08 instead of backfilling the missed 15H board"
   expect(automaticReleaseSlot("2026-11-29", schedule, Date.parse("2026-11-29T15:07:59+07:00"))).toBe("15H");
   expect(automaticReleaseSlot("2026-11-29", schedule, Date.parse("2026-11-29T15:08:00+07:00"))).toBe("18H");
   expect(automaticReleaseSlot("2026-11-29", schedule, Date.parse("2026-11-29T15:54:00+07:00"))).toBe("18H");
+});
+it("requires exact slot, board and room kind for /autobang, including several boards", () => {
+  expect(parseBoardSelection("/autobang 18H B1 25K", DEFAULT_TEMPLATES, true)).toEqual({ type: "boards", boards: [{ slot: "18H", boardNo: 1, kind: "giai" }] });
+  expect(parseBoardSelection("/autobang 18H B1 25K, 20H B2 8K, 23H40 B3 25K", DEFAULT_TEMPLATES, true)).toEqual({ type: "boards", boards: [
+    { slot: "18H", boardNo: 1, kind: "giai" },
+    { slot: "20H", boardNo: 2, kind: "thuong" },
+    { slot: "23H40", boardNo: 3, kind: "giai" },
+  ] });
+  expect(parseBoardSelection("/autobang 18H", DEFAULT_TEMPLATES, true)).toBeNull();
+  expect(parseBoardSelection("/autobang 18H B1", DEFAULT_TEMPLATES, true)).toBeNull();
+});
+it("never auto-posts a board unless that board is enabled and its release time has arrived", () => {
+  const schedule = [...slots, { code: "13H", start: "13:00", end: "15:00" }];
+  const atRelease = Date.parse("2026-11-29T10:08:00+07:00");
+  const disabled = { play_date: "2026-11-29", time_slot: "13H", auto_board_enabled: false };
+  const enabled = { ...disabled, auto_board_enabled: true };
+  expect(boardAutoPostReady(disabled, schedule, atRelease)).toBe(false);
+  expect(boardAutoPostReady(enabled, schedule, atRelease - 1)).toBe(false);
+  expect(boardAutoPostReady(enabled, schedule, atRelease)).toBe(true);
 });

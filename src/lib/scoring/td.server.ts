@@ -11,7 +11,7 @@ import { vnDate } from "@/lib/honors/honors";
 
 
 import { findMatches, garenaCookie, GarenaSessionError, matchDetail } from "./garena.server";
-import { aggregateTd, buyQuote, matchWinner, dropMatches, noTurnsText, parseTdGameId, parseTdOptions, parseTdReply, tdAccess, tdBoxWindow, tdDayRange, tdDropLabel, tdMenu, tdOptionDay, tdTextTable, tdWindowRange, TD_MAX_DAYS_BACK, TD_TURNS, type GarenaMatch, type TdBoxRole, type TdOptions, type TdTeam, type TdWindow } from "./td";
+import { aggregateTd, buyQuote, matchWinner, dropMatches, evaluateChampionRush, markChampionRush, noTurnsText, parseTdGameId, parseTdOptions, parseTdReply, tdAccess, tdBoxWindow, tdDayRange, tdDropLabel, tdMenu, tdOptionDay, tdTextTable, tdWindowRange, TD_MAX_DAYS_BACK, TD_TURNS, type GarenaMatch, type TdBoxRole, type TdCprResult, type TdOptions, type TdTeam, type TdWindow } from "./td";
 import { TDB_FONTS, TDB_MAPS, tdBoardLayers, tdBoardSvg, type TdMapCard, type TdPromo } from "./td-board";
 import { parseTemplates } from "@/lib/zalo/boards";
 import type { TimeSlotDef } from "@/lib/time-slots/time-slots";
@@ -58,7 +58,7 @@ export async function tdStart(client: Client, origin: string, m: { groupId?: str
   if (error || !data) throw new Error("Không tạo được yêu cầu tính điểm.");
   const fixed = box.role === "room" ? tdBoxWindow(box.slot, slots) : null;
   if (fixed) return { ...(await tdRun(client, origin, { id: data.id, uid: m.uid, admin: m.admin }, fixed, slots)), id: data.id };
-  return { ok: true as const, id: data.id, paid: access.paid, text: tdMenu(slots, gameId, { day: past ? ddmmyyyy(day) : null, drop: opts.drop }) };
+  return { ok: true as const, id: data.id, paid: access.paid, text: tdMenu(slots, gameId, { day: past ? ddmmyyyy(day) : null, drop: opts.drop, cpr: opts.cpr }) };
 }
 
 /** How to use /td (sent when the ID is missing or a day is wrong). */
@@ -69,7 +69,8 @@ export const TD_USAGE = [
   "➕ Thêm sau ID (tuỳ chọn):",
   "• hqua → tính trận hôm qua · hkia → hôm kia · 3ngay → 3 ngày trước · 20/11 → ngày 20/11",
   "• xoa2 → chỉ bỏ trận 2 · xoa1,2 → bỏ trận 1 và 2 · xoa2-4 → bỏ trận 2, 3, 4",
-  "VD: /td 1234567890 hqua xoa1",
+  "• cpr55 → Champion Rush mốc 55 (đổi số tuỳ ý): đủ mốc kích hoạt, BOOYAH trận sau vô địch",
+  "VD: /td 1234567890 hqua xoa1 cpr55",
 ].join("\n");
 
 /** Room prices, prizes and slots shown at the bottom of the picture (admin's board templates + slot list). */
@@ -123,7 +124,7 @@ async function mapLimit<T, R>(items: T[], n: number, fn: (x: T) => Promise<R>): 
   return out;
 }
 
-export interface TdComputed { rows: TdTeam[]; matches: number; matchIds: string[]; skipped: number; found: number; dropped: number[]; maps: TdMapCard[] }
+export interface TdComputed { rows: TdTeam[]; matches: number; matchIds: string[]; skipped: number; found: number; dropped: number[]; maps: TdMapCard[]; cpr: TdCprResult | null }
 
 /** Matches of the whole day fetched while the member was reading the slot menu (see tdPrefetch). */
 export interface TdPrefetched { found: { id: string; startTime: number | null }[]; matches: GarenaMatch[] }
@@ -135,7 +136,7 @@ export function prefetchedIn(pre: TdPrefetched, range: { start: number; end: num
 }
 
 /** Finds the game ID's custom matches in the window and adds them up by team. */
-export async function computeTd(client: Client, gameId: string, range: { start: number; end: number }, drop: number[] = [], pre?: TdPrefetched | null, slot: string | null = null): Promise<TdComputed> {
+export async function computeTd(client: Client, gameId: string, range: { start: number; end: number }, drop: number[] = [], pre?: TdPrefetched | null, slot: string | null = null, cprTarget: number | null = null): Promise<TdComputed> {
   // saved teams load while Garena answers
   const teamsP = loadTeams(client);
   teamsP.catch(() => {});
@@ -155,18 +156,24 @@ export async function computeTd(client: Client, gameId: string, range: { start: 
     }
     return null;
   });
-  const matches = details.filter((d): d is GarenaMatch => !!d && d.ranks.length > 0);
+  const fetched = details.filter((d): d is GarenaMatch => !!d && d.ranks.length > 0);
+  const cpr = cprTarget ? evaluateChampionRush(fetched, cprTarget) : null;
+  // A championship ends the race: any later matches returned by Garena are not counted.
+  const matches = cpr?.championMatch ? fetched.slice(0, cpr.championMatch) : fetched;
   const teams = aggregateTd(matches);
-  const rows = teams.slice(0, 15);
+  const rawRows = teams.slice(0, 15);
+  const championTeam = cpr?.championKey ? teams.find((t) => t.key === cpr.championKey) : null;
+  if (championTeam && !rawRows.includes(championTeam)) rawRows[14] = championTeam;
   // the BOOYAH team of each map card: a dropped (faulty) match is left out entirely, so the
   // remaining matches fill TRẬN 01–04 in play order
   const winners = matches.slice(0, TDB_MAPS).map((m) => matchWinner(m, teams));
   const extra = new Set<TdTeam>();
-  for (const w of winners) if (w && !rows.includes(w)) extra.add(w);
-  await attachTeams(client, [...rows, ...extra], await teamsP, gameId, slot);
+  for (const w of winners) if (w && !rawRows.includes(w)) extra.add(w);
+  await attachTeams(client, [...rawRows, ...extra], await teamsP, gameId, slot);
   // names/logos read after attachTeams so the cards match the table
   const maps: TdMapCard[] = winners.map((w) => (w ? { booyah: { name: w.name, logo: w.logo } } : null));
-  return { rows, matches: matches.length, matchIds: matches.map((m) => m.id), skipped, found: all.length, dropped, maps };
+  const rows = markChampionRush(rawRows, cpr);
+  return { rows, matches: matches.length, matchIds: matches.map((m) => m.id), skipped, found: all.length, dropped, maps, cpr };
 }
 
 const ddmmyyyy = (iso: string) => iso.split("-").reverse().join("/");
@@ -175,11 +182,11 @@ const ddmmyyyy = (iso: string) => iso.split("-").reverse().join("/");
 export const slotLabel = (label: string, slots: TimeSlotDef[]) => slots.find((x) => `${x.start}-${x.end}` === label)?.code ?? label;
 
 /** `slots` = the admin slot codes for the KHUNG GIỜ row (the scored one is ringed). */
-export function boardSvg(origin: string, c: Pick<TdComputed, "rows" | "matches"> & { dropped?: number[]; maps?: TdMapCard[] }, label: string, day: string, promo?: TdPromo, slots?: string[]) {
-  return tdBoardSvg({ rows: c.rows, ...(c.maps ? { maps: c.maps } : {}), label, day, matches: c.matches, origin, dropped: c.dropped ?? [], ...(promo ? { promo } : {}), ...(slots?.length ? { slots } : {}) });
+export function boardSvg(origin: string, c: Pick<TdComputed, "rows" | "matches" | "cpr"> & { dropped?: number[]; maps?: TdMapCard[] }, label: string, day: string, promo?: TdPromo, slots?: string[]) {
+  return tdBoardSvg({ rows: c.rows, ...(c.maps ? { maps: c.maps } : {}), label, day, matches: c.matches, origin, dropped: c.dropped ?? [], ...(c.cpr ? { cpr: { target: c.cpr.target, championMatch: c.cpr.championMatch } } : {}), ...(promo ? { promo } : {}), ...(slots?.length ? { slots } : {}) });
 }
-export function boardLayers(origin: string, c: Pick<TdComputed, "rows" | "matches"> & { dropped?: number[]; maps?: TdMapCard[] }, label: string, day: string, promo?: TdPromo, slots?: string[]) {
-  return tdBoardLayers({ rows: c.rows, ...(c.maps ? { maps: c.maps } : {}), label, day, matches: c.matches, origin, dropped: c.dropped ?? [], ...(promo ? { promo } : {}), ...(slots?.length ? { slots } : {}) });
+export function boardLayers(origin: string, c: Pick<TdComputed, "rows" | "matches" | "cpr"> & { dropped?: number[]; maps?: TdMapCard[] }, label: string, day: string, promo?: TdPromo, slots?: string[]) {
+  return tdBoardLayers({ rows: c.rows, ...(c.maps ? { maps: c.maps } : {}), label, day, matches: c.matches, origin, dropped: c.dropped ?? [], ...(c.cpr ? { cpr: { target: c.cpr.target, championMatch: c.cpr.championMatch } } : {}), ...(promo ? { promo } : {}), ...(slots?.length ? { slots } : {}) });
 }
 export { promoOf };
 
@@ -187,7 +194,7 @@ export { promoOf };
 export async function tdBaseLayer(client: Client, origin: string) {
   const slots = await loadTimeSlots();
   const promo = await promoOf(client, slots);
-  const { base, baseHref } = boardLayers(origin, { rows: [], matches: 0 }, "", "", promo, slots.map((x) => x.code));
+  const { base, baseHref } = boardLayers(origin, { rows: [], matches: 0, cpr: null }, "", "", promo, slots.map((x) => x.code));
   return { ok: true as const, base, baseHref, fonts: TD_FONTS.map((u) => new URL(u, origin).toString()) };
 }
 
@@ -204,7 +211,13 @@ export async function tdPick(client: Client, origin: string, m: { id: string; te
 
 const optsOf = (result: unknown): TdOptions & { day: string | null } => {
   const o = (result as { opts?: Partial<TdOptions> & { day?: unknown } } | null)?.opts;
-  return { daysBack: 0, date: null, drop: Array.isArray(o?.drop) ? o.drop.filter((n): n is number => typeof n === "number") : [], day: typeof o?.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.day) ? o.day : null };
+  return {
+    daysBack: 0,
+    date: null,
+    drop: Array.isArray(o?.drop) ? o.drop.filter((n): n is number => typeof n === "number") : [],
+    cpr: typeof o?.cpr === "number" && Number.isInteger(o.cpr) && o.cpr >= 1 && o.cpr <= 9999 ? o.cpr : null,
+    day: typeof o?.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.day) ? o.day : null,
+  };
 };
 
 const PREFETCH_MAX = 30;
@@ -282,7 +295,7 @@ async function tdRun(client: Client, origin: string, m: { id: string; uid: strin
     return { ok: true as const, done: false as const, text: msg };
   };
   let c: TdComputed;
-  try { c = await computeTd(client, req.game_id, range, opts.drop, await waitPrefetch(client, id, req.result), slotLabel(w.label, await slotsP)); }
+  try { c = await computeTd(client, req.game_id, range, opts.drop, await waitPrefetch(client, id, req.result), slotLabel(w.label, await slotsP), opts.cpr); }
   catch (e) {
     console.error("td compute", e);
     return fail(e instanceof GarenaSessionError ? `⚠️ ${e.message}` : "⚠️ Không lấy được điểm từ Garena lúc này, thử lại sau ít phút.");
@@ -299,16 +312,18 @@ async function tdRun(client: Client, origin: string, m: { id: string; uid: strin
     if (typeof bal === "number" && bal < 0) return fail(noTurnsText());
     left = typeof bal === "number" ? bal : null;
   }
-  const result = { rows: c.rows, maps: c.maps, matches: c.matches, matchIds: c.matchIds, opts: { drop: opts.drop, day: opts.day } };
+  const result = { rows: c.rows, maps: c.maps, matches: c.matches, matchIds: c.matchIds, cpr: c.cpr, opts: { drop: opts.drop, day: opts.day, cpr: opts.cpr } };
   const promo = await promoP.catch(() => undefined);
   const slotList = await slotsP.catch(() => [] as TimeSlotDef[]);
   const slotCodes = slotList.map((x) => x.code);
   const ring = slotLabel(w.label, slotList);
   await client.from("score_requests").update({ ids: c.matchIds, result: result as never, status: "sent", updated_at: new Date().toISOString() }).eq("id", id);
+  const champion = c.cpr?.championKey ? c.rows.find((r) => r.key === c.cpr?.championKey) : null;
   const caption = [
     `📊 BẢNG ĐIỂM KHUNG ${w.label} — CUSTOM AT`,
     `🎮 ID ${req.game_id} · ${ddmmyyyy(day)} · ${c.matches} trận${c.skipped ? ` (bỏ qua ${c.skipped} trận lỗi)` : ""}`,
     ...(c.dropped.length ? [`🗑 Đã bỏ trận ${tdDropLabel(c.dropped)}`] : []),
+    ...(c.cpr ? [`👑 Champion Rush mốc ${c.cpr.target}: ${champion ? `🏆 ${champion.name} VÔ ĐỊCH bằng BOOYAH trận ${c.cpr.championMatch}!` : `${Object.keys(c.cpr.activated).length} đội đã kích hoạt, chờ BOOYAH ở trận tiếp theo.`}`] : []),
     ...(left !== null ? [`🎟 Còn ${left} lượt tính điểm miễn phí`] : []),
   ].join("\n");
   return {

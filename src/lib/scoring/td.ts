@@ -15,13 +15,14 @@ export function parseTdGameId(text: string): string | null {
 }
 
 /** Slot menu in the organiser's wording, one line per admin-created time slot. */
-export function tdMenu(slots: TimeSlotDef[], gameId?: string, extra: { day?: string | null; drop?: number[] } = {}): string {
+export function tdMenu(slots: TimeSlotDef[], gameId?: string, extra: { day?: string | null; drop?: number[]; cpr?: number | null } = {}): string {
   const lines = slots.map((s, i) => `${i + 1}. ${s.start}-${s.end}`);
   return [
     "⌛ Các Khung Giờ Tính Điểm ⌛",
     ...(gameId ? ["", `🎮 ID game: ${gameId}`] : []),
     ...(extra.day ? [`📅 Ngày: ${extra.day}`] : []),
     ...(extra.drop?.length ? [`🗑 Bỏ trận: ${tdDropLabel(extra.drop)}`] : []),
+    ...(extra.cpr ? [`👑 Champion Rush: đủ ${extra.cpr} điểm kích hoạt, BOOYAH trận sau để vô địch`] : []),
     "",
     lines.join("\n\n"),
     "",
@@ -95,9 +96,9 @@ export function inTdWindow(startSec: number, askedSec: number, w: Pick<TdWindow,
  * - drop: "xoa2" → only match 2, "xoa1,2" / "xoa 3,4" / "xoa3+5" → exactly those matches,
  *   "xoa2-4" → matches 2, 3 and 4. Matches are numbered by start time.
  */
-export interface TdOptions { daysBack: number; date: string | null; drop: number[] }
+export interface TdOptions { daysBack: number; date: string | null; drop: number[]; cpr: number | null }
 export const TD_MAX_DAYS_BACK = 30;
-export const TD_NO_OPTIONS: TdOptions = { daysBack: 0, date: null, drop: [] };
+export const TD_NO_OPTIONS: TdOptions = { daysBack: 0, date: null, drop: [], cpr: null };
 
 const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
 
@@ -117,7 +118,13 @@ export function parseTdOptions(text: string): TdOptions {
   const id = parseTdGameId(text);
   let t = plain(text.replace(/^\/td\b/i, ""));
   if (id) t = t.replace(id, " ");
-  const opts: TdOptions = { daysBack: 0, date: null, drop: [] };
+  const opts: TdOptions = { daysBack: 0, date: null, drop: [], cpr: null };
+  const cpr = /\bcpr\s*(\d{1,4})\b/.exec(t);
+  if (cpr) {
+    const target = Number(cpr[1]);
+    opts.cpr = target >= 1 && target <= 9999 ? target : null;
+    t = t.slice(0, cpr.index) + " " + t.slice(cpr.index + cpr[0].length);
+  }
   const x = /\bxoa\s*(?:tran\s*)?(\d{1,2}(?:\s*-\s*\d{1,2})?(?:\s*(?:,|\+|&|;|\bva\b)\s*\d{1,2}(?:\s*-\s*\d{1,2})?)*)/.exec(t);
   if (x) { opts.drop = parseTdDrop(x[1]!.replace(/\s+/g, " ").trim()); t = t.slice(0, x.index) + " " + t.slice(x.index + x[0].length); }
   const d = /\b(\d{1,2})[/.](\d{1,2})(?:[/.](\d{2,4}))?\b/.exec(t);
@@ -256,6 +263,8 @@ export interface TdTeam {
   points: number;
   matches: number;
   logo: string | null;
+  /** Champion Rush crown: active after reaching the target, champion after a later Booyah. */
+  cpr?: "active" | "champion";
 }
 
 const norm = (s: string) => s.trim().replace(/\s+/g, " ").toUpperCase();
@@ -306,8 +315,52 @@ export function matchWinner<T extends Pick<TdTeam, "name" | "ids">>(m: GarenaMat
   return (name && teams.find((t) => norm(t.name) === name)) || null;
 }
 
+/** Plain Champion Rush state, safe to store with the score request and return to the web. */
+export interface TdCprResult {
+  target: number;
+  /** team key → the 1-based match in which that team reached the target */
+  activated: Record<string, number>;
+  championKey: string | null;
+  /** 1-based match of the championship-winning Booyah */
+  championMatch: number | null;
+}
+
+/**
+ * Champion Rush is evaluated in play order. Activation happens after the match that reaches the
+ * target, so that same match's Booyah cannot crown the team. Only a team activated before the
+ * current match can win; the first such Booyah ends the race.
+ */
+export function evaluateChampionRush(matches: GarenaMatch[], target: number): TdCprResult {
+  const activated = new Map<string, number>();
+  let championKey: string | null = null;
+  let championMatch: number | null = null;
+  for (let i = 0; i < matches.length && !championKey; i++) {
+    const teams = aggregateTd(matches.slice(0, i + 1));
+    const alreadyActive = new Set(activated.keys());
+    for (const team of teams) if (team.points >= target && !activated.has(team.key)) activated.set(team.key, i + 1);
+    const winner = matchWinner(matches[i]!, teams);
+    if (winner && alreadyActive.has(winner.key)) {
+      championKey = winner.key;
+      championMatch = i + 1;
+    }
+  }
+  return { target, activated: Object.fromEntries(activated), championKey, championMatch };
+}
+
+/** Adds crown markers and puts a CPR champion first; ordinary point order is otherwise preserved. */
+export function markChampionRush(teams: TdTeam[], cpr: TdCprResult | null): TdTeam[] {
+  if (!cpr) return teams;
+  const marked: TdTeam[] = teams.map((team): TdTeam => {
+    if (team.key === cpr.championKey) return { ...team, cpr: "champion" as const };
+    if (cpr.activated[team.key]) return { ...team, cpr: "active" as const };
+    const { cpr: _unused, ...plain } = team;
+    return plain;
+  });
+  return marked.sort((a, b) => Number(b.cpr === "champion") - Number(a.cpr === "champion"));
+}
+
 /** Text version of the board (sent when the bot cannot draw the picture). */
-export function tdTextTable(rows: Pick<TdTeam, "name" | "booyah" | "kills" | "points">[], label: string, matches: number): string {
-  const lines = rows.slice(0, 15).map((r, i) => `${String(i + 1).padStart(2, "0")}. ${r.name} — ${r.points}đ · ${r.kills} kill${r.booyah ? ` · ${r.booyah} booyah` : ""}`);
+export function tdTextTable(rows: Pick<TdTeam, "name" | "booyah" | "kills" | "points" | "cpr">[], label: string, matches: number): string {
+  const lines = rows.slice(0, 15).map((r, i) => `${String(i + 1).padStart(2, "0")}. ${r.cpr === "champion" ? "🏆 " : r.cpr === "active" ? "👑 " : ""}${r.name} — ${r.points}đ · ${r.kills} kill${r.booyah ? ` · ${r.booyah} booyah` : ""}`);
   return [`📊 BẢNG ĐIỂM KHUNG ${label} — CUSTOM AT`, `${matches} trận`, "", ...lines].join("\n");
 }

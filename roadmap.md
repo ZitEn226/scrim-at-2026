@@ -1,5 +1,12 @@
 # Roadmap
 
+## Request 2026-11-29 — Champion Rush (CPR)
+- [x] Nhận `/td ID cpr55` với mốc điểm tuỳ chỉnh; giữ tương thích các tuỳ chọn ngày/xoá trận.
+- [x] Kích hoạt CPR khi đủ mốc; chỉ đội đã kích hoạt BOOYAH ở trận sau mới vô địch.
+- [x] Thêm vương miện nhỏ cho đội đã kích hoạt và vương miện vàng cho nhà vô địch trên bảng web/ảnh bot.
+- [x] 344 kiểm thử qua; dữ liệu thật 10H kích hoạt đúng 5 đội ở mốc 55; chạy trọn yêu cầu bot, lưu/đọc kết quả và dọn dữ liệu thử.
+- [ ] Xuất bản, cài lại bot và thử gửi ảnh CPR trong Zalo thật — cần máy và tài khoản Zalo của người dùng.
+
 ## Request 2026-11-29 — bảng bot, logo và HUB PIC
 - [x] /xoabang một/nhiều bảng; /guiall giờ/all/danh sách, bỏ bảng đã kết thúc.
 - [x] Sửa PNG ZIP phòng giải, bỏ gửi logo phòng thường; bảng phòng riêng B1/B2 và tự gửi trước 5 phút.

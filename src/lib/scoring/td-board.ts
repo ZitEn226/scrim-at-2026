@@ -62,7 +62,9 @@ const C = {
   flame4: "#c8100f",
 } as const;
 
-export interface TdBoardRow { name: string; booyah: number; kills: number; points: number; logo?: string | null | undefined }
+export type TdCrown = "active" | "champion";
+export interface TdBoardRow { name: string; booyah: number; kills: number; points: number; logo?: string | null | undefined; cpr?: TdCrown | undefined }
+export interface TdBoardCpr { target: number; championMatch: number | null }
 /** One room type in the advert: fee, prizes, slots as the organiser writes them ("10H", "1H CPR"). */
 export interface TdPromoRoom { fee: string; price: number; prizes: readonly string[]; slots: readonly string[] }
 export interface TdPromo { giai: TdPromoRoom; thuong: TdPromoRoom }
@@ -83,6 +85,8 @@ export interface TdBoardInput {
   promo?: TdPromo;
   /** the admin's slot list for the KHUNG GIỜ row (the scored slot gets the red ring) */
   slots?: readonly string[];
+  /** Champion Rush target and the match that crowned the champion, when enabled */
+  cpr?: TdBoardCpr;
 }
 
 export const DEFAULT_TD_PROMO: TdPromo = {
@@ -471,6 +475,15 @@ function baseContent(origin: string, _promo: TdPromo, slots: readonly string[]):
 /** Shadowed text without a filter (the per-request layer stays filter-free so it draws fast). */
 const shText = (attrs: string, body: string, dy = 2) => `<text ${attrs.replace(/fill="[^"]*"/, 'fill="#000" fill-opacity="0.85"').replace(/ y="([\d.]+)"/, (_, y) => ` y="${f1(Number(y) + dy)}"`)}>${body}</text><text ${attrs}>${body}</text>`;
 
+/** Small vector crown: chrome while Champion Rush is active, gold for the champion. */
+export function crownSvg(x: number, y: number, size: number, kind: TdCrown): string {
+  const gold = kind === "champion";
+  const fill = gold ? "#ffc62e" : "#ebebeb";
+  const edge = gold ? "#fff0a6" : "#a190ff";
+  const s = size / 32;
+  return `<g data-cpr="${kind}" transform="translate(${f1(x)} ${f1(y)}) scale(${f1(s)})" stroke-linejoin="round"><path d="M3 10 8 16 16 5 24 16 29 10 27 25H5Z" fill="${fill}" stroke="${edge}" stroke-width="1.6"/><path d="M6 28H26" stroke="${fill}" stroke-width="3"/><circle cx="3" cy="9" r="2.5" fill="${fill}"/><circle cx="16" cy="4" r="2.5" fill="${fill}"/><circle cx="29" cy="9" r="2.5" fill="${fill}"/></g>`;
+}
+
 /** Logo disc of the live board: the team's logo, or its first letters. */
 function disc(id: string, x: number, y: number, r: number, name: string, logo: string | null | undefined, lead: boolean, size: number): string {
   let out = `<circle cx="${x}" cy="${y}" r="${r}" fill="#121212" stroke="${lead ? C.ink : C.white}" stroke-opacity="${lead ? 1 : 0.5}" stroke-width="1.5"/>`;
@@ -490,6 +503,7 @@ function topContent(input: TdBoardInput, slots: readonly string[]): string {
   // OVERALL note: after N matches (+ dropped)
   out += shText(`x="${L}" y="${SIDE_Y + 80}" font-family="AT Mono Bold" font-size="15" letter-spacing="0.3" fill="${C.dim}"`, esc(`SAU ${String(matches).padStart(2, "0")} TRẬN`));
   if (input.dropped?.length) out += shText(`x="${L}" y="${SIDE_Y + 102}" font-family="AT Mono Bold" font-size="15" letter-spacing="0.3" fill="${C.top}"`, esc(`BỎ TRẬN ${input.dropped.join(", ")}`));
+  if (input.cpr) out += shText(`x="${R}" y="${SIDE_Y + 102}" text-anchor="end" font-family="AT Mono Bold" font-size="15" letter-spacing="0.3" fill="${C.booyah}"`, esc(input.cpr.championMatch ? `CPR ${input.cpr.target} · VÔ ĐỊCH TRẬN ${input.cpr.championMatch}` : `CHAMPION RUSH · MỐC ${input.cpr.target}`));
   // date
   const d = (day || "").split("/").map((s) => s.trim()).join(" / ") || "HÔM NAY";
   out += shText(`x="${L + 150}" y="${DATE_Y + 6}" font-family="AT Black" font-size="46" letter-spacing="-1.6" fill="${C.chrome}"`, esc(d.toUpperCase()), 3);
@@ -529,11 +543,12 @@ function topContent(input: TdBoardInput, slots: readonly string[]): string {
   const lead = rows[0];
   if (lead) {
     out += disc("lead", L + 112, FB_Y + 126, 64, lead.name, lead.logo, false, 46);
+    if (lead.cpr) out += crownSvg(L + 146, FB_Y + 40, 54, lead.cpr);
     const name = fitName(lead.name, 20);
     let size = 46;
     const maxW = R - 3 * 150 - 50 - (L + 230);
     while (size > 26 && wideW(name, size) > maxW) size -= 1;
-    out += shText(`x="${L + 230}" y="${FB_Y + 164}" font-family="AT Black" font-size="${size}" letter-spacing="-1.2" fill="${C.white}"`, esc(name), 3);
+    out += shText(`x="${L + 230}" y="${FB_Y + 164}" font-family="AT Black" font-size="${size}" letter-spacing="-1.2" fill="${lead.cpr === "champion" ? C.booyah : C.white}"`, esc(name), 3);
     const statX = R - 3 * 150 - 10;
     [lead.booyah, lead.kills, lead.points].forEach((v, i) => {
       out += shText(`x="${statX + i * 150}" y="${FB_Y + 196}" font-family="AT Black" font-size="54" letter-spacing="-2" fill="${C.chrome}"`, String(v), 3);
@@ -550,6 +565,7 @@ function topContent(input: TdBoardInput, slots: readonly string[]): string {
     const lr = 16;
     const lx = cx.name + lr;
     out += disc(`lg${i}`, lx, mid, lr, r.name, r.logo, leadRow, 11);
+    if (r.cpr) out += crownSvg(lx + 9, mid - 24, 25, r.cpr);
     const ink = leadRow ? C.ink : C.white;
     out += `<text x="${cx.name + lr * 2 + 14}" y="${mid + 9}" font-family="AT Wide" font-size="25" fill="${ink}">${esc(fitName(r.name))}</text>`;
     const num = leadRow ? C.ink : C.chrome;

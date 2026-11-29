@@ -63,13 +63,14 @@ function ScoringPage() {
   const [windowText, setWindowText] = useState("1");
   const [day, setDay] = useState(() => new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10));
   const [drop, setDrop] = useState("");
+  const [cpr, setCpr] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
 
   const run = async () => {
     setBusy("compute"); setResult(null);
     try {
-      const r = await computeScoresFn({ data: { gameId: gameId.trim(), window: windowText, day, drop } });
+      const r = await computeScoresFn({ data: { gameId: gameId.trim(), window: windowText, day, drop, cpr: cpr.trim() ? Number(cpr) : null } });
       setResult(r);
       if (!r.matches) toast.message("Không tìm thấy trận custom nào của ID này trong khung giờ.");
     } catch (e) { toast.error(e instanceof Error ? e.message : "Không tính được điểm."); }
@@ -82,7 +83,7 @@ function ScoringPage() {
       const { svgToPng } = await import("@/lib/scoring/svg-png");
       const a = document.createElement("a");
       a.href = await svgToPng(result.svg, TDB_W, TDB_H);
-      a.download = `bang-diem-${result.label.replace(/[^0-9]+/g, "-")}.png`;
+      a.download = `bang-diem-${result.label.replace(/[^0-9]+/g, "-")}${result.cpr ? `-cpr${result.cpr.target}` : ""}.png`;
       a.click();
     } catch { toast.error("Không tạo được ảnh."); } finally { setBusy(null); }
   };
@@ -106,13 +107,17 @@ function ScoringPage() {
               <label className="block space-y-1 text-xs text-muted-foreground">Bỏ trận (tuỳ chọn) — “2” = chỉ bỏ trận 2 · “1,2” = bỏ trận 1 và 2
                 <Input value={drop} onChange={(e) => setDrop(e.target.value)} placeholder="để trống = tính hết" className="max-w-[260px]" />
               </label>
-              <Button type="button" variant="neon" onClick={() => void run()} disabled={busy === "compute" || !/^\d{5,15}$/.test(gameId.trim())}>{busy === "compute" ? <Loader2 className="animate-spin" /> : <Calculator />} Tính điểm</Button>
+              <label className="block space-y-1 text-xs text-muted-foreground">Mốc Champion Rush (tuỳ chọn) — đủ mốc kích hoạt, BOOYAH trận sau vô địch
+                <Input value={cpr} onChange={(e) => setCpr(e.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="VD: 55 · để trống = tính thường" inputMode="numeric" className="max-w-[260px]" />
+              </label>
+              <Button type="button" variant="neon" onClick={() => void run()} disabled={busy === "compute" || !/^\d{5,15}$/.test(gameId.trim()) || (!!cpr && Number(cpr) < 1)}>{busy === "compute" ? <Loader2 className="animate-spin" /> : <Calculator />} Tính điểm</Button>
             </div>
           </Panel>
           {result && (
             <Panel title={`Kết quả — ${result.matches} trận`}>
               {result.skipped > 0 && <p className="mb-3 text-sm text-destructive">Bỏ qua {result.skipped} trận không đọc được.</p>}
               {result.dropped.length > 0 && <p className="mb-3 text-sm text-muted-foreground">Đã bỏ trận {result.dropped.join(", ")}.</p>}
+              {result.cpr && <p className="mb-3 text-sm text-muted-foreground">👑 Champion Rush mốc {result.cpr.target}: {result.cpr.championKey ? `${result.rows.find((r) => r.key === result.cpr?.championKey)?.name ?? result.cpr.championKey} vô địch bằng BOOYAH trận ${result.cpr.championMatch}.` : `${Object.keys(result.cpr.activated).length} đội đã kích hoạt; chờ một đội đã kích hoạt BOOYAH ở trận tiếp theo.`}</p>}
               {!result.rows.length ? <p className="text-sm text-muted-foreground">Không có trận nào trong khung giờ này.</p> : (
                 <Button type="button" variant="ghostNeon" onClick={() => void download()} disabled={!!busy}>{busy === "png" ? <Loader2 className="animate-spin" /> : <Download />} Tải ảnh</Button>
               )}

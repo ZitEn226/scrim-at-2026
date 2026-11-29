@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { aggregateTd, inTdWindow, parseTdGameId, parseTdReply, parseTurnsCommand, parseBuyPacks, buyQuote, tdAccess, tdBoxWindow, tdMenu, tdWindowRange, TD_BUY, TD_TURNS } from "@/lib/scoring/td";
+import { aggregateTd, evaluateChampionRush, inTdWindow, markChampionRush, parseTdGameId, parseTdReply, parseTurnsCommand, parseBuyPacks, buyQuote, tdAccess, tdBoxWindow, tdMenu, tdWindowRange, TD_BUY, TD_TURNS, type GarenaMatch } from "@/lib/scoring/td";
 import { DEFAULT_TIME_SLOTS } from "@/lib/time-slots/time-slots";
 
 /** unix seconds of a Vietnam (UTC+7) clock time */
@@ -100,6 +100,71 @@ describe("adding Garena matches up by team", () => {
       { id: "2", startTime: null, ranks: [{ rank: 1, teamName: "ARI RESA BAD", booyah: 1, kill: 20, score: 37, playerAccountIds: ["11674298**", "88212558**", "20512965**", "89942273**"] }] },
     ]);
     expect(rows.map((r) => [r.name, r.points, r.matches])).toEqual([["ARI RESA BAD", 47, 2]]);
+  });
+});
+
+describe("Champion Rush (CPR)", () => {
+  const rank = (teamName: string, score: number, booyah = 0, id = teamName) => ({ rank: booyah ? 1 : 2, teamName, score, booyah, kill: 0, playerAccountIds: [id] });
+  const match = (id: string, ranks: ReturnType<typeof rank>[]): GarenaMatch => ({ id, startTime: Number(id), ranks });
+
+  it("reads a custom CPR target together with the existing /td options", async () => {
+    const { parseTdOptions } = await import("@/lib/scoring/td");
+    expect(parseTdOptions("/td 1234567890 cpr55").cpr).toBe(55);
+    expect(parseTdOptions("/td 1234567890 CPR 80 hqua xoa1,2")).toMatchObject({ cpr: 80, daysBack: 1, drop: [1, 2] });
+    expect(parseTdOptions("/td 1234567890").cpr).toBeNull();
+  });
+
+  it("reaching the exact target activates CPR, but Booyah in that same match is not the championship", () => {
+    const cpr = evaluateChampionRush([match("1", [rank("AT", 55, 1)])], 55);
+    expect(cpr.activated).toEqual({ AT: 1 });
+    expect(cpr.championKey).toBeNull();
+    expect(cpr.championMatch).toBeNull();
+  });
+
+  it("an activated team becomes champion only by Booyah in a later match", () => {
+    const cpr = evaluateChampionRush([
+      match("1", [rank("AT", 55, 1)]),
+      match("2", [rank("AT", 10, 1)]),
+    ], 55);
+    expect(cpr).toMatchObject({ championKey: "AT", championMatch: 2 });
+  });
+
+  it("Booyah below the target continues the tournament instead of winning", () => {
+    const cpr = evaluateChampionRush([
+      match("1", [rank("AT", 55, 0)]),
+      match("2", [rank("VCA", 12, 1), rank("AT", 0, 0)]),
+    ], 55);
+    expect(cpr.championKey).toBeNull();
+    expect(cpr.activated).toEqual({ AT: 1 });
+  });
+
+  it("another team can activate later and win after its own activation match", () => {
+    const cpr = evaluateChampionRush([
+      match("1", [rank("AT", 55, 0), rank("VCA", 20, 1)]),
+      match("2", [rank("VCA", 40, 1), rank("AT", 0, 0)]),
+      match("3", [rank("VCA", 8, 1), rank("AT", 0, 0)]),
+    ], 55);
+    expect(cpr.activated).toEqual({ AT: 1, VCA: 2 });
+    expect(cpr).toMatchObject({ championKey: "VCA", championMatch: 3 });
+  });
+
+  it("only the champion gets the gold crown and is placed first", () => {
+    const teams = aggregateTd([match("1", [rank("AT", 60, 1), rank("VCA", 100, 0)])]);
+    const rows = markChampionRush(teams, { target: 55, activated: { AT: 1, VCA: 1 }, championKey: "AT", championMatch: 2 });
+    expect(rows.map((r) => [r.name, r.cpr])).toEqual([["AT", "champion"], ["VCA", "active"]]);
+    expect(markChampionRush(teams, null)).toBe(teams);
+  });
+
+  it("draws small activation crowns and a gold champion crown on the current board", async () => {
+    const { tdBoardSvg } = await import("@/lib/scoring/td-board");
+    const svg = tdBoardSvg({
+      rows: [{ name: "AT", booyah: 2, kills: 12, points: 65, cpr: "champion" }, { name: "VCA", booyah: 0, kills: 8, points: 56, cpr: "active" }],
+      label: "13H", day: "29/11/2026", matches: 3, origin: "https://a.test", cpr: { target: 55, championMatch: 3 },
+    });
+    expect(svg).toContain('data-cpr="champion"');
+    expect(svg).toContain('data-cpr="active"');
+    expect(svg).toContain("#ffc62e");
+    expect(svg).toContain("CPR 55 · VÔ ĐỊCH TRẬN 3");
   });
 });
 

@@ -12,7 +12,7 @@ async function admin() {
 
 /** Admin: the same computation the bot runs — game ID + window → team totals and the picture. */
 export const computeScoresFn = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ gameId: z.string().regex(/^\d{5,15}$/, "ID game gồm 5–15 chữ số"), window: z.string().trim().min(1).max(40), day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), drop: z.string().trim().max(40).default("") }))
+  .inputValidator(z.object({ gameId: z.string().regex(/^\d{5,15}$/, "ID game gồm 5–15 chữ số"), window: z.string().trim().min(1).max(40), day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), drop: z.string().trim().max(40).default(""), cpr: z.number().int().min(1).max(9999).nullable().default(null) }))
   .handler(async ({ data }) => {
     const client = await admin();
     const { loadTimeSlots } = await import("@/lib/time-slots/time-slots.functions");
@@ -23,9 +23,9 @@ export const computeScoresFn = createServerFn({ method: "POST" })
     const range = tdDayRange(data.day, w);
     const { computeTd, boardSvg, promoOf, slotLabel } = await import("./td.server");
     const { getRequest } = await import("@tanstack/react-start/server");
-    const [c, promo] = await Promise.all([computeTd(client, data.gameId, range, data.drop ? parseTdDrop(data.drop) : [], null, slotLabel(w.label, slots)), promoOf(client, slots)]);
+    const [c, promo] = await Promise.all([computeTd(client, data.gameId, range, data.drop ? parseTdDrop(data.drop) : [], null, slotLabel(w.label, slots), data.cpr), promoOf(client, slots)]);
     const dayLabel = data.day.split("-").reverse().join("/");
-    return { label: w.label, matches: c.matches, skipped: c.skipped, dropped: c.dropped, rows: c.rows, svg: boardSvg(new URL(getRequest().url).origin, c, slotLabel(w.label, slots), dayLabel, promo, slots.map((x) => x.code)) };
+    return { label: w.label, matches: c.matches, skipped: c.skipped, dropped: c.dropped, rows: c.rows, cpr: c.cpr, svg: boardSvg(new URL(getRequest().url).origin, c, slotLabel(w.label, slots), dayLabel, promo, slots.map((x) => x.code)) };
   });
 
 /** Admin: is a Garena session set, and whose is it (the value itself never leaves the server). */

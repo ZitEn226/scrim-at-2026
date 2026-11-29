@@ -322,6 +322,7 @@ function Commands() {
     ["/td + ID game", "Box tính điểm: ai cũng dùng (trừ 1 lượt miễn phí). Chọn khung giờ → bot gửi ảnh bảng điểm. Box ID-MK: chỉ admin, trưởng/phó nhóm, tự tính đúng khung giờ của box (box 13H → 13:00-15:00)."],
     ["/td ID hqua · hkia · 3ngay · 20/11", "Tính trận của ngày trước: hôm qua, hôm kia, 3 ngày trước, hoặc đúng ngày 20/11 (tối đa 30 ngày)."],
     ["/td ID xoa2 · xoa1,2", "Bỏ trận khỏi bảng điểm: xoa2 = chỉ bỏ trận 2, xoa1,2 = bỏ trận 1 và 2, xoa2-4 = bỏ trận 2, 3, 4. Ghép được với ngày: /td ID hqua xoa1."],
+    ["/td ID cpr55", "Champion Rush mốc 55 (số tuỳ chọn): đội đủ mốc được vương miện kích hoạt; phải BOOYAH ở trận sau mới vô địch và nhận vương miện vàng. Ghép được với ngày/xoá trận."],
     ["/diemdanh · /luot", "Ai cũng dùng: điểm danh mỗi ngày +3 lượt tính điểm; xem số lượt. Đăng ký phòng thường +4, phòng giải +8 (cộng dồn)."],
     ["/mualuot", "Người chơi mua 100 lượt giá 10K: bot gửi mã chuyển khoản + QR, người chơi gửi ảnh bill, admin bấm Xác nhận ở mục Lượt tính điểm."],
     ["Reply /congluot · /truluot", "Admin trả lời tin người chơi: /congluot = +100 lượt (gói 10K), /congluot 10 = +10, /truluot 3 = trừ 3."],

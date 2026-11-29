@@ -1270,6 +1270,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_delete_logo_entry: { Args: { p_id: string }; Returns: string }
+      admin_remove_tournament_entry: {
+        Args: { p_board: string; p_team: string }
+        Returns: undefined
+      }
       join_team_slot: {
         Args: {
           p_generation: number

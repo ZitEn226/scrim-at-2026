@@ -1,5 +1,11 @@
 # Roadmap
 
+## Request 2026-11-29 — admin xoá logo/đội mọi lúc
+- [x] Nút thùng rác của admin xoá logo phòng thường và đội phòng giải mọi lúc, không bị chốt 5 phút.
+- [x] Giữ giới hạn cho người chơi; chỉ phiên admin mới dùng được quyền xoá đặc biệt; bot /huy dùng cùng đường xoá admin.
+- [x] Đã thử xoá thật trên bảng thường/giải đóng và quá hạn, xác nhận quyền anon/authenticated bị từ chối, dọn toàn bộ dữ liệu thử; 353 kiểm thử và typecheck đạt.
+- [ ] Xuất bản để nút xoá trên trang chính thức nhận bản sửa; thử lại đội thật do người dùng chọn.
+
 ## Request 2026-11-29 — admin đóng/mở bảng mọi lúc
 - [x] Admin đóng hoặc mở lại bảng bất cứ lúc nào; mở lại sau giờ chốt cho phép đăng ký/sửa tiếp.
 - [x] Giữ chốt tự động trước 5 phút khi admin chưa mở lại; kiểm tra web, database và bot.

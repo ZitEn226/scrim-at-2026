@@ -235,7 +235,10 @@ export async function cleanupEntryTeam(client: Client, teamId: string | null, b:
   const { data: sameBoard } = await client.from("match_board_entries").select("id").eq("board_id", b.id).eq("team_id", teamId).limit(1);
   if (!sameBoard?.length) {
     const { data: logoBoard } = await client.from("logo_boards").select("id").eq("play_date", b.play_date).eq("kind", "giai").eq("time_slot", b.time_slot).eq("board_no", b.board_no).maybeSingle();
-    if (logoBoard) await client.from("registration_teams").delete().eq("board_id", logoBoard.id).eq("team_id", teamId);
+    if (logoBoard) {
+      const { error } = await client.rpc("admin_remove_tournament_entry", { p_board: logoBoard.id, p_team: teamId });
+      if (error && !error.message.includes("Không tìm thấy")) throw new Error(error.message);
+    }
   }
   const { data: slotBoards } = await client.from("match_boards").select("id").eq("play_date", b.play_date).eq("kind", "giai").eq("time_slot", b.time_slot);
   const ids = (slotBoards ?? []).map((x) => x.id);

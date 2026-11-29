@@ -332,14 +332,9 @@ export const deleteLogoEntryFn = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data }) => {
     const client = await admin();
-    const { data: row } = await client
-      .from("logo_entries")
-      .select("logo_path")
-      .eq("id", data.id)
-      .maybeSingle();
-    const { error } = await client.from("logo_entries").delete().eq("id", data.id);
-    if (error) throw new Error("Không xoá được team.");
-    if (row?.logo_path) await client.storage.from(BUCKET).remove([row.logo_path]);
+    const { data: logoPath, error } = await client.rpc("admin_delete_logo_entry", { p_id: data.id });
+    if (error) throw new Error(error.message || "Không xoá được team.");
+    if (logoPath) await client.storage.from(BUCKET).remove([logoPath]);
     return { ok: true };
   });
 
@@ -347,19 +342,11 @@ export const removeTournamentEntryFn = createServerFn({ method: "POST" })
   .inputValidator(z.object({ boardId: z.string().uuid(), teamId: z.string().uuid() }))
   .handler(async ({ data }) => {
     const client = await admin();
-    const { data: board } = await client
-      .from("logo_boards")
-      .select("play_date,time_slot,registration_override")
-      .eq("id", data.boardId)
-      .single();
-    if (!board || (!board.registration_override && registrationClosed(board.play_date, board.time_slot, await loadTimeSlots())))
-      throw new Error("Bảng đã chốt trước giờ bắn 5 phút.");
-    const { error } = await client
-      .from("registration_teams")
-      .delete()
-      .eq("board_id", data.boardId)
-      .eq("team_id", data.teamId);
-    if (error) throw new Error("Không bỏ được đội khỏi bảng.");
+    const { error } = await client.rpc("admin_remove_tournament_entry", {
+      p_board: data.boardId,
+      p_team: data.teamId,
+    });
+    if (error) throw new Error(error.message || "Không bỏ được đội khỏi bảng.");
     return { ok: true };
   });
 

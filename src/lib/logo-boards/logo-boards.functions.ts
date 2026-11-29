@@ -68,6 +68,7 @@ async function boardsWithCounts(onlyOpen: boolean, kind?: "giai" | "thuong") {
   let q = client
     .from("logo_boards")
     .select("id, title, time_slot, seats, is_open, kind, board_no, play_date")
+    .eq("bot_deleted", false)
     .order("sort_order")
     .order("created_at");
   if (onlyOpen) q = q.eq("is_open", true).eq("play_date", vnDate());
@@ -110,6 +111,7 @@ export const submitLogoEntryFn = createServerFn({ method: "POST" })
     const { data: board, error } = await client
       .from("logo_boards")
       .select("id, is_open, seats, time_slot, play_date, kind")
+      .eq("bot_deleted", false)
       .eq("id", data.boardId)
       .maybeSingle();
     if (error || !board || board.kind !== "thuong") throw new Error("Không tìm thấy bảng này.");
@@ -130,6 +132,8 @@ export const submitLogoEntryFn = createServerFn({ method: "POST" })
     if (refusal) throw new Error(refusal);
     const img = decodeImage(data.logo);
     const id = crypto.randomUUID();
+    const { randomTeamKey, hashTeamKey } = await import("@/lib/live-match/team-sharing");
+    const editKey = randomTeamKey();
     const path = `logo-boards/${board.id}/${id}.${img.ext}`;
     const { error: upError } = await client.storage
       .from(BUCKET)
@@ -145,13 +149,44 @@ export const submitLogoEntryFn = createServerFn({ method: "POST" })
         game_ids: data.gameIds,
         logo_path: path,
         code_names: data.codeNames,
+        edit_token_hash: await hashTeamKey(editKey),
       });
     if (insError) {
       await client.storage.from(BUCKET).remove([path]);
       throw new Error(insError.message);
     }
-    return { ok: true };
+    return { ok: true, id, key: editKey, boardId: board.id };
   });
+
+const logoAccess = z.object({ id: z.string().uuid(), key: z.string().min(24).max(100) });
+async function ownLogoEntry(access: z.infer<typeof logoAccess>) {
+  const client = await db();
+  const { hashTeamKey } = await import("@/lib/live-match/team-sharing");
+  const hash = await hashTeamKey(access.key);
+  const { data: row, error } = await client.from("logo_entries").select("*").eq("id", access.id).eq("edit_token_hash", hash).maybeSingle();
+  if (error || !row) throw new Error("Không tìm thấy đăng ký của bạn trên thiết bị này.");
+  return { client, row, hash };
+}
+export const getOwnLogoEntryFn = createServerFn({ method: "POST" }).inputValidator(logoAccess).handler(async ({ data }) => {
+  const { client, row } = await ownLogoEntry(data);
+  const { data: board } = await client.from("logo_boards").select("title,play_date,time_slot,bot_deleted").eq("id", row.board_id).single();
+  if (!board || board.bot_deleted) throw new Error("Bảng đã được xoá.");
+  const logo = row.logo_path ? (await client.storage.from(BUCKET).createSignedUrl(row.logo_path, SIGNED_FOR)).data?.signedUrl : null;
+  return { boardId: row.board_id, title: board.title, playDate: board.play_date, timeSlot: board.time_slot, teamName: row.team_name, logo: logo ?? null };
+});
+export const moveOwnLogoEntryFn = createServerFn({ method: "POST" }).inputValidator(logoAccess.extend({ boardId: z.string().uuid() })).handler(async ({ data }) => {
+  const { client, hash } = await ownLogoEntry(data);
+  const { error } = await client.rpc("move_logo_entry", { p_id: data.id, p_hash: hash, p_board: data.boardId });
+  if (error) throw new Error(error.message);
+  return { ok: true };
+});
+export const deleteOwnLogoEntryFn = createServerFn({ method: "POST" }).inputValidator(logoAccess).handler(async ({ data }) => {
+  const { client, row, hash } = await ownLogoEntry(data);
+  const { error } = await client.from("logo_entries").delete().eq("id", row.id).eq("edit_token_hash", hash);
+  if (error) throw new Error(error.message);
+  if (row.logo_path) await client.storage.from(BUCKET).remove([row.logo_path]);
+  return { ok: true };
+});
 
 /** Admin: every board with its entries (logos as short-lived links). */
 export const listAdminLogoBoardsFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -206,6 +241,7 @@ export const listAdminLogoBoardsFn = createServerFn({ method: "GET" }).handler(a
     (entries[j.board_id] ??= []).push({
       id: `${j.board_id}:${t.id}`,
       teamName: t.display_name || t.game_name,
+      gameName: t.game_name,
       zaloName: "",
       gameIds,
       logo,

@@ -9,7 +9,7 @@ import payQrAsset from "@/assets/zalo/at-pay-qr.jpg.asset.json";
 
 import { guardSettings, payInfoSettings, payTdSettings } from "../../../zalo-bot/guard.mjs";
 
-import { boardPosts, boardsToday, listBoxes, pendingLinks, reminderWork } from "./boards.server";
+import { automaticBoardWork, boardPosts, boardsToday, listBoxes, pendingLinks, reminderWork } from "./boards.server";
 
 export async function db() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -78,6 +78,7 @@ export async function botConfig(client: Client, settings: Awaited<ReturnType<typ
 /** Work for the bot: boards the admin asked to post again, team links not delivered yet. */
 export async function botWork(client: Client, origin: string, settings: Awaited<ReturnType<typeof getSettings>>) {
   await client.from("bot_settings").update({ last_seen_at: new Date().toISOString() }).eq("id", 1);
+  await automaticBoardWork(client, settings);
   return {
     archives: await (await import("@/lib/registration/archives.server")).archiveWork(client).catch((error: unknown) => {
       console.error("registration-archives", error);

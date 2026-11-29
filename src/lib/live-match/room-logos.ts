@@ -1,4 +1,4 @@
-import frameAsset from "@/assets/live/room-logo-frame-ring.png.asset.json";
+import { TEAM_AVATAR_FRAME, TEAM_AVATAR_CIRCLE } from "./avatar-frame";
 import logoAsset from "@/assets/live/custom-at-logo.png.asset.json";
 import { ROOM_AVATARS, type RoomRow } from "./room-table";
 
@@ -7,8 +7,8 @@ export type LogoFrame = "custom" | "plain";
 export const ROOM_LOGO_SIZE = 1000;
 
 /**
- * Ring frame geometry (1000×1000, measured on the frame art): the chrome/red ring is a slightly wide
- * ellipse. The art's centre is see-through; a dark plate sits under it, the team logo on the plate.
+ * Legacy ellipse geometry retained for existing placement consumers; new exports use
+ * TEAM_AVATAR_CIRCLE and the same round HUD-art asset as LIVE.
  */
 export const FRAME_RING = { cx: 500.9, cy: 501.4, rx: 463.3, ry: 436.5 } as const;
 /** The logo is clipped to this ellipse, just inside the ring's inner edge. */
@@ -37,6 +37,7 @@ function load(src: string) {
   if (!p) {
     p = (async () => {
       const img = new Image();
+      img.crossOrigin = "anonymous";
       img.src = src;
       await img.decode();
       return img;
@@ -105,11 +106,6 @@ export function logoPlacement(img: { width: number; height: number }, box: LogoB
   return { sx: box.x, sy: box.y, sw: box.w, sh: box.h, dx: cx - (box.w * s) / 2, dy: cy - (box.h * s) / 2, dw: box.w * s, dh: box.h * s };
 }
 
-function ellipse(g: CanvasRenderingContext2D, e: { cx: number; cy: number; rx: number; ry: number }, k = 1) {
-  g.beginPath();
-  g.ellipse(e.cx, e.cy, e.rx * k, e.ry * k, 0, 0, Math.PI * 2);
-}
-
 /** 1000×1000 PNG canvas: the logo inside the Custom AT ring frame, or the logo alone on transparency. */
 async function drawRoomLogo(src: string, frame: LogoFrame) {
   const img = await load(src);
@@ -121,24 +117,13 @@ async function drawRoomLogo(src: string, frame: LogoFrame) {
   g.imageSmoothingEnabled = true;
   g.imageSmoothingQuality = "high";
   if (frame === "custom") {
-    const art = await load(frameAsset.url);
-    // dark plate under the see-through centre (and under the ring's soft inner glow)
-    const { cx, cy, rx } = FRAME_RING;
-    const plate = g.createRadialGradient(cx, cy, 0, cx, cy, rx);
-    plate.addColorStop(0, "#1c1b1f");
-    plate.addColorStop(0.75, "#121114");
-    plate.addColorStop(1, "#08080a");
-    g.fillStyle = plate;
-    ellipse(g, FRAME_RING, 1.08);
-    g.fill();
-    // team logo, clipped to the hole
-    const p = logoPlacement(img, contentBox(img));
-    g.save();
-    ellipse(g, FRAME_HOLE);
-    g.clip();
-    g.drawImage(img, p.sx, p.sy, p.sw, p.sh, p.dx, p.dy, p.dw, p.dh);
+    const art = await load(TEAM_AVATAR_FRAME);
+    const box = contentBox(img);
+    const { cx, cy, radius } = TEAM_AVATAR_CIRCLE;
+    g.save(); g.beginPath(); g.arc(cx, cy, radius, 0, Math.PI * 2); g.clip();
+    const s = box.solid ? Math.max(840 / box.w, 840 / box.h) : 800 / Math.hypot(box.w, box.h);
+    g.drawImage(img, box.x, box.y, box.w, box.h, cx - box.w * s / 2, cy - box.h * s / 2, box.w * s, box.h * s);
     g.restore();
-    // ring frame on top
     g.drawImage(art, 0, 0, ROOM_LOGO_SIZE, ROOM_LOGO_SIZE);
   } else {
     const s = Math.min(ROOM_LOGO_SIZE / img.width, ROOM_LOGO_SIZE / img.height);

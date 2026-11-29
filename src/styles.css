@@ -636,7 +636,8 @@
 
 /* Team logo frame: one round dark disc + thin chrome ring for every team, whatever the uploaded file looks like. */
 .team-logo { position: relative; }
-.team-logo-disc { position: absolute; inset: 0; overflow: hidden; border-radius: 999px; isolation: isolate;
+.team-avatar-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.team-logo-disc { position: absolute; inset: 8%; overflow: hidden; border-radius: 999px; isolation: isolate;
   background: radial-gradient(circle at 50% 35%, oklch(0.24 0 0), oklch(0.12 0 0) 72%);
   box-shadow: inset 0 0 0 1.5px oklch(1 0 0 / 0.28), inset 0 0 0 4px oklch(0 0 0 / 0.35), 0 0 0 1px oklch(0 0 0 / 0.5); }
 .team-logo-disc::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;

@@ -10,6 +10,7 @@ import { teamKey } from "@/lib/live-match/standings";
 import { loadTimeSlots } from "@/lib/time-slots/time-slots.functions";
 import { hashTeamKey, randomTeamKey } from "@/lib/live-match/team-sharing";
 import { registrationGuidance } from "./registration-guidance";
+import { boardHasNotEnded, boardReleased, missingReminderBucket, parseBoardSelection } from "./board-selection";
 import type { WelcomeMessage } from "../../../zalo-bot/welcome.mjs";
 
 import { acceptsBoardControl, acceptsRegistration, approvedMessage, boardIsFull, boardMessage, cancelMatches, parseCancelCommand, parseDeleteSlotCommand, parseReplacementCommand, parseVirtualCommand, freeSeat, KIND_LABEL, memberCode, parseRegisterCommand, parseTemplates, planRealRegistration, slotClock, slotMinutes, type BoardKind, type BoardTemplates, type BoxRole } from "./boards";
@@ -114,6 +115,8 @@ export async function claimBox(client: Client, c: { groupId: string; name: strin
 }
 
 async function getOrCreateBoard(client: Client, t: BoardTemplates, date: string, kind: BoardKind, slot: string, boardNo: number) {
+  const { data: hidden } = await client.from("logo_boards").select("id").eq("play_date", date).eq("kind", kind).eq("time_slot", slot).eq("board_no", boardNo).eq("bot_deleted", true).maybeSingle();
+  if (hidden) throw new Error("Bảng này đã được xoá hôm nay. Chọn bảng khác.");
   const find = () => client.from("match_boards").select("*").eq("play_date", date).eq("kind", kind).eq("time_slot", slot).eq("board_no", boardNo).maybeSingle();
   const { data } = await find();
   if (data) return data;
@@ -142,7 +145,8 @@ export async function renderBoard(client: Client, b: BoardRow) {
 }
 
 /** Persist one delivery per enabled main box; the bot acknowledges each after sending. */
-export async function queueBoardForMains(client: Client, b: BoardRow) {
+export async function queueBoardForMains(client: Client, b: BoardRow, explicit = false) {
+  if (!explicit && !boardReleased(b, await loadTimeSlots())) return [] as { id: string; groupId: string; text: string }[];
   const { data: boxes } = await client.from("zalo_boxes").select("group_id").eq("role", "main").eq("enabled", true).not("group_id", "is", null);
   const groupIds = [...new Set((boxes ?? []).map((x) => x.group_id).filter((x): x is string => !!x))];
   if (!groupIds.length) return [] as { id: string; groupId: string; text: string }[];
@@ -178,6 +182,8 @@ export async function registerFromReply(client: Client, settings: Settings, m: {
   if (!board.post_group_id && m.groupId) await client.from("match_boards").update({ post_group_id: m.groupId }).eq("id", board.id);
   await touchMembers(client, [{ uid: m.uid, name: m.name, groupId: m.groupId }]);
   const label = `${slotClock(cmd.slot)} B${cmd.boardNo} ${KIND_LABEL[cmd.kind].toLowerCase()}`;
+  const silent = !boardReleased(board, await loadTimeSlots());
+  const replyText = (entries: { seat: number; team_name: string }[]) => silent ? `✅ Đã lên slot ${cmd.team} — ${label}. Bảng sẽ gửi khi tới lượt khung giờ này.` : boardText(board, entries, boxLink);
   for (let attempt = 0; attempt < 4; attempt++) {
     const entries = await entriesOf(client, board.id);
     const plan = planRealRegistration(entries, board.seats, cmd.team, teamKey);
@@ -188,9 +194,9 @@ export async function registerFromReply(client: Client, settings: Settings, m: {
       if (!same.zalo_uid) {
         await client.from("match_board_entries").update({ zalo_uid: m.uid, zalo_name: m.name.slice(0, 80), source_group_id: m.groupId, updated_at: new Date().toISOString() }).eq("id", same.id);
         const after = await entriesOf(client, board.id);
-        return { result: "ok" as const, boardId: board.id, text: boardText(board, after, boxLink), posts: await queueBoardForMains(client, board), added: false, full: false, missingBox: !board.group_link && !boxLink };
+        return { result: "ok" as const, boardId: board.id, text: replyText(after), silent, posts: await queueBoardForMains(client, board), added: false, full: false, missingBox: !board.group_link && !boxLink };
       }
-      return { result: "ok" as const, boardId: board.id, text: boardText(board, entries, boxLink), posts: [], added: false, full: false, missingBox: !board.group_link && !boxLink };
+      return { result: "ok" as const, boardId: board.id, text: replyText(entries), silent, posts: [], added: false, full: false, missingBox: !board.group_link && !boxLink };
     }
     const identity = { team_name: cmd.team, zalo_uid: m.uid, zalo_name: m.name.slice(0, 80), source_group_id: m.groupId, is_virtual: false, team_id: null, team_link_key: null, approved_at: null, link_sent_at: null, updated_at: new Date().toISOString() };
     const { error } = plan.type === "insert"
@@ -199,7 +205,7 @@ export async function registerFromReply(client: Client, settings: Settings, m: {
     if (!error) {
       const after = await entriesOf(client, board.id);
       const posts = await queueBoardForMains(client, board);
-      return { result: "ok" as const, boardId: board.id, text: boardText(board, after, boxLink), posts, added: true, full: await claimFullNotice(client, board), missingBox: !board.group_link && !boxLink, kind: cmd.kind, team: cmd.team };
+      return { result: "ok" as const, boardId: board.id, text: replyText(after), silent, posts, added: true, full: await claimFullNotice(client, board), missingBox: !board.group_link && !boxLink, kind: cmd.kind, team: cmd.team };
     }
     if (error.code !== "23505") throw new Error("Không thêm được team vào bảng.");
   }
@@ -298,7 +304,52 @@ export async function broadcastBoardByCommand(client: Client, settings: Settings
   const boxes = await listBoxes(client);
   if (!acceptsBoardControl(groupId, boxes)) return { ok: true as const, text: await boardByCommand(client, settings, text), posts: [] };
   const b = await getOrCreateBoard(client, templatesOf(settings), vnDate(), cmd.kind, cmd.slot, cmd.boardNo);
-  return { ok: true as const, text: `📣 Đã gửi bảng ${slotClock(b.time_slot)} B${b.board_no} tới tất cả box chính.`, posts: await queueBoardForMains(client, b) };
+  return { ok: true as const, text: `📣 Đã gửi bảng ${slotClock(b.time_slot)} B${b.board_no} tới tất cả box chính.`, posts: await queueBoardForMains(client, b, true) };
+}
+
+export async function bulkBoardCommand(client: Client, settings: Settings, groupId: string, text: string, remove = false) {
+  const boxes = await listBoxes(client);
+  if (!acceptsRegistration(groupId, boxes)) return { ok: false, text: "Lệnh chỉ dùng trong box chính hoặc box lệnh admin.", posts: [] };
+  const selection = parseBoardSelection(text, templatesOf(settings), remove);
+  if (!selection) return { ok: false, text: remove ? "Gõ /xoabang 10H B1 25K, 13H B2 25K" : "Gõ /guiall 10H, /guiall all hoặc /guiall 10H B1 25K, 13H B2 25K", posts: [] };
+  await (await import("@/lib/registration/daily-boards.server")).ensureDailyBoards(client);
+  const { data: registrationBoards } = await client.from("logo_boards").select("kind,time_slot,board_no,play_date").eq("play_date", vnDate()).eq("bot_deleted", false).order("board_no").limit(500);
+  for (const b of registrationBoards ?? []) {
+    if (b.time_slot && (b.kind === "giai" || b.kind === "thuong")) await getOrCreateBoard(client, templatesOf(settings), b.play_date, b.kind, b.time_slot, b.board_no);
+  }
+  const now = Date.now();
+  const since = new Date(now + 7 * 3600_000 - 86400_000).toISOString().slice(0, 10);
+  const { data, error } = await client.from("match_boards").select("*").gte("play_date", remove ? vnDate() : since).lte("play_date", vnDate()).order("play_date").order("time_slot").order("board_no").limit(500);
+  if (error) throw new Error("Không đọc được bảng.");
+  const slots = await loadTimeSlots();
+  const selected = (data ?? []).filter((b) => (selection.type === "all" || (selection.type === "slot" ? b.time_slot === selection.slot : selection.boards.some((t) => t.slot === b.time_slot && t.kind === b.kind && t.boardNo === b.board_no))) && (remove || boardHasNotEnded(b, slots, now)));
+  if (!selected.length) return { ok: false, text: "Không có bảng phù hợp đang chạy hoặc sắp diễn ra.", posts: [] };
+  if (remove) {
+    for (const b of selected) {
+      const hidden = await client.from("logo_boards").update({ bot_deleted: true, is_open: false }).eq("kind", b.kind).eq("play_date", b.play_date).eq("time_slot", b.time_slot).eq("board_no", b.board_no);
+      if (hidden.error) throw new Error("Không đóng được bảng đăng ký.");
+      const deleted = await client.from("match_boards").delete().eq("id", b.id);
+      if (deleted.error) throw new Error("Không xoá được bảng đấu.");
+    }
+    return { ok: true, text: `✅ Đã xoá ${selected.length} bảng hôm nay; không xoá box Zalo hay hồ sơ team.`, posts: [] };
+  }
+  const posts = [];
+  for (const b of selected) posts.push(...await queueBoardForMains(client, b, true));
+  return { ok: true, text: `📣 Đã xếp gửi ${selected.length} bảng đang chạy/sắp diễn ra tới tất cả box chính.`, posts };
+}
+
+/** Existing bot work poll releases the next slot; no additional recurring scheduler. */
+export async function automaticBoardWork(client: Client, settings: Settings) {
+  await (await import("@/lib/registration/daily-boards.server")).ensureDailyBoards(client);
+  const slots = await loadTimeSlots();
+  const { data: registrations } = await client.from("logo_boards").select("kind,time_slot,board_no,play_date").eq("play_date", vnDate()).eq("bot_deleted", false).order("board_no").limit(500);
+  for (const r of registrations ?? []) {
+    if (!r.time_slot || (r.kind !== "giai" && r.kind !== "thuong") || !boardReleased({ play_date: r.play_date, time_slot: r.time_slot }, slots)) continue;
+    const b = await getOrCreateBoard(client, templatesOf(settings), r.play_date, r.kind, r.time_slot, r.board_no);
+    if (b.auto_posted_at) continue;
+    const { error } = await client.rpc("queue_automatic_board", { p_board: b.id });
+    if (error) throw new Error("Không xếp gửi tự động được bảng.");
+  }
 }
 
 /**
@@ -516,9 +567,6 @@ export async function tongTran(client: Client, slotArg: string | null, groupId?:
   return { ok: true as const, slot: o.time_slot, text: o.text, images: signed.filter((u): u is string => !!u) };
 }
 
-/** Minutes since midnight, Vietnam time. */
-const vnMinutes = (now = Date.now()) => { const d = new Date(now + 7 * 3600_000); return d.getUTCHours() * 60 + d.getUTCMinutes(); };
-
 type TeamCheck = { logo: boolean; name: boolean; code: boolean };
 /** What a team still has to do on its link: logo, team name, name code (members with game IDs). */
 async function teamChecks(client: Client, teamIds: string[]) {
@@ -537,11 +585,12 @@ async function teamChecks(client: Client, teamIds: string[]) {
  * board's ID/password box, tagging every registered player, listing what each team still lacks.
  */
 export async function reminderWork(client: Client, before: number) {
-  if (!before) return [];
-  const { reminderMessage, reminderDue } = await import("./boards");
-  const now = vnMinutes();
-  const { data: boards } = await client.from("match_boards").select("*").eq("play_date", vnDate()).is("reminded_at", null);
-  const due = (boards ?? []).filter((b) => reminderDue(b.time_slot, now, before));
+  void before;
+  const { reminderMessage } = await import("./boards");
+  const now = Date.now();
+  const slots = await loadTimeSlots();
+  const { data: boards } = await client.from("match_boards").select("*").eq("play_date", vnDate()).order("time_slot").limit(500);
+  const due = (boards ?? []).filter((b) => missingReminderBucket(b.play_date, b.time_slot, slots, b.reminded_at, now) !== null);
   if (!due.length) return [];
   const { data: rooms } = await client.from("zalo_boxes").select("kind, time_slot, board_no, group_id, enabled").eq("role", "room");
   const out: { boardId: string; groupId: string; text: string; uids: string[] }[] = [];
@@ -553,11 +602,24 @@ export async function reminderWork(client: Client, before: number) {
       continue;
     }
     const checks = await teamChecks(client, entries.map((e) => e.team_id).filter((x): x is string => !!x));
+    const { data: logoBoard } = await client.from("logo_boards").select("id,kind").eq("play_date", b.play_date).eq("time_slot", b.time_slot).eq("board_no", b.board_no).eq("kind", b.kind).eq("bot_deleted", false).maybeSingle();
+    const roster = logoBoard ? await (await import("@/lib/registration/archives.server")).boardRoster(client, logoBoard) : [];
+    for (const e of entries) {
+      const matches = roster.filter((t) => teamKey(t.name) === teamKey(e.team_name) || (t.gameName && teamKey(t.gameName) === teamKey(e.team_name)));
+      const t = matches.length === 1 ? matches[0] : null;
+      if (t) checks.set(e.id, { logo: !!t.logo, name: !!t.name.trim(), code: t.members.some((m) => !!m.gameId && !!(m.codeName || m.name)) });
+    }
+    const checkFor = (e: (typeof entries)[number]) => checks.get(e.id) ?? (e.team_id ? checks.get(e.team_id) : null);
+    const missing = entries.filter((e) => { const c = checkFor(e); return !c || !c.logo || !c.name || (b.kind === "giai" && !c.code); });
+    if (!missing.length) continue;
+    const window = slots.find((s) => s.code === b.time_slot);
+    if (!window) continue;
+    const minutes = Math.ceil((Date.parse(`${b.play_date}T${window.start}:00+07:00`) - now) / 60_000);
     out.push({
       boardId: b.id,
       groupId: box.group_id,
-      uids: [...new Set(entries.map((e) => e.zalo_uid).filter((u): u is string => !!u))],
-      text: reminderMessage({ slot: b.time_slot, boardNo: b.board_no, kind: b.kind as BoardKind, minutes: before, teams: entries.map((e) => ({ seat: e.seat, name: e.team_name, check: e.team_id ? checks.get(e.team_id) ?? null : null })) }),
+      uids: [...new Set(missing.map((e) => e.zalo_uid).filter((u): u is string => !!u))],
+      text: reminderMessage({ slot: b.time_slot, boardNo: b.board_no, kind: b.kind as BoardKind, minutes, teams: missing.map((e) => ({ seat: e.seat, name: e.team_name, check: checkFor(e) ?? null })) }),
     });
   }
   return out;

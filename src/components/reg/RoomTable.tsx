@@ -50,13 +50,13 @@ export function RoomSheet({ slot, date, rows, highlight }: { slot: string; date:
         })}
       </div>
       <div className="rm-rule-box"><b>LƯU Ý:</b> Các team phải ghi <b>ĐÚNG TÊN DÀI</b>, <b>TÊN NGẮN</b> và mang <b>ĐÚNG AVATAR</b> như bảng trên thì mới hiện đúng thông tin trong phòng và trên bảng điểm.</div>
-      <div className="ms-mono mt-3 flex justify-between text-xs text-muted-foreground"><span>Khung giờ: 13H · 15H · 20H · 22H · 23H40</span><span>Muốn có tương lai — đăng ký ngay Custom AT</span></div>
+      <div className="ms-mono mt-3 flex justify-between text-xs text-muted-foreground"><span>Khung giờ: {slot}</span><span>Muốn có tương lai — đăng ký ngay Custom AT</span></div>
     </div>
   );
 }
 
 /** Scaled on-screen preview of the room sheet + PNG download. */
-export function RoomTable({ slot, rows, highlight }: { slot: string; rows: RoomRow[]; highlight?: string | undefined }) {
+export function RoomTable({ slot, rows, highlight, playDate }: { slot: string; rows: RoomRow[]; highlight?: string | undefined; playDate?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState(false);
@@ -72,18 +72,15 @@ export function RoomTable({ slot, rows, highlight }: { slot: string; rows: RoomR
     return () => ro.disconnect();
   }, []);
   const now = new Date();
-  const date = `${String(now.getDate()).padStart(2, "0")} / ${String(now.getMonth() + 1).padStart(2, "0")} / ${now.getFullYear()}`;
+  const date = playDate ?? `${String(now.getDate()).padStart(2, "0")} / ${String(now.getMonth() + 1).padStart(2, "0")} / ${now.getFullYear()}`;
   const download = async () => {
     const node = ref.current?.firstElementChild as HTMLElement | null;
     if (!node) return;
     setBusy(true);
     try {
-      const { toPng } = await import("html-to-image");
-      await document.fonts.ready;
-      await Promise.all(Array.from(node.querySelectorAll("img")).map((img) => (img.complete ? null : new Promise((r) => { img.addEventListener("load", r, { once: true }); img.addEventListener("error", r, { once: true }); }))));
-      const opts = { pixelRatio: 2, cacheBust: false, width: node.offsetWidth, height: node.offsetHeight, style: { transform: "none" } } as const;
-      await toPng(node, opts);
-      const url = await toPng(node, opts);
+      const { roomSheetSvg, ROOM_SHEET_HEIGHT } = await import("@/lib/registration/room-sheet");
+      const { svgToPng } = await import("@/lib/scoring/svg-png");
+      const url = await svgToPng(roomSheetSvg(slot, date, rows.map((r) => ({ name: r.displayName, gameName: r.gameName }))), 980, ROOM_SHEET_HEIGHT);
       const a = document.createElement("a");
       a.href = url;
       a.download = roomImageName(slot, now);

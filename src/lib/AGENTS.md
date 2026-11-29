@@ -11,5 +11,5 @@
 - AI extraction runs in a server function (`src/lib/ai/`) and returns logo/avatar boxes as image fractions; the browser crops them and discards near-uniform (empty-slot) crops.
 - The landscape (1920×1080) OBS board lives in `src/lib/landscape/` (geometry, fx, render) with its own measured geometry and two template assets (MVP / champion); `ScoreboardData.layout` picks portrait or landscape, and its renderer uses absolute time (transition → data fill → endless loop) because OBS plays it live instead of as a GIF.
 - Landscape background effects (lightning, fire, embers) are clipped to the area outside `FOREGROUND` rects so they read as behind the panels; keep those rects non-overlapping (even-odd clip).
-- The room-logo frame is the user's ring art with its centre made see-through (`room-logo-frame-ring.png`); `live-match/room-logos.ts` draws a dark plate, then the logo scaled until its farthest visible pixel meets the measured ring ellipse, then the art on top. Re-measure `FRAME_RING` if the art changes.
+- Room-logo exports and LIVE use the same transparent round HUD-art frame from `live-match/avatar-frame.ts`; its measured 420px inner radius clips logos, while the older ellipse helpers remain compatibility utilities only.
 <!-- AGENT-MEMORY:END -->

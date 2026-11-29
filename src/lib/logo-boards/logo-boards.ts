@@ -20,6 +20,11 @@ export const logoEntryInputSchema = z.object({
 });
 export type LogoEntryInput = z.infer<typeof logoEntryInputSchema>;
 
+/** Picking another board replaces the selection; picking the current one clears it. */
+export function selectSingleBoard(selected: string[], boardId: string): string[] {
+  return selected.includes(boardId) ? [] : [boardId];
+}
+
 export const logoBoardInputSchema = z.object({
   title: z.string().trim().min(1, "Nhập tên bảng.").max(60),
   timeSlot: slotCodeSchema.nullable(),
@@ -45,6 +50,7 @@ export interface LogoBoard {
 export interface LogoEntry {
   id: string;
   teamName: string;
+  gameName?: string;
   zaloName: string;
   gameIds: string[];
   logo: string | null;

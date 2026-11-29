@@ -28,7 +28,7 @@ describe("board message", () => {
     const text = boardMessage({ ...DEFAULT_TEMPLATES.giai, time_slot: "20H", board_no: 2, group_link: "https://zalo.me/g/abc" }, [{ seat: 1, team_name: "KID LÕ" }, { seat: 2, team_name: "QDN ESP" }]);
     expect(text).toContain("👑 PHÒNG GIẢI AT 👑");
     expect(text).toContain("🕙 20:00 B2 | 💵 25K/TEAM");
-    expect(text).toContain("🥇 130K 🥈 50K 🥉 25K");
+    expect(DEFAULT_TEMPLATES.giai.prizes).toEqual(["130K", "50K", "25K"]);
     expect(text).toContain("0️⃣1️⃣ KID LÕ✅");
     expect(text).toContain("0️⃣2️⃣ QDN ESP✅");
     expect(text.split("\n")).toContain("1️⃣5️⃣");

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronDown, Copy, FileArchive, Loader2, Lock, Plus, Trash2, Unlock } from "lucide-react";
+import { ChevronDown, Copy, Download, FileArchive, Loader2, Lock, Plus, Trash2, Unlock } from "lucide-react";
 import { toast } from "sonner";
 
 import { Panel } from "@/components/AppNav";
@@ -21,6 +21,10 @@ import { useSiteOrigin } from "@/lib/obs-origin";
 import { useSlotCodes } from "@/lib/time-slots/use-time-slots";
 import { buildZip } from "@/lib/zip";
 import { vnDate } from "@/lib/honors/honors";
+import { ROOM_AVATARS } from "@/lib/live-match/room-table";
+import { RoomTable } from "@/components/reg/RoomTable";
+import hubPack from "@/assets/hub/HUB-PIC-goc-can-khop.zip.asset.json";
+import mapTeam from "@/assets/hub/MapTeamBG-preserved.png.asset.json";
 
 type Board = LogoBoard & { entries: LogoEntry[] };
 
@@ -68,7 +72,7 @@ export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKin
     const { renderRoomLogo, roomLogoFileName } = await import("@/lib/live-match/room-logos");
     const files = await Promise.all(b.entries.flatMap((e, i) => e.logo ? [{ e, i }] : []).map(async ({ e, i }) => ({
       name: roomLogoFileName(i + 1) ?? logoFileName(i + 1, e.teamName, "png"),
-      data: await renderRoomLogo(e.logo!, "plain"),
+      data: await renderRoomLogo(e.logo ?? "", "custom"),
     })));
     const ids = b.entries.map((e, i) => `${String(i + 1).padStart(2, "0")}\t${e.teamName}\t${e.gameIds.join(", ")}\tZalo: ${e.zaloName || "-"}`).join("\n");
     files.push({ name: "danh-sach.txt", data: new TextEncoder().encode(ids) });
@@ -105,6 +109,10 @@ export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKin
       <Panel title="Link đăng ký" action={<Button type="button" variant="ghostNeon" size="sm" onClick={() => { void navigator.clipboard.writeText(link); toast.success("Đã chép link."); }}><Copy /> Chép link</Button>}>
         <p className="break-all font-mono text-sm">{link}</p>
       </Panel>
+      <div className="flex flex-wrap items-center gap-4 border-y border-border py-3">
+        <img src={mapTeam.url} alt="Khung HUB PIC MapTeamBG cân đối" width={292} height={122} className="w-48 max-w-full" />
+        <Button variant="ghostNeon" size="sm" asChild><a href={hubPack.url} download="HUB-PIC-goc-can-khop.zip"><Download /> Tải HUB PIC</a></Button>
+      </div>
       <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card/40 px-4 py-3 text-sm">
         <span><b>B1 cố định mỗi ngày.</b> Chỉ cần thêm B2, B3 khi bảng đầu gần đủ.</span>
         <span className="text-xs text-muted-foreground">Khóa đăng ký trước giờ bắn 5 phút</span>
@@ -122,7 +130,7 @@ export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKin
               {!boards.length ? <p className="text-sm text-muted-foreground">B1 sẽ tự xuất hiện sau khi tải lại.</p> : (
                 <div className="space-y-2">
                   {boards.map((b) => (
-                    <details key={b.id} className="group rounded-xl border border-border bg-background/40" open={b.boardNo === 1 && boards.length === 1}>
+                    <details key={b.id} className="group rounded-lg border border-border bg-background/40">
                       <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 p-3">
                         <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" />
                         <span className="font-display text-lg font-bold">B{b.boardNo}</span>
@@ -164,6 +172,10 @@ export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKin
                             ))}
                           </ul>
                         )}
+                        {b.kind === "giai" && <details className="mt-3 border-t border-border pt-3">
+                          <summary className="cursor-pointer text-sm font-semibold text-primary">Bảng logo · {slot} B{b.boardNo}</summary>
+                          <div className="mt-3"><RoomTable slot={`${slot} B${b.boardNo}`} playDate={b.playDate} rows={b.entries.map((e, i) => ({ id: e.id, no: i + 1, gameName: e.gameName || e.teamName, displayName: e.teamName, avatar: ROOM_AVATARS[i] ?? null }))} /></div>
+                        </details>}
                       </div>
                     </details>
                   ))}

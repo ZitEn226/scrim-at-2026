@@ -310,9 +310,12 @@ function Members({ members, total }: { members: PanelData["members"]; total: num
 
 function Commands() {
   const rows: [string, string][] = [
-    ["Reply bill: AT 13H B1 25K", "Admin, trong box chính: xếp team AT vào 13:00 bảng 1 phòng giải (8K = phòng thường). Bot gửi bảng mới ngay."],
+    ["Reply bill: AT 13H B1 25K", "Admin: xếp team ngay. Bảng tương lai chưa gửi đến khi khung trước bắt đầu được 8 phút: 10:08 → 13H; 13:08 → 15H. Cả giải và thường."],
     ["Reply /huy · /huy 13H B1", "Admin, trong box chính: trả lời tin của người chơi để huỷ slot hôm nay của người đó. Có nhiều slot thì ghi rõ giờ/bảng; cũng có thể ghi giá hoặc tên team, VD /huy AT 20H 8K."],
     ["/bang 13H B1 25K", "Admin: gửi lại bảng đó vào box đang chat."],
+    ["/xoabang 10H B1 25K, 13H B2 25K", "Admin, box chính/box lệnh: xoá một hoặc nhiều bảng hôm nay, không xoá hồ sơ đội hoặc box Zalo."],
+    ["/guiall 10H · /guiall all", "Admin: gửi tất cả bảng khung đó hoặc mọi khung giờ chưa kết thúc vào các box chính, gồm giải/thường."],
+    ["/guiall 10H B1 25K, 13H B2 25K", "Admin: gửi các bảng cụ thể còn đang chạy hoặc sắp diễn ra."],
     ["/tongtran", "Admin: gửi ảnh bảng điểm tổng + MVP tổng (sau khi trang LIVE đủ 4 trận). Trong box ID-MK tự hiểu khung giờ; ở box chính gõ /tongtran 20H."],
     ["/boxchinh", "Admin: đặt box đang chat làm box chính."],
     ["/boxtinhdiem", "Admin: đặt box đang chat làm box tính điểm (ai cũng dùng /td ở đó)."],

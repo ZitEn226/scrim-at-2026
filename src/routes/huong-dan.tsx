@@ -151,9 +151,11 @@ const chapters: { id: string; title: string; steps: string[] }[] = [
     "Muốn tắt bot hẳn ở một box: mục “Box bot đang ở” → bấm Đang bật để chuyển thành Đã tắt.",
   ] },
   { id: "lenh", title: "14 · Toàn bộ lệnh của bot", steps: [
-    "Reply bill: AT 13H B1 25K — admin, trong box chính: xếp team vào bảng và gửi bảng.",
+    "Reply bill: AT 13H B1 25K — admin, trong box chính hoặc box lệnh: xếp team ngay. Bảng giờ xa chưa gửi; 10:08 mới gửi 13H, 13:08 mới gửi 15H, theo giờ bắt đầu khung trước cộng 8 phút.",
     "Reply /huy — admin, trong box chính: huỷ slot hôm nay của tài khoản được reply. Có nhiều slot thì gõ /huy 13H B1; có thể lọc thêm bằng giá hoặc tên team, ví dụ /huy AT 20H 8K.",
     "/boxlenh — admin: đặt box đang chat làm box lệnh; /bang 13H B1 25K từ box này gửi bảng tới tất cả box chính.",
+    "/xoabang 10H B1 25K, 13H B2 25K — xoá một/nhiều bảng hôm nay, giữ box Zalo và hồ sơ đội.",
+    "/guiall 10H — gửi mọi bảng khung đó; /guiall all — gửi tất cả bảng chưa kết thúc; /guiall 10H B1 25K, 13H B2 25K — chọn cụ thể. Cả phòng giải và thường, bỏ bảng đã hết giờ.",
     "Trong box lệnh: reply tin đăng ký team mới với /thay AT,VCA 13H B1 25K — VCA chiếm slot AT và người mới được tự duyệt; /xoa AT 13H B1 25K — xoá slot; /slotao AT,VCA,BCE 13H B1 25K — lên slot ảo, đăng ký thật tự thay dần và báo khi đủ 15 team.",
     "/tongtran (hoặc /tongtran 20H) — admin: gửi ảnh bảng điểm tổng + MVP tổng.",
     "/boxchinh — admin: đặt box đang chat làm box chính.",

@@ -387,19 +387,20 @@ export const joinTournamentBoardFn = createServerFn({ method: "POST" })
   .inputValidator(teamAccessSchema.extend({ boardId: z.string().uuid(), join: z.boolean().default(true) }))
   .handler(async ({ data }) => {
     const { client, row } = await invited(data);
-    const { data: board } = await client.from("logo_boards").select("*").eq("id", data.boardId).eq("kind", "giai").maybeSingle();
+    const { data: board } = await client.from("logo_boards").select("*").eq("id", data.boardId).eq("kind", "giai").eq("bot_deleted", false).maybeSingle();
     if (!board) throw new Error("Không tìm thấy bảng giải.");
     const { registrationClosed } = await import("@/lib/registration/deadline");
     const { loadTimeSlots } = await import("@/lib/time-slots/time-slots.functions");
     if (!board.is_open || registrationClosed(board.play_date, board.time_slot, await loadTimeSlots())) throw new Error("Bảng đã đóng trước giờ bắn 5 phút.");
-    const result = data.join
-      ? await client.from("registration_teams").upsert({ board_id: board.id, team_id: row.id }, { onConflict: "board_id,team_id", ignoreDuplicates: true })
-      : await client.from("registration_teams").delete().eq("board_id", board.id).eq("team_id", row.id);
+    const result = await client.rpc("select_tournament_board", { p_team: row.id, p_board: board.id, p_join: data.join });
     if (result.error) throw new Error(result.error.message);
     // Keep the existing slot aggregate for Live identity, without collapsing the registration board roster.
     if (data.join && board.time_slot) {
       const {data: collection} = await client.from("team_collections").select("generation").eq("id", row.collection_id).single();
-      if (collection) await client.from("team_participations").upsert({team_id:row.id,collection_id:row.collection_id,generation:collection.generation,time_slot:board.time_slot},{onConflict:"team_id,generation,time_slot",ignoreDuplicates:true});
+      if (collection) {
+        await client.from("team_participations").delete().eq("team_id", row.id).eq("generation", collection.generation).neq("time_slot", board.time_slot);
+        await client.from("team_participations").upsert({team_id:row.id,collection_id:row.collection_id,generation:collection.generation,time_slot:board.time_slot},{onConflict:"team_id,generation,time_slot",ignoreDuplicates:true});
+      }
     }
     return {ok:true};
   });

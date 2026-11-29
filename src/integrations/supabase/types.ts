@@ -422,6 +422,7 @@ export type Database = {
       logo_boards: {
         Row: {
           board_no: number
+          bot_deleted: boolean
           created_at: string
           id: string
           is_open: boolean
@@ -435,6 +436,7 @@ export type Database = {
         }
         Insert: {
           board_no?: number
+          bot_deleted?: boolean
           created_at?: string
           id?: string
           is_open?: boolean
@@ -448,6 +450,7 @@ export type Database = {
         }
         Update: {
           board_no?: number
+          bot_deleted?: boolean
           created_at?: string
           id?: string
           is_open?: boolean
@@ -466,6 +469,7 @@ export type Database = {
           board_id: string
           code_names: Json
           created_at: string
+          edit_token_hash: string | null
           game_ids: string[]
           id: string
           logo_path: string | null
@@ -477,6 +481,7 @@ export type Database = {
           board_id: string
           code_names?: Json
           created_at?: string
+          edit_token_hash?: string | null
           game_ids?: string[]
           id?: string
           logo_path?: string | null
@@ -488,6 +493,7 @@ export type Database = {
           board_id?: string
           code_names?: Json
           created_at?: string
+          edit_token_hash?: string | null
           game_ids?: string[]
           id?: string
           logo_path?: string | null
@@ -573,6 +579,7 @@ export type Database = {
       }
       match_boards: {
         Row: {
+          auto_posted_at: string | null
           board_no: number
           box_id: string
           box_password: string
@@ -594,6 +601,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          auto_posted_at?: string | null
           board_no: number
           box_id?: string
           box_password?: string
@@ -615,6 +623,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          auto_posted_at?: string | null
           board_no?: number
           box_id?: string
           box_password?: string
@@ -684,6 +693,7 @@ export type Database = {
           group_id: string
           logo_sent_at: string | null
           payload: Json
+          sheet_sent_at: string | null
         }
         Insert: {
           board_id: string
@@ -692,6 +702,7 @@ export type Database = {
           group_id: string
           logo_sent_at?: string | null
           payload: Json
+          sheet_sent_at?: string | null
         }
         Update: {
           board_id?: string
@@ -700,6 +711,7 @@ export type Database = {
           group_id?: string
           logo_sent_at?: string | null
           payload?: Json
+          sheet_sent_at?: string | null
         }
         Relationships: [
           {
@@ -1232,6 +1244,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      move_logo_entry: {
+        Args: { p_board: string; p_hash: string; p_id: string }
+        Returns: undefined
+      }
       order_team_slot: {
         Args: {
           p_collection: string
@@ -1241,9 +1257,14 @@ export type Database = {
         }
         Returns: undefined
       }
+      queue_automatic_board: { Args: { p_board: string }; Returns: number }
       reset_team_board: {
         Args: { p_hash: string; p_id: string }
         Returns: number
+      }
+      select_tournament_board: {
+        Args: { p_board: string; p_join: boolean; p_team: string }
+        Returns: undefined
       }
       td_checkin: {
         Args: { p_amount: number; p_day: string; p_name: string; p_uid: string }

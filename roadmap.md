@@ -1,5 +1,16 @@
 # Roadmap
 
+## Request 2026-11-29 — bảng bot, logo và HUB PIC
+- [x] /xoabang một/nhiều bảng; /guiall giờ/all/danh sách, bỏ bảng đã kết thúc.
+- [x] Sửa PNG ZIP phòng giải, bỏ gửi logo phòng thường; bảng phòng riêng B1/B2 và tự gửi trước 5 phút.
+- [x] Đăng ký logo một bảng, cho chuyển/xoá an toàn trước hạn.
+- [x] Giữ 42 ảnh HUB PIC nguyên từng byte; chỉ căn đường chia MapTeamBG, giữ tên/kích thước cả 43 ảnh. Bộ ZIP tải ở quản trị.
+- [x] Khung avatar tròn dùng chung ảnh cho LIVE/web/bot, lấy nét viền từ HUB PIC gốc.
+- [x] Slot tương lai lên âm thầm; tự gửi bảng kế tiếp sau 8 phút từ giờ bắt đầu khung trước (10:08 → 13H; 13:08 → 15H), cả giải/thường.
+- [x] Nhắc đúng người thiếu thông tin mỗi 5 phút trong giờ trước trận, dừng khi chốt.
+- [x] Kiểm thử quy tắc; thử web tải B2 có 11 đội, chuyển/xoá đăng ký, chặn ID trùng và mã sửa sai; thử xoá hai bảng bằng API bot, dọn bảng thử.
+- [ ] Xuất bản, cài lại bot và xác nhận gửi bảng/ZIP/tag trong Zalo thật — cần máy và tài khoản Zalo của người dùng.
+
 ## Request 2026-11-28 — box lệnh admin, thao tác slot và slot ảo
 - [x] Hoàn tất B1 mặc định hằng ngày và nút thêm bảng dưới từng khung giờ.
 - [x] Box lệnh admin: /bang gửi bảng hiện tại kèm link vào tất cả box chính; mọi lượt lên slot đều gửi bảng ngay.
@@ -301,6 +312,6 @@
 - [ ] Người dùng xuất bản và cài lại bot; kiểm tra gửi ID/bảng tổng trong Zalo thật — cần máy đang chạy bot.
 
 ## Request 2026-11-27 — bảng mặc định hằng ngày
-- [ ] Mỗi khung giờ có B1 riêng từng ngày cho phòng giải và phòng thường.
-- [ ] Nhóm bảng theo khung giờ; thêm B2, B3 bằng nút bên dưới, giữ dữ liệu ngày cũ.
-- [ ] Kiểm thử tạo bảng và kiểm tra giao diện quản trị.
+- [x] Mỗi khung giờ có B1 riêng từng ngày cho phòng giải và phòng thường.
+- [x] Nhóm bảng theo khung giờ; thêm B2, B3 bằng nút bên dưới, giữ dữ liệu ngày cũ.
+- [x] Kiểm thử tạo bảng và kiểm tra giao diện quản trị.

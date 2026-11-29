@@ -8,7 +8,7 @@ import { RegShell } from "@/components/reg/RegShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { boardShortName, groupBoardsBySlot, logoEntryInputSchema } from "@/lib/logo-boards/logo-boards";
-import { listOpenLogoBoardsFn, submitLogoEntryFn } from "@/lib/logo-boards/logo-boards.functions";
+import { deleteOwnLogoEntryFn, getOwnLogoEntryFn, listOpenLogoBoardsFn, moveOwnLogoEntryFn, submitLogoEntryFn } from "@/lib/logo-boards/logo-boards.functions";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/dang-ky-logo")({
@@ -36,6 +36,22 @@ function LogoSignupPage() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const [done, setDone] = useState<string | null>(null);
+  const [access, setAccess] = useState<{ id: string; key: string } | null>(null);
+  const [registeredBoard, setRegisteredBoard] = useState<string | null>(null);
+  useEffect(() => {
+    const saved = localStorage.getItem("at-logo-registration");
+    if (!saved) return;
+    try {
+      const value = JSON.parse(saved) as { id: string; key: string };
+      if (typeof value.id !== "string" || typeof value.key !== "string") return;
+      void getOwnLogoEntryFn({ data: value }).then((entry) => {
+        const today = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
+        if (entry.playDate !== today) { localStorage.removeItem("at-logo-registration"); return; }
+        setAccess(value); setRegisteredBoard(entry.boardId); setBoardId(entry.boardId);
+        setSlotKey(entry.timeSlot ?? ""); setDone(entry.title);
+      }).catch(() => localStorage.removeItem("at-logo-registration"));
+    } catch { localStorage.removeItem("at-logo-registration"); }
+  }, []);
   const fileRef = useRef<HTMLInputElement>(null);
   const board = boards.data?.find((b) => b.id === boardId) ?? null;
   const groups = groupBoardsBySlot(boards.data ?? []);
@@ -54,17 +70,36 @@ function LogoSignupPage() {
 
   const submit = async () => {
     setMsg("");
+    if (access) return setMsg("Bạn đã có một bảng. Chọn bảng mới rồi bấm Chuyển bảng, hoặc xoá đăng ký cũ.");
     const parsed = logoEntryInputSchema.safeParse({ boardId, teamName, zaloName, gameIds: ids.map((x) => x.trim()).filter(Boolean), codeNames:codeNames.slice(0,ids.length), logo });
     if (!boardId) return setMsg("Hãy chọn bảng trước.");
     if (!logo) return setMsg("Hãy tải logo team.");
     if (!parsed.success) return setMsg(parsed.error.issues[0]?.message ?? "Thông tin chưa đúng.");
     setBusy(true);
     try {
-      await submitLogoEntryFn({ data: parsed.data });
+      const result = await submitLogoEntryFn({ data: parsed.data });
+      const saved = { id: result.id, key: result.key };
+      setAccess(saved); setRegisteredBoard(result.boardId);
+      localStorage.setItem("at-logo-registration", JSON.stringify(saved));
       setDone(board?.title ?? "bảng");
       setTeamName(""); setIds([""]); setLogo(null); setFile(null);
       void boards.refetch();
     } catch (e) { setMsg(e instanceof Error ? e.message : "Không gửi được."); }
+    finally { setBusy(false); }
+  };
+  const changeRegistration = async (remove: boolean) => {
+    if (!access || (!remove && !boardId)) return;
+    setBusy(true); setMsg("");
+    try {
+      if (remove) {
+        await deleteOwnLogoEntryFn({ data: access });
+        setAccess(null); setRegisteredBoard(null); setDone(null); localStorage.removeItem("at-logo-registration");
+      } else if (boardId) {
+        await moveOwnLogoEntryFn({ data: { ...access, boardId } });
+        setRegisteredBoard(boardId); setDone(board?.title ?? "bảng mới");
+      }
+      await boards.refetch();
+    } catch (e) { setMsg(e instanceof Error ? e.message : "Không đổi được bảng."); }
     finally { setBusy(false); }
   };
 
@@ -74,7 +109,12 @@ function LogoSignupPage() {
         {done && (
           <div role="status" className="rg-panel flex items-start gap-3 p-5">
             <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-primary" />
-            <div><p className="text-lg font-semibold">Đã gửi logo vào {done}!</p><p className="rg-hint">Muốn gửi thêm team khác thì điền tiếp bên dưới.</p></div>
+            <div className="min-w-0 flex-1"><p className="text-lg font-semibold">Đã gửi logo vào {done}!</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button variant="neon" size="sm" disabled={busy || !boardId || boardId === registeredBoard} onClick={() => void changeRegistration(false)}>Chuyển bảng</Button>
+                <Button variant="ghostNeon" size="sm" disabled={busy} onClick={() => { if (confirm("Xoá đăng ký logo của bạn khỏi bảng này?")) void changeRegistration(true); }}><Trash2 /> Xoá đăng ký</Button>
+              </div>
+            </div>
           </div>
         )}
         <section className="rg-panel space-y-4 p-5 sm:p-8">
@@ -87,11 +127,11 @@ function LogoSignupPage() {
                   const key = g.slot ?? "";
                   const on = slotKey === key;
                   return (
-                    <button key={key} type="button" role="radio" aria-checked={on} onClick={() => pickSlot(key)}
-                      className={cn("rounded-xl border px-2 py-3 text-center transition-colors", on ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary/60", !g.open && !on && "opacity-50")}>
+                    <Button key={key} variant="ghost" type="button" role="radio" aria-checked={on} disabled={busy} onClick={() => pickSlot(key)}
+                      className={cn("h-auto flex-col rounded-lg border px-2 py-3 text-center transition-colors", on ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary/60", !g.open && !on && "opacity-50")}>
                       <div className="font-display text-xl font-bold uppercase leading-none">{g.slot ?? "Khác"}</div>
                       <div className={cn("mt-1 text-xs", on ? "text-primary-foreground/85" : "text-muted-foreground")}>{g.open ? `${g.open} bảng trống` : "Đã đủ"}</div>
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -105,8 +145,8 @@ function LogoSignupPage() {
                   const full = b.count >= b.seats;
                   const on = boardId === b.id;
                   return (
-                    <button key={b.id} type="button" role="radio" aria-checked={on} aria-label={b.title} disabled={full} onClick={() => pickBoard(b.id)}
-                      className={cn("rounded-xl border p-3 text-left transition-colors disabled:opacity-45", on ? "border-primary bg-primary/15" : "border-border hover:border-primary/60")}>
+                    <Button key={b.id} variant="ghost" type="button" role="radio" aria-checked={on} aria-label={b.title} disabled={busy || (full && b.id !== registeredBoard)} onClick={() => pickBoard(b.id)}
+                      className={cn("h-auto flex-col items-stretch rounded-lg border p-3 text-left transition-colors disabled:opacity-45", on ? "border-primary bg-primary/15" : "border-border hover:border-primary/60")}>
                       <div className="flex items-center justify-between gap-2">
                         <span className="truncate font-display text-lg font-bold uppercase">{boardShortName(b.title, group.slot)}</span>
                         {on && <CheckCircle2 className="size-5 shrink-0 text-primary" />}
@@ -115,7 +155,7 @@ function LogoSignupPage() {
                         <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, (b.count / b.seats) * 100)}%` }} />
                       </div>
                       <div className="mt-1 text-xs text-muted-foreground">{full ? "Đã đủ team" : `${b.playDate} · ${b.count}/${b.seats} team`}</div>
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -123,7 +163,8 @@ function LogoSignupPage() {
           )}
         </section>
 
-        <form ref={formRef} className={cn("rg-panel scroll-mt-4 space-y-6 p-5 sm:p-8", !board && "pointer-events-none opacity-60")} aria-disabled={!board} onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+        {msg && <p role="alert" className="rg-note text-sm">{msg}</p>}
+        {!access && <form ref={formRef} className={cn("rg-panel scroll-mt-4 space-y-6 p-5 sm:p-8", !board && "pointer-events-none opacity-60")} aria-disabled={!board} onSubmit={(e) => { e.preventDefault(); void submit(); }}>
           <span className="rg-tag">3 · Thông tin team{board ? ` — ${board.title}` : ""}</span>
           <div className="flex items-center gap-4">
             <button type="button" className="rg-logo-pick" aria-label="Tải logo team" disabled={busy} onClick={() => fileRef.current?.click()}>{logo ? <img src={logo} alt="Logo team" className="size-full object-contain" /> : <ImagePlus className="size-9 text-primary" />}</button>
@@ -165,7 +206,7 @@ function LogoSignupPage() {
           </div>
           <Button type="submit" variant="neon" className="rg-sweep h-14 w-full text-lg" disabled={busy || !board}>{busy ? <Loader2 className="animate-spin" /> : <Send />} Gửi logo</Button>
           {msg && <p role="alert" className="rg-note text-sm">{msg}</p>}
-        </form>
+        </form>}
       </div>
     </RegShell>
   );

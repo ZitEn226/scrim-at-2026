@@ -50,6 +50,34 @@
       "when": 1795869972087,
       "tag": "0006_admin_command_boxes_and_full_notices",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795934137965,
+      "tag": "0007_board_commands_and_single_logo_selection",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795934645894,
+      "tag": "0008_automatic_board_release_time",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795934919638,
+      "tag": "0009_atomic_automatic_board_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795935148539,
+      "tag": "0010_one_daily_regular_logo_board_per_game_id",
+      "breakpoints": true
     }
   ]
 }

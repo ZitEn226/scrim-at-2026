@@ -12,12 +12,10 @@
     "node": ">=20"
   },
   "dependencies": {
-    "fflate": "^0.8.2",
-    "zca-js": "^2.3.0",
     "@resvg/resvg-js": "^2.6.2",
-    "jpeg-js": "^0.4.4"
-  },
-  "optionalDependencies": {
-    "sharp": "^0.34.5"
+    "fflate": "^0.8.2",
+    "jpeg-js": "^0.4.4",
+    "sharp": "^0.34.5",
+    "zca-js": "^2.3.0"
   }
 }

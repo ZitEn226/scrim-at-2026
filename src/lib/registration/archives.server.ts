@@ -6,6 +6,8 @@ import { buildNameCodeFile, nameCodeJson, fileSlug } from "@/lib/name-code/name-
 import { ROOM_AVATARS } from "@/lib/live-match/room-table";
 import type { db } from "@/lib/zalo/bot.server";
 import type { Json } from "@/integrations/supabase/types";
+import { roomSheetSvg, ROOM_SHEET_FONTS } from "./room-sheet";
+import { TEAM_AVATAR_FRAME } from "@/lib/live-match/avatar-frame";
 
 type Client = Awaited<ReturnType<typeof db>>;
 const base64 = (bytes: Uint8Array) => {
@@ -18,6 +20,7 @@ const base64 = (bytes: Uint8Array) => {
 export async function boardRoster(client: Client, b: { id: string; kind: string }) {
   const roster: {
     name: string;
+    gameName?: string;
     logo: string | null;
     color: string;
     nation: string;
@@ -56,6 +59,7 @@ export async function boardRoster(client: Client, b: { id: string; kind: string 
         : [];
       roster.push({
         name: t.display_name || t.game_name,
+        gameName: t.game_name,
         logo: t.logo_hd_path || t.logo_url,
         color: t.name_color,
         nation: t.code_nation || t.display_name || t.game_name,
@@ -98,6 +102,7 @@ export async function archiveWork(client: Client) {
   const { data: boards, error } = await client
     .from("logo_boards")
     .select("*")
+    .eq("bot_deleted", false)
     .gte("play_date", since)
     .lte("play_date", until)
     .order("play_date")
@@ -109,16 +114,26 @@ export async function archiveWork(client: Client) {
     .eq("role", "room")
     .eq("enabled", true);
   for (const b of boards ?? []) {
+    try {
     if (b.kind !== "giai") continue; // phòng thường khóa đăng ký nhưng không gửi ZIP
     if (!registrationClosed(b.play_date, b.time_slot, slots, now)) continue;
     const box = matchingRoom(b, rooms ?? []);
     if (!box?.group_id) continue; // Missing box never redirects files into another board's group.
     const { data: old } = await client
       .from("registration_archives")
-      .select("board_id")
+      .select("board_id,payload,sheet_sent_at")
       .eq("board_id", b.id)
       .maybeSingle();
-    if (old) continue;
+    if (old) {
+      const payload = old.payload && typeof old.payload === "object" && !Array.isArray(old.payload) ? old.payload : {};
+      if (!payload["sheet"] && !old.sheet_sent_at) {
+        if (b.play_date === new Date(now + 7 * 3600_000).toISOString().slice(0, 10)) {
+          const roster = await boardRoster(client, b);
+          await client.from("registration_archives").update({ payload: { ...payload, sheet: roomSheetSvg(`${b.time_slot} B${b.board_no} · PHÒNG GIẢI`, b.play_date, roster, b.seats), fonts: ROOM_SHEET_FONTS.map(([, url]) => url), frame: TEAM_AVATAR_FRAME } }).eq("board_id", b.id);
+        } else await client.from("registration_archives").update({ sheet_sent_at: new Date().toISOString() }).eq("board_id", b.id);
+      }
+      continue;
+    }
     const roster = await boardRoster(client, b);
     const logos: { name: string; data: string; mime: string }[] = [];
     for (const [i, t] of roster.entries()) {
@@ -140,6 +155,9 @@ export async function archiveWork(client: Client) {
       logos,
       codeJson,
       roster: roster.map((t, i) => `${i + 1}. ${t.name}`).join("\n"),
+      sheet: roomSheetSvg(`${b.time_slot} B${b.board_no} · PHÒNG GIẢI`, b.play_date, roster, b.seats),
+      fonts: ROOM_SHEET_FONTS.map(([, url]) => url),
+      frame: TEAM_AVATAR_FRAME,
     };
     const { error: saveError } = await client
       .from("registration_archives")
@@ -148,27 +166,34 @@ export async function archiveWork(client: Client) {
         { onConflict: "board_id", ignoreDuplicates: true },
       );
     if (saveError) throw new Error("Không lưu được bản ZIP đã chốt.");
+    } catch (error) { console.error("archive-board", b.id, error instanceof Error ? error.message : "Không xuất được bảng."); }
   }
   const { data: work } = await client
     .from("registration_archives")
-    .select("*")
-    .or("logo_sent_at.is.null,code_sent_at.is.null")
+    .select("*,logo_boards!inner(kind,bot_deleted)")
+    .eq("logo_boards.kind", "giai")
+    .eq("logo_boards.bot_deleted", false)
+    .or("logo_sent_at.is.null,code_sent_at.is.null,sheet_sent_at.is.null")
     .order("created_at")
     .limit(3);
-  return (work ?? []).map((r) => ({
+  const ids = (work ?? []).map((r) => r.board_id);
+  const { data: active } = ids.length ? await client.from("logo_boards").select("id").in("id", ids).eq("kind", "giai").eq("bot_deleted", false) : { data: [] };
+  return (work ?? []).filter((r) => active?.some((b) => b.id === r.board_id)).map((r) => ({
     id: r.board_id,
     groupId: r.group_id,
+    kind: "giai" as const,
     payload: r.payload,
     logoDone: !!r.logo_sent_at,
     codeDone: !!r.code_sent_at,
+    sheetDone: !!r.sheet_sent_at || !(r.payload && typeof r.payload === "object" && !Array.isArray(r.payload) && r.payload["sheet"]),
   }));
 }
 
-export async function ackArchive(client: Client, boardId: string, kind: "logo_zip" | "code_zip") {
+export async function ackArchive(client: Client, boardId: string, kind: "logo_zip" | "code_zip" | "room_sheet") {
   const { error } = await client
     .from("registration_archives")
     .update(
-      kind === "logo_zip"
+      kind === "room_sheet" ? { sheet_sent_at: new Date().toISOString() } : kind === "logo_zip"
         ? { logo_sent_at: new Date().toISOString() }
         : { code_sent_at: new Date().toISOString() },
     )

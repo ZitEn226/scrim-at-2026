@@ -29,27 +29,27 @@ export function TournamentBoardPicker({
   disabled?: boolean;
   busyId?: string | null;
 }) {
-  const [open, setOpen] = useState<string[]>(() => [...new Set(boards.filter((b) => selected.includes(b.id) && b.timeSlot).map((b) => b.timeSlot!))]);
+  const [open, setOpen] = useState<string | null>(() => boards.find((b) => selected.includes(b.id))?.timeSlot ?? null);
   return (
     <div className="space-y-2" role="group" aria-label="Khung giờ và bảng phòng giải">
       {timeSlots.map((slot) => {
         const choices = boards.filter((b) => b.timeSlot === slot.code).sort((a, b) => a.boardNo - b.boardNo);
-        const expanded = open.includes(slot.code);
+        const expanded = open === slot.code;
         const joined = choices.filter((b) => selected.includes(b.id)).length;
         return (
           <div key={slot.code} className="overflow-hidden rounded-xl border border-border bg-background/40">
-            <button
+            <Button variant="ghost"
               type="button"
-              className="flex min-h-12 w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-muted/50"
+              className="flex h-auto min-h-12 w-full justify-start gap-3 px-3 py-2 text-left transition-colors hover:bg-muted/50"
               aria-expanded={expanded}
               aria-controls={`boards-${slot.code}`}
-              onClick={() => setOpen((old) => old.includes(slot.code) ? old.filter((s) => s !== slot.code) : [...old, slot.code])}
+              onClick={() => setOpen((old) => old === slot.code ? null : slot.code)}
             >
               <span className="font-display text-xl font-bold">{slot.code}</span>
               <span className="text-xs text-muted-foreground">{slotRange(slot)}</span>
               <span className="ms-auto text-xs text-muted-foreground">{joined ? `${joined} đã chọn` : `${choices.length} bảng`}</span>
               <ChevronDown className={cn("size-4 shrink-0 transition-transform", expanded && "rotate-180")} />
-            </button>
+            </Button>
             {expanded && (
               <div id={`boards-${slot.code}`} className="border-t border-border p-2">
                 {!choices.length ? <p className="p-2 text-sm text-muted-foreground">Chưa có bảng mở.</p> : (

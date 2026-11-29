@@ -38,6 +38,7 @@ import {
 import { listTournamentBoardsFn } from "@/lib/logo-boards/logo-boards.functions";
 import { useTimeSlots } from "@/lib/time-slots/use-time-slots";
 import { cn } from "@/lib/utils";
+import { selectSingleBoard } from "@/lib/logo-boards/logo-boards";
 
 /** Any id works: every sign-up link registers into the admin's single main list. */
 export const MAIN_SIGNUP_ID = "00000000-0000-0000-0000-000000000000";
@@ -111,7 +112,7 @@ export function TeamSignup({ collectionId }: { collectionId: string }) {
     }
     if (!slots.length) {
       setStep(1);
-      setMessage("Chọn ít nhất một bảng giải.");
+      setMessage("Chọn một bảng giải.");
       return;
     }
     const codeError = codeRowsError(codes);
@@ -335,14 +336,14 @@ export function TeamSignup({ collectionId }: { collectionId: string }) {
                 <>
                   <span className="rg-tag">2 · Chọn khung giờ</span>
                   <p className="rg-hint">
-                    Bấm để chọn một hoặc nhiều khung giờ team sẽ đánh. Có thể đổi lại sau khi gửi.
+                    Chọn một khung giờ và một bảng. Có thể đổi lại trước khi bảng chốt.
                   </p>
                   <TournamentBoardPicker
                     timeSlots={timeSlots}
                     boards={boards.data ?? []}
                     selected={slots}
                     disabled={busy}
-                    onToggle={(board) => setSlots((old) => old.includes(board.id) ? old.filter((id) => id !== board.id) : [...old, board.id])}
+                    onToggle={(board) => setSlots((old) => selectSingleBoard(old, board.id))}
                   />
                 </>
               )}

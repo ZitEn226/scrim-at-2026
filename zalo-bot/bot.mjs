@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { Zalo, ThreadType, GroupEventType, LoginQRCallbackEventType } from "zca-js";
 import { guardSettings, payInfoSettings, payKindOf, payTdSettings, wantsPayInfo } from "./guard.mjs";
 import { approvedUids, deliverWelcomes } from "./welcome.mjs";
-import { deliverArchives } from "./archives.mjs";
+import { deliverArchives, normalizeArchiveLogo } from "./archives.mjs";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const file = (n) => path.join(DIR, n);
@@ -200,6 +200,7 @@ let depsTried = false;
 async function ensureDeps() {
   const missing = [];
   try { await resvgModule(); } catch { missing.push("@resvg/resvg-js"); }
+  if (!(await optionalModule("sharp"))) missing.push("sharp");
   if (!(await optionalModule("sharp")) && !(await optionalModule("jpeg-js"))) missing.push("jpeg-js");
   if (!missing.length || depsTried) return;
   depsTried = true;
@@ -520,12 +521,18 @@ async function workTick() {
       send: async (job, kind) => {
         const {zipSync} = await import("fflate");
         const p = job.payload;
+        if (kind === "room_sheet") {
+          const fonts = (p.fonts || []).map((u) => new URL(u, SITE).toString());
+          const png = Buffer.from((await rasterize(p.sheet, fonts)).asPng());
+          return send(`BẢNG LOGO — ${p.label}`, job.groupId, ThreadType.Group, [{ data: png, filename: `bang-logo-${p.label}.png`, metadata: { width: 980, height: 1230, totalSize: png.length } }]);
+        }
         const files = {};
         if (kind === "logo_zip") {
-          const {Resvg} = await resvgModule();
+          const frameResponse = p.frame ? await fetch(new URL(p.frame, SITE)) : null;
+          if (frameResponse && !frameResponse.ok) throw new Error("Không tải được khung logo; sẽ thử lại.");
+          const frame = frameResponse ? Buffer.from(await frameResponse.arrayBuffer()) : undefined;
           for (const logo of p.logos) {
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000"><image href="data:${logo.mime};base64,${logo.data}" width="1000" height="1000" preserveAspectRatio="xMidYMid meet"/></svg>`;
-            files[logo.name] = new Resvg(svg).render().asPng();
+            files[logo.name] = await normalizeArchiveLogo(logo, frame);
           }
           files["danh-sach.txt"] = Buffer.from(p.roster);
         } else files["PlayerNameOverwrite.json"] = Buffer.from(p.codeJson);
@@ -552,9 +559,14 @@ async function workTick() {
   }
   for (const r of w.reminders || []) {
     try {
-      // tag tất cả trong box ID-MK để ai cũng thấy
-      const tag = "@All";
-      await send(`${tag} ${r.text}`, r.groupId, ThreadType.Group, undefined, [{ pos: 0, uid: "-1", len: tag.length, type: 1 }]).catch(() => sendGroup(r.text, r.groupId));
+      const mentions = [];
+      let tags = "";
+      for (const uid of r.uids || []) {
+        const tag = `@${uid}`;
+        mentions.push({ pos: tags.length, uid, len: tag.length });
+        tags += `${tag} `;
+      }
+      await send(`${tags}\n${r.text}`, r.groupId, ThreadType.Group, undefined, mentions);
       await site("ack", { kind: "reminder", id: r.boardId });
       log("Đã nhắc trước giờ bắn trong box ID-MK");
     } catch (e) { log("Lỗi nhắc giờ:", e.message); }
@@ -617,6 +629,10 @@ const ADMIN_HELP = [
   "• Box lệnh: /xoa AT 13H B1 25K → xoá slot AT",
   "• Box lệnh: /slotao AT,VCA,BCE 13H B1 25K → lên slot ảo, đăng ký thật tự thay dần",
   "• /bang 13H B1 25K → gửi lại bảng",
+  "• /xoabang 10H B1 25K, 13H B2 25K → xoá một hoặc nhiều bảng hôm nay",
+  "• /guiall 10H → gửi mọi bảng 10H; /guiall all → mọi khung giờ còn chạy/sắp diễn ra",
+  "• /guiall 10H B1 25K, 13H B2 25K → chỉ gửi các bảng được chỉ định",
+  "• Lên slot giờ xa: lưu ngay, chưa gửi bảng; 10:08 mở gửi 13H, 13:08 mở gửi 15H (cả giải/thường)",
   "• /tongtran → gửi ảnh bảng điểm tổng + MVP tổng (sau 4 trận)",
   "• Box ID-MK: admin chỉ gửi ID game (trên 8 số), không cần /td → bot tính đúng khung giờ của box",
   "• Box tính điểm: /td + ID game → chọn khung giờ",
@@ -791,6 +807,11 @@ async function onGroupMessage(m, text, gid, from, admin) {
   }
   if (/^\/bang\b/i.test(t)) {
     const r = await site("bang", { groupId: gid, text: t.replace(/^\/bang\s*/i, "") });
+    return commandResult(r, gid, t);
+  }
+  if (/^\/(guiall|xoabang)\b/i.test(t)) {
+    const action = /^\/xoabang\b/i.test(t) ? "xoabang" : "guiall";
+    const r = await site(action, { groupId: gid, text: t });
     return commandResult(r, gid, t);
   }
   // admin trả lời tin/bill của người chơi: "AT 13H B1 25K" (chỉ trong box chính)

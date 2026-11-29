@@ -1,0 +1,1 @@
+ALTER TABLE public.match_boards ADD COLUMN auto_posted_at timestamptz;

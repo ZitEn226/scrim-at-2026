@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 import logoAsset from "@/assets/live/custom-at-logo.png.asset.json";
+import { TEAM_AVATAR_FRAME } from "@/lib/live-match/avatar-frame";
 
 export const LOGO_URL = logoAsset.url;
 
@@ -154,6 +155,7 @@ export function Logo({ src, size, name = "", className = "", shine = false }: { 
         )}
         {shine ? <span className="fx-shine" aria-hidden="true" /> : null}
       </div>
+      <img src={TEAM_AVATAR_FRAME} alt="" className="team-avatar-frame" draggable={false} />
     </div>
   );
 }

@@ -182,16 +182,18 @@ export interface BoardHeader {
 export function boardMessage(b: BoardHeader, entries: { seat: number; team_name: string }[]): string {
   const bySeat = new Map(entries.map((e) => [e.seat, e.team_name]));
   const [p1 = "", p2 = "", p3 = ""] = b.prizes;
-  const out: string[] = [b.title, "📝 LỊCH CUSTOM HÔM NAY", "", `🕙 ${slotClock(b.time_slot)} B${b.board_no} | 💵 ${b.fee}`, ""];
-  out.push(`🔴 LIVE | 🎙️ ${b.caster}`);
+  const out: string[] = ["📝 LỊCH CUSTOM HÔM NAY", "", `🕙 ${slotClock(b.time_slot)} B${b.board_no} | 💵 ${b.fee}`, "", b.title];
+  if (b.caster) out.push(`🔴 LIVE | 🎙️ ${b.caster}`);
   if (b.extra) out.push(b.extra);
   out.push("");
-  if (p1 || p2 || p3) out.push("🏆 GIẢI THƯỞNG:", [p1 && `🥇 ${p1}`, p2 && `🥈 ${p2}`, p3 && `🥉 ${p3}`].filter(Boolean).join(" "), "");
+  if (p1 || p2 || p3) out.push("🏆 GIẢI THƯỞNG", ...[p1 && `🥇 TOP 1: ${p1}`, p2 && `🥈 TOP 2: ${p2}`, p3 && `🥉 TOP 3: ${p3}`].filter(Boolean), "");
+  out.push("━━━━━━━━━━━━━━", "");
   for (let i = 1; i <= b.seats; i++) {
     const t = bySeat.get(i);
     out.push(t ? `${keycap(i)} ${t}✅` : keycap(i));
   }
   if (b.group_link) out.push("", `👉 Link vào box ID & mật khẩu: ${b.group_link}`, "(Bấm link → Xin vào nhóm, bot tự duyệt đúng người đã đăng ký)");
+  out.push("━━━━━━━━━━━━━━");
   return out.join("\n");
 }
 
@@ -328,11 +330,11 @@ export function reminderMessage(r: { slot: string; boardNo: number; kind: BoardK
     `⏰ CÒN ${left} NỮA LÀ BẮN ${slotClock(r.slot)} B${r.boardNo} (${KIND_LABEL[r.kind].toUpperCase()})`,
     "",
     "📌 Các team hoàn thành ngay trên link đăng ký team bot đã gửi:",
-    "🖼️ LOGO TEAM | 📝 TÊN TEAM | 🔑 CODE TÊN (ID game từng thành viên)",
+    r.kind === "giai" ? "🖼️ LOGO TEAM | 📝 TÊN TEAM | 🔑 CODE TÊN (ID game từng thành viên)" : "🖼️ LOGO TEAM | 📝 TÊN TEAM",
     "",
   ];
   for (const t of [...r.teams].sort((a, b) => a.seat - b.seat)) {
-    lines.push(t.check ? `${keycap(t.seat)} ${t.name} — ${mark(t.check.logo)} logo ${mark(t.check.name)} tên ${mark(t.check.code)} code tên` : `${keycap(t.seat)} ${t.name} — ❌ chưa vào box / chưa nhận link`);
+    lines.push(t.check ? `${keycap(t.seat)} ${t.name} — ${mark(t.check.logo)} logo ${mark(t.check.name)} tên${r.kind === "giai" ? ` ${mark(t.check.code)} code tên` : ""}` : `${keycap(t.seat)} ${t.name} — ❌ chưa hoàn thành đăng ký`);
   }
   lines.push("", "Mất link? Nhắn riêng bot: /link", "Team nào còn ❌ hoàn thành trước giờ bắn nhé!");
   return lines.join("\n");

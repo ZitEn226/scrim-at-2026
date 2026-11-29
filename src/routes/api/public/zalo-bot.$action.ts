@@ -8,7 +8,7 @@ import { KIND_LABEL, parseBoxCommand, slotClock, ZALO_GROUP_LINK } from "@/lib/z
  * Every call must carry the bot key from the admin "Bot Zalo" page; nothing here is public data.
  */
 const ackSchema = z.object({
-  kind: z.enum(["entry_link", "board_post", "reminder", "td_purchase", "logo_zip", "code_zip"]),
+  kind: z.enum(["entry_link", "board_post", "reminder", "td_purchase", "logo_zip", "code_zip", "room_sheet"]),
   id: z.string().min(1).max(100),
   error: z.string().max(300).optional(),
 });
@@ -144,6 +144,9 @@ export const Route = createFileRoute("/api/public/zalo-bot/$action")({
               return json(await boards.virtualSlotsFromCommand(client, settings, z.object({ groupId: gid, text: z.string().min(1).max(300) }).parse(body)));
             case "bang":
               return json(await boards.broadcastBoardByCommand(client, settings, gid.parse(body["groupId"]), z.string().max(80).parse(body["text"])));
+            case "guiall":
+            case "xoabang":
+              return json(await boards.bulkBoardCommand(client, settings, gid.parse(body["groupId"]), z.string().min(1).max(1000).parse(body["text"]), params.action === "xoabang"));
             case "link": {
               const b = z.object({ uid }).parse(body);
               return json({ messages: await boards.resendLinks(client, origin, b.uid) });
@@ -208,7 +211,7 @@ export const Route = createFileRoute("/api/public/zalo-bot/$action")({
             }
             case "ack": {
               const a = ackSchema.parse(body);
-              if (a.kind === "logo_zip" || a.kind === "code_zip") await (await import("@/lib/registration/archives.server")).ackArchive(client, z.string().uuid().parse(a.id), a.kind);
+              if (a.kind === "logo_zip" || a.kind === "code_zip" || a.kind === "room_sheet") await (await import("@/lib/registration/archives.server")).ackArchive(client, z.string().uuid().parse(a.id), a.kind);
               else if (a.kind === "td_purchase") await (await import("@/lib/scoring/td.server")).tdAckPurchase(client, a.id);
               else if (a.kind === "entry_link") await boards.ackLink(client, a.id);
               else if (a.kind === "reminder") await boards.ackReminder(client, a.id);

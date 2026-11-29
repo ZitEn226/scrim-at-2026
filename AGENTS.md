@@ -46,3 +46,7 @@ use the editor.
 - Registration deadlines derive from the admin-configured slot start and are enforced at insertion and team-detail updates; the existing bot work poll snapshots board-specific rosters and resumes each ZIP independently, avoiding a new recurring scheduler or cross-box fallback.
 - Registration board management lives in a shared component outside route modules, so both admin entry pages use the same controls without importing a split route component.
 - Daily registration B1 rows are materialized idempotently on registration reads and the existing bot work poll using the unique room/slot/board/date identity; extra boards use server-selected sequential numbers and never reset earlier rosters.
+- Board release/reminder timing is pure logic in board-selection.ts; the existing bot work poll queues automatic sends through a row-locked database function so restarts and concurrent polls do not duplicate releases.
+- Room sheets share one SVG renderer between admin PNG downloads and bot exports; bot image normalization uses sharp in the external Node bot only, since resvg cannot decode stored WebP logos.
+- Public regular-logo edits require a hashed private capability; board moves are transactional and retain the original entry if validation fails. Tournament board moves are likewise transactional and preserve separate historical days.
+- One shared round avatar-frame asset is used by LIVE, browser logo exports and bot ZIPs, keeping the artwork identical across outputs.

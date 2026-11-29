@@ -33,9 +33,10 @@ describe("all-in-one OBS link when OBS reopens it", () => {
   it("plays an intro only while it would still run, then shows the game", () => {
     expect(sceneOnOpen("intro", now - 5_000, now)).toBe("intro");
     expect(sceneOnOpen("intro", now - INTRO_TOTAL * 1000 - 1, now)).toBe("off");
-    // "phát bảng điểm live" lasts 20 s; reopening later shows the game
+    // "phát bảng điểm live" lasts 30 s; reopening later shows the game
     expect(sceneOnOpen("live", now - 5_000, now)).toBe("live");
-    expect(sceneOnOpen("live", now - 21_000, now)).toBe("off");
+    expect(sceneOnOpen("live", now - 29_000, now)).toBe("live");
+    expect(sceneOnOpen("live", now - 31_000, now)).toBe("off");
   });
 });
 

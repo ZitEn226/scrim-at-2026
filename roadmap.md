@@ -1,5 +1,11 @@
 # Roadmap
 
+## Request 2026-11-29 — bảng LIVE trong trận cập nhật liên tục
+- [x] Giữ bảng 15 đội hiện 30 giây và đặt nhịp kiểm tra dữ liệu 0,1 giây.
+- [x] Kill mới đổi số và bật hiệu ứng; đội bị loại hiện ELIMINATED và tối hàng; top 1 sáng nhất.
+- [x] Kiểm thử quy tắc; chạy trang OBS bằng MATCH ID thật: 15 hàng, 14 hàng bị loại, 1 top sáng, tự ẩn sau 30 giây, không lỗi chạy; đã dọn bảng thử.
+- [x] Xác nhận matchstats chỉ trả dữ liệu sau khi trận được ghi nhận; tốc độ hiện kill/bị loại phụ thuộc lúc nguồn cung cấp dữ liệu.
+
 ## Request 2026-11-29 — Champion Rush (CPR)
 - [x] Nhận `/td ID cpr55` với mốc điểm tuỳ chỉnh; giữ tương thích các tuỳ chọn ngày/xoá trận.
 - [x] Kích hoạt CPR khi đủ mốc; chỉ đội đã kích hoạt BOOYAH ở trận sau mới vô địch.

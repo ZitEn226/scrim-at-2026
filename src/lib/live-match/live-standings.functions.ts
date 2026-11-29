@@ -220,17 +220,19 @@ export const getLiveStandingsFn = createServerFn({ method: "POST" })
     };
   });
 
-/** Short per-instance cache so many OBS pages polling together cost matchstats one request. */
+/** 0.1 s per-instance cache + one shared in-flight request keep OBS polling inexpensive. */
 const tallyCache = new Map<string, { at: number; value: LiveTally }>();
+const tallyPending = new Map<string, Promise<LiveTally>>();
 export type LiveTally =
   | { matchId: null }
-  | { matchId: string; ready: true; teams: { name: string; kills: number; points: number }[] }
+  | { matchId: string; ready: true; teams: { name: string; kills: number; points: number; eliminated: boolean }[] }
   | { matchId: string; ready: false; message: string };
 
 /**
  * Public (OBS link): the match being played on this board, read from matchstats with the MATCH ID
  * the editor entered. Matchstats only publishes a match once it is recorded, so until then
- * `ready` is false and the panel shows the totals of the earlier matches.
+ * `ready` is false and the panel shows the totals of the earlier matches. Once a recorded result
+ * arrives, every non-Booyah team is eliminated; the last surviving team is the Booyah team.
  */
 export const getLiveTallyFn = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
@@ -240,16 +242,22 @@ export const getLiveTallyFn = createServerFn({ method: "POST" })
     const matchId = row?.live_match_id ?? null;
     if (!matchId) return { matchId: null };
     const hit = tallyCache.get(matchId);
-    if (hit && Date.now() - hit.at < 2500) return hit.value;
-    const { fetchMatch } = await import("./matchstats.server");
-    let value: LiveTally;
-    try {
-      const m = await fetchMatch(matchId);
-      value = { matchId, ready: true, teams: m.teams.map((t) => ({ name: t.name, kills: t.kills, points: t.points })) };
-    } catch (e) {
-      value = { matchId, ready: false, message: e instanceof Error ? e.message : "Chưa có dữ liệu." };
-    }
-    tallyCache.set(matchId, { at: Date.now(), value });
-    if (tallyCache.size > 50) tallyCache.delete(tallyCache.keys().next().value!);
-    return value;
+    if (hit && Date.now() - hit.at < 100) return hit.value;
+    const pending = tallyPending.get(matchId);
+    if (pending) return pending;
+    const request = (async (): Promise<LiveTally> => {
+      const { fetchMatch } = await import("./matchstats.server");
+      let value: LiveTally;
+      try {
+        const m = await fetchMatch(matchId);
+        value = { matchId, ready: true, teams: m.teams.map((t) => ({ name: t.name, kills: t.kills, points: t.points, eliminated: t.booyah === 0 })) };
+      } catch (e) {
+        value = { matchId, ready: false, message: e instanceof Error ? e.message : "Chưa có dữ liệu." };
+      }
+      tallyCache.set(matchId, { at: Date.now(), value });
+      if (tallyCache.size > 50) tallyCache.delete(tallyCache.keys().next().value!);
+      return value;
+    })().finally(() => tallyPending.delete(matchId));
+    tallyPending.set(matchId, request);
+    return request;
   });

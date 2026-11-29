@@ -401,10 +401,10 @@ export function WaitIntroPanel({ view, link, origin, onAir }: {
       </div>
 
       <div>
-        <Button variant="neon" size="sm" className="w-full" onClick={() => void send({ show: "live" }, "OBS hiện bảng điểm live 20 giây trong 1–2 giây.")}>
+        <Button variant="neon" size="sm" className="w-full" onClick={() => void send({ show: "live" }, "OBS hiện bảng điểm live 30 giây trong 1–2 giây.")}>
           <ListOrdered /> Phát bảng điểm live
         </Button>
-        <p className="mt-1 text-[11px] text-muted-foreground">Hiện ngay 20 giây trên game: điểm tổng + trận đang đánh, các đội tự lên/xuống theo điểm. Sau intro bảng này cũng tự hiện mỗi 5 phút.</p>
+        <p className="mt-1 text-[11px] text-muted-foreground">Hiện ngay 30 giây trên game: điểm tổng + trận đang đánh, kiểm tra dữ liệu mỗi 0,1 giây, các đội tự lên/xuống theo điểm. Sau intro bảng này cũng tự hiện mỗi 5 phút.</p>
       </div>
 
       <Button variant="ghostNeon" size="sm" className="w-full" onClick={() => void send({ show: "off" }, "OBS ẩn lớp phủ, chỉ còn hình game.")}>
@@ -491,7 +491,7 @@ function LiveMatchIdBox({ link }: { link: { id: string; editKey: string } }) {
         <Button type="button" size="sm" variant="neon" disabled={value === saved} onClick={() => void save(value)}><Check /> Lưu</Button>
         {saved && <Button type="button" size="sm" variant="ghost" aria-label="Bỏ MATCH ID" onClick={() => { setValue(""); void save(""); }}><X /></Button>}
       </div>
-      <p className="text-[11px] text-muted-foreground">5 phút sau intro, bảng 15 team trượt ra bên phải 30 giây (5 phút/lần), cập nhật mỗi 3 giây. Không hiện khi chuyển cảnh BOOYAH cho tới khi intro trận sau xong.</p>
+      <p className="text-[11px] text-muted-foreground">5 phút sau intro, bảng 15 team trượt ra bên phải 30 giây (5 phút/lần), kiểm tra dữ liệu mỗi 0,1 giây. Kill mới sáng lên ngay khi MATCH ID có dữ liệu; đội bị loại hiện ELIMINATED và tối hàng, top 1 luôn sáng nhất. Matchstats chỉ trả số liệu sau khi trận được ghi nhận.</p>
     </div>
   );
 }

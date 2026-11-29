@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import "./game-hud.css";
 import logoSmall from "@/assets/reg/logo-400.webp";
 import { mapName, mapOf } from "@/lib/live/today-maps";
-import { LIVE_TABLE, LIVE_TABLE_POLL_MS, liveTableLocal, liveTally, rankMoves } from "@/lib/live/live-tally";
+import { LIVE_TABLE, LIVE_TABLE_POLL_MS, killGains, liveTableLocal, liveTally, rankMoves } from "@/lib/live/live-tally";
 import { POSTER_BOARD, POSTER_GROUND, POSTER_MASCOT_H, POSTER_SCRIPT, posterBoardX, posterLocal } from "@/lib/live/poster-cart";
 import type { BoardView } from "@/lib/live-match/board";
 import { getLiveTallyFn } from "@/lib/live-match/live-standings.functions";
@@ -292,8 +292,9 @@ export function GameHud({ match, slot, date, boardId, view, tableNow = false }: 
 
 /**
  * Right side, over the game's own team list: 15-team live standings (totals so far + the match being
- * played), out for 20 s every 5 min or when the editor plays it. While out it refreshes every 1.5 s
- * and teams glide up/down to their new rank (rows keep their DOM node, only `translateY` changes).
+ * played), out for 30 s every 5 min or when the editor plays it. While out it refreshes every 0.1 s;
+ * kills pop as soon as fresh source data arrives and eliminated teams dim. Rows keep their DOM node,
+ * so rank changes remain transform-only transitions that stay smooth in OBS.
  */
 export function LiveTable({ boardId, view, out, match }: { boardId: string; view: BoardView; out: boolean; match: number }) {
   const tally = useQuery({ queryKey: ["live-tally", boardId], queryFn: () => getLiveTallyFn({ data: { id: boardId } }), enabled: out, refetchInterval: out ? LIVE_TABLE_POLL_MS : false, retry: false });
@@ -301,9 +302,12 @@ export function LiveTable({ boardId, view, out, match }: { boardId: string; view
   const rows = liveTally(view, live);
   const order = rows.map((r) => r.key);
   const sig = order.join("|");
+  const killsSig = rows.map((r) => `${r.key}:${r.kills}`).join("|");
   // arrows for teams that just changed rank; they fade after a few seconds
   const prevOrder = useRef<string[]>(order);
+  const prevKills = useRef<Record<string, number>>({});
   const [moves, setMoves] = useState<Record<string, number>>({});
+  const [killUps, setKillUps] = useState<Record<string, number>>({});
   useEffect(() => {
     const m = rankMoves(prevOrder.current, order);
     prevOrder.current = order;
@@ -313,6 +317,15 @@ export function LiveTable({ boardId, view, out, match }: { boardId: string; view
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sig]);
+  useEffect(() => {
+    const gained = killGains(prevKills.current, rows);
+    prevKills.current = Object.fromEntries(rows.map((r) => [r.key, r.kills]));
+    if (!Object.keys(gained).length) { setKillUps({}); return; }
+    setKillUps(gained);
+    const t = setTimeout(() => setKillUps({}), 1400);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [killsSig]);
   const rowH = Math.floor((LIVE_TABLE.h - 74) / 15);
   // stable DOM order (by key) so a rank change is a transform transition, not a remount
   const stable = [...rows].sort((a, b) => a.key.localeCompare(b.key));
@@ -320,21 +333,22 @@ export function LiveTable({ boardId, view, out, match }: { boardId: string; view
     <div className="hud-live" data-out={out ? "1" : "0"} style={{ left: LIVE_TABLE.x, top: LIVE_TABLE.y, width: LIVE_TABLE.w, height: LIVE_TABLE.h }} aria-hidden={!out}>
       <div className="hud-live-head">
         <span><i className="hud-live-dot" /> LIVE · GAME {String(match).padStart(2, "0")}</span>
-        <b>{live ? "Tổng + trận đang đánh" : view.played ? `Tổng sau ${view.played} trận` : "Chưa có điểm"}</b>
+        <b>{live ? "Cập nhật 0,1 giây" : view.played ? `Tổng sau ${view.played} trận` : "Chưa có điểm"}</b>
       </div>
       <div className="hud-live-cols"><span>#</span><span>TEAM</span><span>KILL</span><span>ĐIỂM</span></div>
       <ol style={{ height: rowH * 15 }}>
         {stable.map((r) => {
           const i = order.indexOf(r.key);
           const mv = moves[r.key] ?? 0;
+          const killUp = killUps[r.key] ?? 0;
           return (
-            <li key={r.key} style={{ height: rowH, transform: `translate3d(0, ${i * rowH}px, 0)` }} data-top={i === 0 ? "1" : undefined} data-move={mv > 0 ? "up" : mv < 0 ? "down" : undefined}>
+            <li key={r.key} style={{ height: rowH, transform: `translate3d(0, ${i * rowH}px, 0)` }} data-top={i === 0 ? "1" : undefined} data-move={mv > 0 ? "up" : mv < 0 ? "down" : undefined} data-kill={killUp ? "up" : undefined} data-eliminated={r.eliminated ? "1" : undefined}>
               <span className="hud-live-rank">{i + 1}{mv ? <small>{mv > 0 ? "▲" : "▼"}</small> : null}</span>
               <span className="hud-live-team">
                 {view.logos[r.key] ? <img src={view.logos[r.key]} alt="" /> : <i />}
-                <em>{r.name}</em>
+                <span className="hud-live-team-copy"><em>{r.name}</em>{r.eliminated && <small className="hud-live-elim">ELIMINATED</small>}</span>
               </span>
-              <span className="hud-live-kill">{r.kills}{r.liveKills ? <small>+{r.liveKills}</small> : null}</span>
+              <span className="hud-live-kill">{r.kills}{killUp ? <b>+{killUp}</b> : r.liveKills ? <small>+{r.liveKills}</small> : null}</span>
               <span className="hud-live-pts">{r.points}</span>
             </li>
           );

@@ -59,7 +59,7 @@ describe("mascot motion", () => {
   });
 });
 
-import { LIVE_TABLE, LIVE_TABLE_EVERY, LIVE_TABLE_SHOW, liveTableLocal, liveTally, rankMoves } from "@/lib/live/live-tally";
+import { LIVE_TABLE, LIVE_TABLE_EVERY, LIVE_TABLE_SHOW, killGains, liveTableLocal, liveTally, rankMoves } from "@/lib/live/live-tally";
 import { POSTER_BOARD, POSTER_EVERY, POSTER_RUN, POSTER_SCRIPT, posterBoardX, posterLocal } from "@/lib/live/poster-cart";
 
 describe("event poster cart (bottom-left)", () => {
@@ -88,11 +88,11 @@ describe("event poster cart (bottom-left)", () => {
 });
 
 describe("in-game live standings (right)", () => {
-  it("slides out 5 minutes after the intro for 30 s, every 5 minutes", () => {
+  it("slides out 5 minutes after the intro for exactly 30 s, every 5 minutes", () => {
     expect(liveTableLocal(299)).toBeNull();
     expect(liveTableLocal(300)).toBe(0);
-    expect(liveTableLocal(319)).toBe(19);
-    expect(liveTableLocal(321)).toBeNull();
+    expect(liveTableLocal(329.9)).toBeCloseTo(29.9);
+    expect(liveTableLocal(330)).toBeNull();
     expect(liveTableLocal(601)).toBe(1);
   });
   it("never covers the GAME panel or the timer/kill feed", () => {
@@ -105,19 +105,31 @@ describe("in-game live standings (right)", () => {
     const view = { teams, rows: [{ key: "T1", name: "T1", booyah: 0, kills: 3, killPts: 3, placePts: 5, points: 8, move: null }], match: null };
     const rows = liveTally(view, { matchId: "9", teams: [{ name: "t2", kills: 6, points: 18 }] });
     expect(rows).toHaveLength(15);
-    expect(rows[0]).toMatchObject({ key: "T2", points: 18, liveKills: 6 });
+    expect(rows[0]).toMatchObject({ key: "T2", points: 18, liveKills: 6, eliminated: false });
     expect(rows[1]).toMatchObject({ key: "T1", points: 8 });
   });
-  it("does not count the latest board match twice", () => {
-    const view = { teams: [], rows: [{ key: "A", name: "A", booyah: 1, kills: 5, killPts: 5, placePts: 12, points: 17, move: null }], match: { matchId: "9" } as never };
-    expect(liveTally(view, { matchId: "9", teams: [{ name: "A", kills: 5, points: 17 }] })[0]!.points).toBe(17);
+  it("keeps the highest-scoring team first and marks an eliminated team without losing its kills", () => {
+    const view = { teams: [], rows: [{ key: "A", name: "A", booyah: 0, kills: 2, killPts: 2, placePts: 0, points: 2, move: null }], match: null };
+    const rows = liveTally(view, { matchId: "9", teams: [{ name: "A", kills: 3, points: 3, eliminated: true }, { name: "B", kills: 1, points: 20, eliminated: false }] });
+    expect(rows[0]).toMatchObject({ key: "B", points: 20, eliminated: false });
+    expect(rows[1]).toMatchObject({ key: "A", kills: 5, liveKills: 3, eliminated: true });
+  });
+  it("does not count the latest board match twice but still applies its elimination state", () => {
+    const view = { teams: [], rows: [{ key: "A", name: "A", booyah: 0, kills: 5, killPts: 5, placePts: 12, points: 17, move: null }], match: { matchId: "9" } as never };
+    expect(liveTally(view, { matchId: "9", teams: [{ name: "A", kills: 5, points: 17, eliminated: true }] })[0]).toMatchObject({ points: 17, kills: 5, liveKills: 0, eliminated: true });
   });
 });
 
 describe("live standings timing and rank moves", () => {
-  it("slides out every 5 minutes after the intro and stays out 20 seconds", () => {
+  it("stays out 30 seconds and checks for fresh match data every 0.1 seconds", async () => {
+    const { LIVE_TABLE_POLL_MS } = await import("@/lib/live/live-tally");
     expect(LIVE_TABLE_EVERY).toBe(300);
-    expect(LIVE_TABLE_SHOW).toBe(20);
+    expect(LIVE_TABLE_SHOW).toBe(30);
+    expect(LIVE_TABLE_POLL_MS).toBe(100);
+  });
+  it("flashes exactly the new kills, including a single +1 kill", () => {
+    expect(killGains({ A: 2, B: 4 }, [{ key: "A", kills: 3 }, { key: "B", kills: 7 }, { key: "NEW", kills: 5 }])).toEqual({ A: 1, B: 3 });
+    expect(killGains({ A: 3 }, [{ key: "A", kills: 3 }])).toEqual({});
   });
   it("reports which teams moved up or down between refreshes", () => {
     expect(rankMoves(["A", "B", "C"], ["B", "A", "C"])).toEqual({ B: 1, A: -1, C: 0 });

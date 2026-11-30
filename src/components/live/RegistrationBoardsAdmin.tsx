@@ -114,8 +114,11 @@ export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKin
       </Panel>
       <div className="grid gap-4 border-y border-border py-4 sm:grid-cols-[150px_minmax(0,1fr)]">
         <div>
-          <img src={scoreboardBackground.url} alt="ScoreboardBackground mới với các hàng tím nghiêng và hạng nhất vàng" width={939} height={1675} className="h-64 w-full rounded-md border border-border object-cover" />
-          <p className="mt-1 text-center text-xs text-muted-foreground">ScoreboardBackground</p>
+          <div className="relative h-64 overflow-hidden rounded-md border border-border">
+            <img src={scoreboardBackground.url} alt="ScoreboardBackground đỏ than với các hàng nghiêng kiểu bảng LIVE" width={939} height={1675} className="h-full w-full object-cover" />
+            <img src={scoreboardTab.url} alt="" width={169} height={22} className="absolute left-[2.5%] top-[3%] h-auto w-[44%]" />
+          </div>
+          <p className="mt-1 text-center text-xs text-muted-foreground">ScoreboardBackground + ScoreboardTab</p>
         </div>
         <div className="flex min-w-0 flex-col justify-center gap-4">
           <div>

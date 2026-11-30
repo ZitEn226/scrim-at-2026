@@ -1,9 +1,9 @@
 # Roadmap
 
 ## Request 2026-11-30 — HUB PIC theo bảng LIVE và căn MapTeamBG
-- [x] Làm lại ScoreboardBackground sát ảnh 1: hàng tím nghiêng, hạng 1 vàng, nhãn đầu bảng nghiêng, bốn vạch vàng; giữ chất than/brush của LIVE.
-- [x] Làm ScoreboardTab thành dải vàng nghiêng như ảnh 1, giữ đúng kích thước 169×22; ScoreboardBackground giữ 939×1675.
-- [x] Đưa ảnh xem trước ScoreboardBackground và ScoreboardTab lên trang quản trị để thấy thay đổi trực tiếp.
+- [x] ScoreboardBackground giữ bố cục nghiêng 12 hạng và bốn vạch điểm của ảnh 1, nhưng dùng đỏ–than, viền neon, brush và nhãn violet của bảng LIVE/HUB PIC cũ.
+- [x] ScoreboardTab đúng là cụm tiêu đề trong ảnh 14: OVERALL STANDINGS / ELIMS / TOTAL PTS có chữ, nghiêng và đồng bộ đỏ–than; giữ kích thước gốc 169×22 và 939×1675.
+- [x] Ghép ScoreboardTab lên ScoreboardBackground trong ảnh xem trước trang quản trị; đã kiểm tra bố cục bằng ảnh ghép thật, không cắt chữ.
 - [x] Xoá vạch cũ và căn vạch chia MapTeamBG về tâm x=109 theo ảnh game; ngoài vùng vạch, artwork gốc không đổi.
 - [x] ZIP có đúng 43 tệp, chỉ 3 tệp yêu cầu thay đổi và 40 tệp còn lại giữ nguyên byte; tải thử từ trang chính thức khớp từng byte, ZIP không lỗi.
 

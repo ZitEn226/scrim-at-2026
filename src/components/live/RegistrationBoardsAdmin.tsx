@@ -25,6 +25,8 @@ import { ROOM_AVATARS } from "@/lib/live-match/room-table";
 import { RoomTable } from "@/components/reg/RoomTable";
 import hubPack from "@/assets/hub/HUB-PIC-goc-can-khop.zip.asset.json";
 import mapTeam from "@/assets/hub/MapTeamBG-preserved.png.asset.json";
+import scoreboardBackground from "@/assets/hub/ScoreboardBackground.png.asset.json";
+import scoreboardTab from "@/assets/hub/ScoreboardTab.png.asset.json";
 
 type Board = LogoBoard & { entries: LogoEntry[] };
 
@@ -110,9 +112,22 @@ export function RegistrationBoardsAdmin({ initialKind = "thuong" }: { initialKin
       <Panel title="Link đăng ký" action={<Button type="button" variant="ghostNeon" size="sm" onClick={() => { void navigator.clipboard.writeText(link); toast.success("Đã chép link."); }}><Copy /> Chép link</Button>}>
         <p className="break-all font-mono text-sm">{link}</p>
       </Panel>
-      <div className="flex flex-wrap items-center gap-4 border-y border-border py-3">
-        <img src={mapTeam.url} alt="Khung HUB PIC MapTeamBG cân đối" width={292} height={122} className="w-48 max-w-full" />
-        <Button variant="ghostNeon" size="sm" asChild><a href={hubPack.url} download="HUB-PIC-goc-can-khop.zip"><Download /> Tải HUB PIC</a></Button>
+      <div className="grid gap-4 border-y border-border py-4 sm:grid-cols-[150px_minmax(0,1fr)]">
+        <div>
+          <img src={scoreboardBackground.url} alt="ScoreboardBackground mới với các hàng tím nghiêng và hạng nhất vàng" width={939} height={1675} className="h-64 w-full rounded-md border border-border object-cover" />
+          <p className="mt-1 text-center text-xs text-muted-foreground">ScoreboardBackground</p>
+        </div>
+        <div className="flex min-w-0 flex-col justify-center gap-4">
+          <div>
+            <p className="mb-1 text-xs text-muted-foreground">ScoreboardTab</p>
+            <div className="w-fit rounded-md border border-border bg-background/60 p-3"><img src={scoreboardTab.url} alt="ScoreboardTab vàng nghiêng mới" width={169} height={22} className="h-auto w-40" /></div>
+          </div>
+          <div>
+            <p className="mb-1 text-xs text-muted-foreground">MapTeamBG</p>
+            <img src={mapTeam.url} alt="Khung HUB PIC MapTeamBG cân đối" width={292} height={122} className="w-48 max-w-full" />
+          </div>
+          <Button variant="ghostNeon" size="sm" className="w-fit" asChild><a href={hubPack.url} download="HUB-PIC-goc-can-khop.zip"><Download /> Tải HUB PIC</a></Button>
+        </div>
       </div>
       <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card/40 px-4 py-3 text-sm">
         <span><b>B1 cố định mỗi ngày.</b> Chỉ cần thêm B2, B3 khi bảng đầu gần đủ.</span>

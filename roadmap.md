@@ -1,8 +1,9 @@
 # Roadmap
 
 ## Request 2026-11-30 — HUB PIC theo bảng LIVE và căn MapTeamBG
-- [x] Làm ScoreboardBackground một cột 12 hạng, ô hạng nghiêng và cột điểm như ảnh mẫu, giữ chất than–đỏ/brush của bảng LIVE.
-- [x] Làm ScoreboardTab nghiêng đồng bộ bảng LIVE, giữ đúng kích thước 169×22; ScoreboardBackground giữ 939×1675.
+- [x] Làm lại ScoreboardBackground sát ảnh 1: hàng tím nghiêng, hạng 1 vàng, nhãn đầu bảng nghiêng, bốn vạch vàng; giữ chất than/brush của LIVE.
+- [x] Làm ScoreboardTab thành dải vàng nghiêng như ảnh 1, giữ đúng kích thước 169×22; ScoreboardBackground giữ 939×1675.
+- [x] Đưa ảnh xem trước ScoreboardBackground và ScoreboardTab lên trang quản trị để thấy thay đổi trực tiếp.
 - [x] Xoá vạch cũ và căn vạch chia MapTeamBG về tâm x=109 theo ảnh game; ngoài vùng vạch, artwork gốc không đổi.
 - [x] ZIP có đúng 43 tệp, chỉ 3 tệp yêu cầu thay đổi và 40 tệp còn lại giữ nguyên byte; tải thử từ trang chính thức khớp từng byte, ZIP không lỗi.
 

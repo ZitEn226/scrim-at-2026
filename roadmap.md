@@ -1,5 +1,11 @@
 # Roadmap
 
+## Request 2026-11-30 — HUB PIC theo bảng LIVE và căn MapTeamBG
+- [ ] Làm ScoreboardBackground một cột 12 hạng, ô hạng nghiêng và cột điểm như ảnh mẫu, giữ chất than–đỏ/brush của bảng LIVE.
+- [ ] Làm ScoreboardTab nghiêng đồng bộ bảng LIVE, giữ đúng kích thước tệp gốc.
+- [ ] Căn lại vạch chia MapTeamBG theo ảnh game; không thay đổi phần artwork khác.
+- [ ] Đóng gói lại ZIP, giữ nguyên 40 tệp còn lại và kiểm tra ảnh/tệp tải về.
+
 ## Request 2026-11-29 — admin xoá logo/đội mọi lúc
 - [x] Nút thùng rác của admin xoá logo phòng thường và đội phòng giải mọi lúc, không bị chốt 5 phút.
 - [x] Giữ giới hạn cho người chơi; chỉ phiên admin mới dùng được quyền xoá đặc biệt; bot /huy dùng cùng đường xoá admin.
